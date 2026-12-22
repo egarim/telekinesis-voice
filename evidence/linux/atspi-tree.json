@@ -1,0 +1,2286 @@
+{
+ "found": true,
+ "applications": [
+  "Telekinesis Voice"
+ ],
+ "at": "2026-12-22T10:54:21Z",
+ "tree": [
+  {
+   "role": "application",
+   "name": "Telekinesis Voice",
+   "states": [
+    "enabled",
+    "showing"
+   ],
+   "children": [
+    {
+     "role": "frame",
+     "name": "Telekinesis Voice",
+     "states": [
+      "enabled",
+      "showing"
+     ],
+     "children": [
+      {
+       "role": "panel",
+       "name": "",
+       "states": [
+        "enabled",
+        "showing"
+       ],
+       "children": [
+        {
+         "role": "panel",
+         "name": "",
+         "states": [
+          "enabled",
+          "showing"
+         ],
+         "children": [
+          {
+           "role": "panel",
+           "name": "",
+           "states": [
+            "enabled",
+            "showing"
+           ],
+           "children": [
+            {
+             "role": "panel",
+             "name": "",
+             "states": [
+              "enabled",
+              "showing"
+             ],
+             "children": [
+              {
+               "role": "panel",
+               "name": "",
+               "states": [
+                "enabled",
+                "showing"
+               ],
+               "children": [
+                {
+                 "role": "panel",
+                 "name": "",
+                 "states": [
+                  "enabled",
+                  "showing"
+                 ],
+                 "children": [
+                  {
+                   "role": "panel",
+                   "name": "",
+                   "states": [
+                    "enabled",
+                    "showing"
+                   ],
+                   "children": [
+                    {
+                     "role": "panel",
+                     "name": "",
+                     "states": [
+                      "enabled",
+                      "showing"
+                     ],
+                     "children": [
+                      {
+                       "role": "panel",
+                       "name": "",
+                       "states": [
+                        "enabled",
+                        "showing"
+                       ],
+                       "children": [
+                        {
+                         "role": "label",
+                         "name": "Telekinesis Voice · Mail",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ]
+                        },
+                        {
+                         "role": "heading",
+                         "name": "Message",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ]
+                        }
+                       ]
+                      },
+                      {
+                       "role": "panel",
+                       "name": "",
+                       "states": [
+                        "enabled"
+                       ],
+                       "children": [
+                        {
+                         "role": "entry",
+                         "name": "Search messages",
+                         "states": [
+                          "editable",
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "panel",
+                               "name": "",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Vertical",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Horizontal",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "label",
+                             "name": "Search by sender or subject",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "list",
+                         "name": "Messages",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "panel",
+                               "name": "",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled"
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "list item",
+                                       "name": "From Javier: Friday meeting",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled",
+                                              "showing"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled",
+                                                "showing"
+                                               ],
+                                               "children": [
+                                                {
+                                                 "role": "label",
+                                                 "name": "Javier",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                },
+                                                {
+                                                 "role": "label",
+                                                 "name": "Friday meeting",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                }
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled"
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "role": "list item",
+                                       "name": "From Julia: Shipment documents",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled",
+                                              "showing"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled",
+                                                "showing"
+                                               ],
+                                               "children": [
+                                                {
+                                                 "role": "label",
+                                                 "name": "Julia",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                },
+                                                {
+                                                 "role": "label",
+                                                 "name": "Shipment documents",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                }
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled"
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "role": "list item",
+                                       "name": "From Javier: Older report",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled",
+                                              "showing"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled",
+                                                "showing"
+                                               ],
+                                               "children": [
+                                                {
+                                                 "role": "label",
+                                                 "name": "Javier",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                },
+                                                {
+                                                 "role": "label",
+                                                 "name": "Older report",
+                                                 "states": [
+                                                  "enabled",
+                                                  "showing"
+                                                 ]
+                                                }
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled"
+                                           ],
+                                           "children": [
+                                            {
+                                             "role": "panel",
+                                             "name": "",
+                                             "states": [
+                                              "enabled"
+                                             ],
+                                             "children": [
+                                              {
+                                               "role": "panel",
+                                               "name": "",
+                                               "states": [
+                                                "enabled"
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          },
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled"
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Vertical",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Horizontal",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "push button",
+                           "name": "Open",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Open",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "New message",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "New message",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      },
+                      {
+                       "role": "panel",
+                       "name": "Message",
+                       "states": [
+                        "enabled",
+                        "showing"
+                       ],
+                       "children": [
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "label",
+                           "name": "From Javier",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ]
+                          },
+                          {
+                           "role": "heading",
+                           "name": "Friday meeting",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "label",
+                         "name": "Can you attend Friday at ten?",
+                         "states": [
+                          "enabled",
+                          "focusable",
+                          "showing"
+                         ]
+                        },
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "push button",
+                           "name": "Reply",
+                           "states": [
+                            "enabled",
+                            "focusable",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Reply",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "Read aloud",
+                           "states": [
+                            "enabled",
+                            "focusable",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Read aloud",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "Archive",
+                           "states": [
+                            "enabled",
+                            "focusable",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Archive",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "Back to inbox",
+                           "states": [
+                            "enabled",
+                            "focusable",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Back to inbox",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      },
+                      {
+                       "role": "panel",
+                       "name": "",
+                       "states": [
+                        "enabled"
+                       ],
+                       "children": [
+                        {
+                         "role": "entry",
+                         "name": "To",
+                         "states": [
+                          "editable",
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "label",
+                               "name": "To",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "panel",
+                               "name": "",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Vertical",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Horizontal",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "entry",
+                         "name": "Message text",
+                         "states": [
+                          "editable",
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "label",
+                               "name": "Message",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "panel",
+                               "name": "",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Vertical",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "scroll bar",
+                                   "name": "Horizontal",
+                                   "states": [
+                                    "enabled"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled"
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ],
+                             "children": [
+                              {
+                               "role": "push button",
+                               "name": "Confirm send",
+                               "states": [
+                                "enabled"
+                               ]
+                              },
+                              {
+                               "role": "push button",
+                               "name": "Cancel",
+                               "states": [
+                                "enabled"
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "push button",
+                           "name": "Save as draft",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Save as draft",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "Send…",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Send…",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "role": "push button",
+                           "name": "Cancel",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "label",
+                             "name": "Cancel",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "role": "panel",
+                     "name": "Assistant",
+                     "states": [
+                      "enabled",
+                      "showing"
+                     ],
+                     "children": [
+                      {
+                       "role": "panel",
+                       "name": "",
+                       "states": [
+                        "enabled",
+                        "showing"
+                       ],
+                       "children": [
+                        {
+                         "role": "panel",
+                         "name": "",
+                         "states": [
+                          "enabled",
+                          "showing"
+                         ],
+                         "children": [
+                          {
+                           "role": "panel",
+                           "name": "",
+                           "states": [
+                            "enabled",
+                            "showing"
+                           ],
+                           "children": [
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "panel",
+                               "name": "",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "heading",
+                                 "name": "Assistant",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "label",
+                                 "name": "Voice: Local (typed commands, espeak-ng speech). Mailbox: /home/joche/.local/share/telekinesis-voice/mailbox.json",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "label",
+                                     "name": "Microphone off",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "push button",
+                                 "name": "Talk, Control plus Space",
+                                 "states": [
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "label",
+                                   "name": "Talk (no speech service configured)",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "entry",
+                                 "name": "Type a command",
+                                 "states": [
+                                  "editable",
+                                  "enabled",
+                                  "focusable",
+                                  "focused",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "scroll bar",
+                                           "name": "Vertical",
+                                           "states": [
+                                            "enabled"
+                                           ]
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "scroll bar",
+                                           "name": "Horizontal",
+                                           "states": [
+                                            "enabled"
+                                           ]
+                                          }
+                                         ]
+                                        },
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled"
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "label",
+                                     "name": "Or type a command, then Enter",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "label",
+                                   "name": "Heard or typed",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  },
+                                  {
+                                   "role": "label",
+                                   "name": "(typed) Save as draft.",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "label",
+                                   "name": "Said",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  },
+                                  {
+                                   "role": "label",
+                                   "name": "Confirm send is not available in Message.",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "label",
+                                     "name": "Mailbox on disk (read back)",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "label",
+                                     "name": "Drafts: 1 · Sent: 0",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "label",
+                                     "name": "Last draft to Javier: “I will attend.”",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                },
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "label",
+                                   "name": "Actions (visual · voice · typed · agent)",
+                                   "states": [
+                                    "enabled",
+                                    "showing"
+                                   ]
+                                  },
+                                  {
+                                   "role": "panel",
+                                   "name": "Action log",
+                                   "states": [
+                                    "enabled",
+                                    "focusable",
+                                    "showing"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled"
+                                         ]
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:56  Agent   confirm  → unavailable",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:56  Agent   saveDraft  → unavailable",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:55  Typed   saveDraft  → verified",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:54  Typed   setBody(I will attend.)  → ok",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:54  Typed   reply  → ok",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:52  Typed   read  → announced",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:52  Typed   open  → ok",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:52  Typed   next  → ok",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:52  Typed   search(Javier)  → ok",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ]
+                                        },
+                                        {
+                                         "role": "label",
+                                         "name": "13:53:46  Visual  openInbox  → ok",
+                                         "states": [
+                                          "enabled"
+                                         ]
+                                        }
+                                       ]
+                                      },
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled"
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled",
+                              "showing"
+                             ],
+                             "children": [
+                              {
+                               "role": "scroll bar",
+                               "name": "Vertical",
+                               "states": [
+                                "enabled",
+                                "showing"
+                               ],
+                               "children": [
+                                {
+                                 "role": "panel",
+                                 "name": "",
+                                 "states": [
+                                  "enabled",
+                                  "showing"
+                                 ],
+                                 "children": [
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Horizontal Small Decrease",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Horizontal Large Decrease",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Horizontal Large Increase",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Horizontal Small Increase",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Vertical Small Decrease",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Vertical Large Decrease",
+                                     "states": [
+                                      "enabled"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled"
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Vertical Large Increase",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ]
+                                      }
+                                     ]
+                                    },
+                                    {
+                                     "role": "push button",
+                                     "name": "Vertical Small Increase",
+                                     "states": [
+                                      "enabled",
+                                      "showing"
+                                     ],
+                                     "children": [
+                                      {
+                                       "role": "panel",
+                                       "name": "",
+                                       "states": [
+                                        "enabled",
+                                        "showing"
+                                       ],
+                                       "children": [
+                                        {
+                                         "role": "panel",
+                                         "name": "",
+                                         "states": [
+                                          "enabled",
+                                          "showing"
+                                         ],
+                                         "children": [
+                                          {
+                                           "role": "panel",
+                                           "name": "",
+                                           "states": [
+                                            "enabled",
+                                            "showing"
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  },
+                                  {
+                                   "role": "panel",
+                                   "name": "",
+                                   "states": [
+                                    "enabled"
+                                   ],
+                                   "children": [
+                                    {
+                                     "role": "panel",
+                                     "name": "",
+                                     "states": [
+                                      "enabled"
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ],
+                             "children": [
+                              {
+                               "role": "scroll bar",
+                               "name": "Horizontal",
+                               "states": [
+                                "enabled"
+                               ]
+                              }
+                             ]
+                            },
+                            {
+                             "role": "panel",
+                             "name": "",
+                             "states": [
+                              "enabled"
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "role": "panel",
+           "name": "",
+           "states": [
+            "enabled"
+           ],
+           "children": [
+            {
+             "role": "panel",
+             "name": "",
+             "states": [
+              "enabled"
+             ],
+             "children": [
+              {
+               "role": "push button",
+               "name": "Minimize",
+               "states": [
+                "enabled"
+               ],
+               "children": [
+                {
+                 "role": "panel",
+                 "name": "",
+                 "states": [
+                  "enabled"
+                 ],
+                 "children": [
+                  {
+                   "role": "panel",
+                   "name": "",
+                   "states": [
+                    "enabled"
+                   ],
+                   "children": [
+                    {
+                     "role": "panel",
+                     "name": "",
+                     "states": [
+                      "enabled"
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "role": "push button",
+               "name": "Maximize",
+               "states": [
+                "enabled"
+               ],
+               "children": [
+                {
+                 "role": "panel",
+                 "name": "",
+                 "states": [
+                  "enabled"
+                 ],
+                 "children": [
+                  {
+                   "role": "panel",
+                   "name": "",
+                   "states": [
+                    "enabled"
+                   ],
+                   "children": [
+                    {
+                     "role": "panel",
+                     "name": "",
+                     "states": [
+                      "enabled"
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "role": "push button",
+               "name": "Close",
+               "states": [
+                "enabled"
+               ],
+               "children": [
+                {
+                 "role": "panel",
+                 "name": "",
+                 "states": [
+                  "enabled"
+                 ],
+                 "children": [
+                  {
+                   "role": "panel",
+                   "name": "",
+                   "states": [
+                    "enabled"
+                   ],
+                   "children": [
+                    {
+                     "role": "panel",
+                     "name": "",
+                     "states": [
+                      "enabled"
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "role": "panel",
+       "name": "",
+       "states": [
+        "enabled"
+       ]
+      },
+      {
+       "role": "panel",
+       "name": "",
+       "states": [
+        "enabled",
+        "showing"
+       ]
+      },
+      {
+       "role": "panel",
+       "name": "",
+       "states": [
+        "enabled",
+        "showing"
+       ],
+       "children": [
+        {
+         "role": "panel",
+         "name": "",
+         "states": [
+          "enabled"
+         ],
+         "children": [
+          {
+           "role": "panel",
+           "name": "",
+           "states": [
+            "enabled"
+           ],
+           "children": [
+            {
+             "role": "panel",
+             "name": "",
+             "states": [
+              "enabled"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

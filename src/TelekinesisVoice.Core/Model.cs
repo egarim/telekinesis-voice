@@ -1,7 +1,7 @@
 namespace TelekinesisVoice.Core;
 
 /// <summary>Who asked for an action. All three go through the same <see cref="Workspace.Execute"/>; none is privileged.</summary>
-public enum Modality { Visual, Voice, Agent, Test }
+public enum Modality { Visual, Voice, Typed, Agent, Test }
 
 /// <summary>One structured request at the command boundary: a stable action id and at most one typed argument.</summary>
 public sealed record ActionRequest(string Action, string? Argument = null)
