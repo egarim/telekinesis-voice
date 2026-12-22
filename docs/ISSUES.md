@@ -1,22 +1,29 @@
-# Proposed implementation issues (to create in GitHub after repository exists)
+# Implementation tracker
 
-| ID | Issue | Gate |
-|---|---|---|
-| P0-01 | Verify competition eligibility and rights | Organizer reply about reuse; owner license decision |
-| P0-02 | Uno Linux/Orca/AT-SPI bridge spike | Exact versions, native tree, invoke/readback and focus evidence |
-| P0-03 | Azure STT/TTS, hotkey and mic lifecycle spike | One voice-command round trip, explicit stop/cancel |
-| P0-04 | Semantic model and independent fixture oracle | Versioned schema, 30 fixtures, failure cases, deterministic baseline |
-| P1-01 | C# model, contextual navigation and action resolver | Global commands, scoped aliases, disambiguation, navigation history |
-| P1-02 | Authorization, typed confirmations and postconditions | stale target rejected, no implicit send, verified outcomes |
-| P1-03 | Uno visual/semantic integration | standard peers, accessible controls, parity across modes, MCP tests |
-| P2-01 | Installable Voice assistant and settings | accessible setup, push-to-talk/toggle, auditable lifecycle |
-| P2-02 | Azure and local provider contracts | provider isolation, opt-in cloud, offline fixture |
-| P3-01 | Mail reference app | seeded fixture and all Mail journeys |
-| P3-02 | Calendar reference app | create/conflict, independent readback |
-| P3-03 | Documents reference app (stretch) | searchable synthetic notes with keyboard flow |
-| P3-04 | Third-party desktop demonstration | selected real app semantic task; Outlook Web stretch |
-| P4-01 | Comparative benchmark and accessibility evaluation | paired fixtures, metrics, Or​ca, human review if feasible |
-| P5-01 | Contest ladder and media | first screen, collage, 90-second actual app video, weekly check-ins |
-| P6-01 | Prerecorded and cached voice packs | static phrase manifest, privacy/license gates, hit rate and billing estimates |
+Master epic: [#1 — UNO TANK 2027 minimum working demo and submission](https://github.com/egarim/telekinesis-voice/issues/1).
 
-Each issue requires evidence of execution, not merely code changes. See AGENTS.md.
+All issues below were created on December 22, 2026. They are open work, not completion claims. The **P0 gate is one integrated Mail workflow**; secure the actual recording before extending scope.
+
+## Competition gate
+
+- [ ] [#2 — P0 · Eligibility and license confirmation](https://github.com/egarim/telekinesis-voice/issues/2)
+- [ ] [#3 — P0 · Uno Linux + Orca + Telekinesis technical spike](https://github.com/egarim/telekinesis-voice/issues/3)
+- [ ] [#4 — P0 · Voice activation and Azure Speech spike](https://github.com/egarim/telekinesis-voice/issues/4)
+- [ ] [#5 — P0 · Semantic specification and independent baseline oracle](https://github.com/egarim/telekinesis-voice/issues/5)
+- [ ] [#6 — P0 · Implement C# contextual semantic navigation](https://github.com/egarim/telekinesis-voice/issues/6)
+- [ ] [#7 — P0 · Authorization, confirmation, cancellation and independent readback](https://github.com/egarim/telekinesis-voice/issues/7)
+- [ ] [#8 — P0 · Uno integration, accessible app controls and three views](https://github.com/egarim/telekinesis-voice/issues/8)
+- [ ] [#9 — P0 · Integrated Voice assistant panel and provider adapter](https://github.com/egarim/telekinesis-voice/issues/9)
+- [ ] [#10 — P0 · Mail sample — one end-to-end synthetic workflow](https://github.com/egarim/telekinesis-voice/issues/10)
+- [ ] [#11 — P0 · Benchmark and accessibility review](https://github.com/egarim/telekinesis-voice/issues/11)
+- [ ] [#12 — P0 · UNO TANK ladder and submission assets](https://github.com/egarim/telekinesis-voice/issues/12)
+
+## Stretch and phase 2
+
+- [ ] [#13 — Stretch · Calendar demonstration](https://github.com/egarim/telekinesis-voice/issues/13)
+- [ ] [#14 — Stretch · Documents demonstration](https://github.com/egarim/telekinesis-voice/issues/14)
+- [ ] [#15 — Stretch · Existing desktop app via Telekinesis / Outlook Web](https://github.com/egarim/telekinesis-voice/issues/15)
+- [ ] [#16 — Phase 2 · Offline voice/LLM, additional platforms and packaging](https://github.com/egarim/telekinesis-voice/issues/16)
+- [ ] [#17 — Phase 2 · Prerecorded semantic speech packs and adaptive cache](https://github.com/egarim/telekinesis-voice/issues/17)
+
+Actual issue status is authoritative in GitHub. Each issue requires real execution evidence, not merely code changes. See [submission dossier](UNO-TANK-SUBMISSION.md) and [factory handoff](../HANDOFF.md).
