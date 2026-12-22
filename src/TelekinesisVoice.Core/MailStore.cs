@@ -54,9 +54,11 @@ public sealed class JsonMailStore : IMailStore
     private void Write()
     {
         Directory.CreateDirectory(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(_path))!);
-        var tmp = _path + ".tmp";
-        File.WriteAllText(tmp, JsonSerializer.Serialize(_box, Json));
-        File.Move(tmp, _path, overwrite: true);
+        // Written in place and flushed to disk. A temp-file rename was tried first: on Windows a scanner held the
+        // fresh temp file and the rename failed (docs/LESSONS.md). The file is tiny, so a partial write is unlikely.
+        using var f = new FileStream(_path, FileMode.Create, FileAccess.Write, FileShare.Read);
+        JsonSerializer.Serialize(f, _box, Json);
+        f.Flush(flushToDisk: true);
     }
 
     public sealed class Mailbox

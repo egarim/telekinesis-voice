@@ -1,0 +1,33 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>Telekinesis Voice</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.egarim.telekinesisvoice</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>TelekinesisVoice</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>TelekinesisVoice powered by Uno Platform.</Description>
+
+    <!--
+      UnoFeatures are used to quickly add and manage features enabled for your app.
+      https://aka.platform.uno/singleproject-features
+    -->
+    <UnoFeatures>
+      SkiaRenderer;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The semantic core: the one command boundary every surface uses. -->
+    <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+  </ItemGroup>
+</Project>

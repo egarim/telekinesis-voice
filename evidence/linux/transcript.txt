@@ -1,0 +1,27 @@
+run: 2026-12-22T10:53:51Z on Linux 7.0.0-44-generic x86_64, 10.0.116
+typed: open the latest message from Javier
+{"view":"message","selected":"m1","stateVersion":4,"available":["read","reply","archive","appointment","where","help","repeat","back","cancel","stop"],"messages":null,"draft":null,"pending":false,"mailboxOnDisk":{"drafts":0,"sent":0}}
+typed: Reply that I will attend.
+{"view":"compose","selected":"m1","stateVersion":6,"available":["setRecipient","setBody","saveDraft","requestSend","confirm","where","help","repeat","back","cancel","stop"],"messages":null,"draft":{"Recipient":"Javier","Body":"I will attend.","InReplyTo":"m1","Complete":true},"pending":false,"mailboxOnDisk":{"drafts":0,"sent":0}}
+typed: Save as draft.
+{"view":"message","selected":"m1","stateVersion":7,"available":["read","reply","archive","appointment","where","help","repeat","back","cancel","stop"],"messages":null,"draft":null,"pending":false,"mailboxOnDisk":{"drafts":1,"sent":0}}
+--- agent route: saveDraft outside compose (expect unavailable)
+{"outcome":{"Status":"unavailable","Speech":"Save as draft is not available in Message.","request":"saveDraft"},"state":{"view":"message","selected":"m1","stateVersion":7,"available":["read","reply","archive","appointment","where","help","repeat","back","cancel","stop"],"messages":null,"draft":null,"pending":false,"mailboxOnDisk":{"drafts":1,"sent":0}}}
+--- agent route: confirm with nothing pending (expect unavailable here: confirm is a compose action)
+{"outcome":{"Status":"unavailable","Speech":"Confirm send is not available in Message.","request":"confirm"},"state":{"view":"message","selected":"m1","stateVersion":7,"available":["read","reply","archive","appointment","where","help","repeat","back","cancel","stop"],"messages":null,"draft":null,"pending":false,"mailboxOnDisk":{"drafts":1,"sent":0}}}
+--- agent route without token (expect 401)
+401
+--- mailbox.json read back from disk
+{
+  "drafts": [
+    {
+      "recipient": "Javier",
+      "body": "I will attend.",
+      "inReplyTo": "m1",
+      "complete": true
+    }
+  ],
+  "sent": []
+}
+RESULT PASS drafts=1 sent=0
+--- token file mode: 600
