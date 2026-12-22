@@ -1,0 +1,23 @@
+# Licensing and contest compliance — decision record
+
+Status: proposed, not adopted; owner/legal review required.
+
+Official rules permit private projects and existing open-source libraries, but require a genuinely new app begun after launch. Owner retains ownership; entry allows promotion of the submission. Do not submit existing Telekinesis as the new app. Record upstream version hashes and new-app start date, attribute all libraries and AI tools, and obtain organizer confirmation regarding our own pre-existing engine and SDK code.
+
+Proposed:
+- Independent new semantic contracts/runtime and Uno adapter: Apache-2.0.
+- New sample apps: Apache-2.0.
+- Assistant distribution: decide after dependency/license audit; commercial option may require separate authorization.
+- Existing Telekinesis: unchanged AGPL-3.0 + commercial license per its COMMERCIAL.md. Keep independently licensed engine behind an explicit adapter and comply with applicable source obligations or obtain commercial authorization. IPC alone is not a legal guarantee of independence.
+- Existing Medium and Uno bridge: audit file-level and dependency licenses before copying or redistribution. Do not relicense existing work.
+- Uno platform: Apache-2.0; Studio/MCP developer tools have separate terms. Use official tools during development, never depend on development MCP in production.
+- Azure Speech: commercial output rights for prebuilt neural voices under paid TTS tier per Microsoft Product Terms; confirm plan before shipping recorded packs. Never train a competing speech model from Azure output. Local models/voices have separate license terms; verify each artifact.
+
+Sources:
+- https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/
+- https://github.com/egarim/telekinesis/blob/main/COMMERCIAL.md
+- https://platform.uno/docs/articles/get-started-licensing.html
+- https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all
+- https://platform.uno/mcp/
+
+No source license granted by this planning draft. Do not publish under a license until the rights holder approves.

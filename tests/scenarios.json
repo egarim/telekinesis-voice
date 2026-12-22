@@ -1,0 +1,669 @@
+[
+  {
+    "id": "S01",
+    "name": "Home help",
+    "steps": [
+      [
+        "help"
+      ]
+    ],
+    "expect": {
+      "view": "home",
+      "status": "announced"
+    }
+  },
+  {
+    "id": "S02",
+    "name": "Where am I in inbox",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "where"
+      ]
+    ],
+    "expect": {
+      "view": "inbox",
+      "status": "announced"
+    }
+  },
+  {
+    "id": "S03",
+    "name": "Back to home",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "back"
+      ]
+    ],
+    "expect": {
+      "view": "home"
+    }
+  },
+  {
+    "id": "S04",
+    "name": "Back boundary",
+    "steps": [
+      [
+        "back"
+      ]
+    ],
+    "expect": {
+      "status": "boundary",
+      "view": "home"
+    }
+  },
+  {
+    "id": "S05",
+    "name": "Next first selection",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "next"
+      ]
+    ],
+    "expect": {
+      "selected": "m1"
+    }
+  },
+  {
+    "id": "S06",
+    "name": "Next second selection",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "next"
+      ],
+      [
+        "next"
+      ]
+    ],
+    "expect": {
+      "selected": "m2"
+    }
+  },
+  {
+    "id": "S07",
+    "name": "Previous selection",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "next"
+      ],
+      [
+        "next"
+      ],
+      [
+        "previous"
+      ]
+    ],
+    "expect": {
+      "selected": "m1"
+    }
+  },
+  {
+    "id": "S08",
+    "name": "Previous boundary",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "next"
+      ],
+      [
+        "previous"
+      ]
+    ],
+    "expect": {
+      "status": "boundary",
+      "selected": "m1"
+    }
+  },
+  {
+    "id": "S09",
+    "name": "Search by sender",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "search",
+        "Julia"
+      ],
+      [
+        "next"
+      ]
+    ],
+    "expect": {
+      "selected": "m2"
+    }
+  },
+  {
+    "id": "S10",
+    "name": "Search empty result",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "search",
+        "xyz"
+      ],
+      [
+        "next"
+      ]
+    ],
+    "expect": {
+      "status": "boundary",
+      "selected": null
+    }
+  },
+  {
+    "id": "S11",
+    "name": "Ambiguous sender",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "Javier"
+      ]
+    ],
+    "expect": {
+      "status": "ambiguous",
+      "selected": null
+    }
+  },
+  {
+    "id": "S12",
+    "name": "Missing sender",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "Nobody"
+      ]
+    ],
+    "expect": {
+      "status": "notFound"
+    }
+  },
+  {
+    "id": "S13",
+    "name": "Require selection",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "open"
+      ]
+    ],
+    "expect": {
+      "status": "selectionRequired"
+    }
+  },
+  {
+    "id": "S14",
+    "name": "Open default action",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ]
+    ],
+    "expect": {
+      "view": "message",
+      "selected": "m1"
+    }
+  },
+  {
+    "id": "S15",
+    "name": "Return restores selection",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "back"
+      ]
+    ],
+    "expect": {
+      "view": "inbox",
+      "selected": "m1"
+    }
+  },
+  {
+    "id": "S16",
+    "name": "Read message",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "read"
+      ]
+    ],
+    "expect": {
+      "status": "announced"
+    }
+  },
+  {
+    "id": "S17",
+    "name": "Save reply draft",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "saveDraft"
+      ]
+    ],
+    "expect": {
+      "drafts_count": 1,
+      "sent_count": 0,
+      "view": "message"
+    }
+  },
+  {
+    "id": "S18",
+    "name": "Request confirm only",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "requestSend"
+      ]
+    ],
+    "expect": {
+      "status": "confirmationRequired",
+      "sent_count": 0
+    }
+  },
+  {
+    "id": "S19",
+    "name": "Confirm synthetic send",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "requestSend"
+      ],
+      [
+        "confirm"
+      ]
+    ],
+    "expect": {
+      "sent_count": 1,
+      "pending": null
+    }
+  },
+  {
+    "id": "S20",
+    "name": "Reject send",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "requestSend"
+      ],
+      [
+        "cancel"
+      ]
+    ],
+    "expect": {
+      "sent_count": 0,
+      "pending": null,
+      "view": "message"
+    }
+  },
+  {
+    "id": "S21",
+    "name": "Confirm without request",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "confirm"
+      ]
+    ],
+    "expect": {
+      "sent_count": 0,
+      "status": "noConfirmation"
+    }
+  },
+  {
+    "id": "S22",
+    "name": "Change after confirmation",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "reply"
+      ],
+      [
+        "setBody",
+        "I will attend."
+      ],
+      [
+        "requestSend"
+      ],
+      [
+        "setBody",
+        "changed"
+      ],
+      [
+        "confirm"
+      ]
+    ],
+    "expect": {
+      "sent_count": 0,
+      "status": "noConfirmation"
+    }
+  },
+  {
+    "id": "S23",
+    "name": "No implicit commands in dictation",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "compose"
+      ],
+      [
+        "setRecipient",
+        "Javier"
+      ],
+      [
+        "setBody",
+        "Hello."
+      ],
+      [
+        "setBody",
+        "send it now"
+      ]
+    ],
+    "expect": {
+      "sent_count": 0,
+      "draft": {
+        "recipient": "Javier",
+        "body": "send it now"
+      }
+    }
+  },
+  {
+    "id": "S24",
+    "name": "Blank required fields",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "compose"
+      ],
+      [
+        "requestSend"
+      ]
+    ],
+    "expect": {
+      "sent_count": 0,
+      "status": "invalid"
+    }
+  },
+  {
+    "id": "S25",
+    "name": "Unsaved back",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "compose"
+      ],
+      [
+        "setRecipient",
+        "Javier"
+      ],
+      [
+        "setBody",
+        "Hello."
+      ],
+      [
+        "back"
+      ]
+    ],
+    "expect": {
+      "view": "compose",
+      "status": "unsaved"
+    }
+  },
+  {
+    "id": "S26",
+    "name": "Archive selected",
+    "steps": [
+      [
+        "openInbox"
+      ],
+      [
+        "select",
+        "m1"
+      ],
+      [
+        "open"
+      ],
+      [
+        "archive"
+      ]
+    ],
+    "expect": {
+      "archived": [
+        "m1"
+      ],
+      "view": "inbox"
+    }
+  },
+  {
+    "id": "S27",
+    "name": "No action outside current view",
+    "steps": [
+      [
+        "confirm"
+      ]
+    ],
+    "expect": {
+      "status": "unavailable",
+      "sent_count": 0
+    }
+  },
+  {
+    "id": "S28",
+    "name": "Create nonconflicting calendar event",
+    "steps": [
+      [
+        "openCalendar"
+      ],
+      [
+        "createEvent"
+      ],
+      [
+        "setTitle",
+        "Meeting"
+      ],
+      [
+        "setTime",
+        "2027-01-08T11:00"
+      ],
+      [
+        "saveEvent"
+      ]
+    ],
+    "expect": {
+      "events_count": 2,
+      "status": "verified"
+    }
+  },
+  {
+    "id": "S29",
+    "name": "Reject calendar conflict",
+    "steps": [
+      [
+        "openCalendar"
+      ],
+      [
+        "createEvent"
+      ],
+      [
+        "setTitle",
+        "Meeting"
+      ],
+      [
+        "setTime",
+        "2027-01-08T10:00"
+      ],
+      [
+        "saveEvent"
+      ]
+    ],
+    "expect": {
+      "events_count": 1,
+      "status": "conflict"
+    }
+  },
+  {
+    "id": "S30",
+    "name": "Read document",
+    "steps": [
+      [
+        "openDocuments"
+      ],
+      [
+        "openDocument",
+        "d1"
+      ],
+      [
+        "read"
+      ]
+    ],
+    "expect": {
+      "view": "document",
+      "document": "d1",
+      "status": "announced"
+    }
+  }
+]

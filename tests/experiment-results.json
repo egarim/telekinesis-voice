@@ -1,0 +1,807 @@
+{
+  "scope": "synthetic structured-action reference model; no UI, LLM, voice, AT-SPI, human or real mail tested",
+  "passed": 30,
+  "total": 30,
+  "results": [
+    {
+      "id": "S01",
+      "name": "Home help",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "help",
+          "status": "announced",
+          "view": "home"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "Where am I in inbox",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "where",
+          "status": "announced",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Back to home",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "back",
+          "status": "ok",
+          "view": "home"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Back boundary",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "back",
+          "status": "boundary",
+          "view": "home"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "Next first selection",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "Next second selection",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Previous selection",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "previous",
+          "status": "ok",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "Previous boundary",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "previous",
+          "status": "boundary",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Search by sender",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "search",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "ok",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Search empty result",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "search",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "next",
+          "status": "boundary",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Ambiguous sender",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ambiguous",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Missing sender",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "notFound",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "Require selection",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "selectionRequired",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "Open default action",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "Return restores selection",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "back",
+          "status": "ok",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "name": "Read message",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "read",
+          "status": "announced",
+          "view": "message"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "name": "Save reply draft",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "saveDraft",
+          "status": "verified",
+          "view": "message"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "name": "Request confirm only",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "requestSend",
+          "status": "confirmationRequired",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "name": "Confirm synthetic send",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "requestSend",
+          "status": "confirmationRequired",
+          "view": "compose"
+        },
+        {
+          "action": "confirm",
+          "status": "verifiedSynthetic",
+          "view": "message"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "name": "Reject send",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "requestSend",
+          "status": "confirmationRequired",
+          "view": "compose"
+        },
+        {
+          "action": "cancel",
+          "status": "cancelled",
+          "view": "message"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "name": "Confirm without request",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "confirm",
+          "status": "noConfirmation",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "name": "Change after confirmation",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "reply",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "requestSend",
+          "status": "confirmationRequired",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "confirm",
+          "status": "noConfirmation",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "name": "No implicit commands in dictation",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "compose",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setRecipient",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "name": "Blank required fields",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "compose",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "requestSend",
+          "status": "invalid",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "name": "Unsaved back",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "compose",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setRecipient",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "setBody",
+          "status": "ok",
+          "view": "compose"
+        },
+        {
+          "action": "back",
+          "status": "unsaved",
+          "view": "compose"
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "name": "Archive selected",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openInbox",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "select",
+          "status": "ok",
+          "view": "inbox"
+        },
+        {
+          "action": "open",
+          "status": "ok",
+          "view": "message"
+        },
+        {
+          "action": "archive",
+          "status": "verified",
+          "view": "inbox"
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "name": "No action outside current view",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "confirm",
+          "status": "unavailable",
+          "view": "home"
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "name": "Create nonconflicting calendar event",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openCalendar",
+          "status": "ok",
+          "view": "calendar"
+        },
+        {
+          "action": "createEvent",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "setTitle",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "setTime",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "saveEvent",
+          "status": "verified",
+          "view": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "name": "Reject calendar conflict",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openCalendar",
+          "status": "ok",
+          "view": "calendar"
+        },
+        {
+          "action": "createEvent",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "setTitle",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "setTime",
+          "status": "ok",
+          "view": "event"
+        },
+        {
+          "action": "saveEvent",
+          "status": "conflict",
+          "view": "event"
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "name": "Read document",
+      "result": "PASS",
+      "mismatches": [],
+      "trace": [
+        {
+          "action": "openDocuments",
+          "status": "ok",
+          "view": "documents"
+        },
+        {
+          "action": "openDocument",
+          "status": "ok",
+          "view": "document"
+        },
+        {
+          "action": "read",
+          "status": "announced",
+          "view": "document"
+        }
+      ]
+    }
+  ]
+}

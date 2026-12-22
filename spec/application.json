@@ -1,0 +1,32 @@
+{
+  "version": "0.1-proposal",
+  "application": "Voice Workspace",
+  "initialView": "home",
+  "globalVoiceIntents": ["where", "help", "repeat", "back", "cancel", "stop"],
+  "views": {
+    "home": {"kind": "navigation", "actions": ["openInbox", "openCalendar", "openDocuments"]},
+    "inbox": {"kind": "collection", "object": "email", "default": "open", "actions": ["select", "next", "previous", "search", "open", "compose"]},
+    "message": {"kind": "detail", "object":"email", "actions":["read","reply","archive","appointment"]},
+    "compose": {"kind": "form", "object":"draft", "actions":["setRecipient","setBody","saveDraft","requestSend","confirm"]},
+    "calendar": {"kind":"collection", "object":"event","actions":["createEvent"]},
+    "event": {"kind":"form", "object":"event","actions":["setTitle","setTime","saveEvent"]},
+    "documents": {"kind":"collection", "object":"document","actions":["openDocument"]},
+    "document": {"kind":"detail", "object":"document","actions":["read"]}
+  },
+  "actions": {
+    "requestSend": {"confirmation":true,"risk":"externalCommunication","postcondition":"pending exact draft"},
+    "confirm": {"requires":"fresh pending exact draft","postcondition":"one synthetic sent message"},
+    "saveDraft": {"postcondition":"persist draft; no send"},
+    "archive": {"postcondition":"selected message marked archived"},
+    "saveEvent": {"postcondition":"event persisted exactly once; no conflicting time"}
+  },
+  "fixture": {
+    "emails": [
+      {"id":"m1","sender":"Javier","subject":"Friday meeting","body":"Can you attend Friday at ten?"},
+      {"id":"m2","sender":"Julia","subject":"Shipment documents","body":"The documents are available."},
+      {"id":"m3","sender":"Javier","subject":"Older report","body":"Please see the report."}
+    ],
+    "events":[{"id":"e1","title":"Existing appointment","time":"2027-01-08T10:00"}],
+    "documents":[{"id":"d1","title":"Meeting notes","body":"Synthetic meeting notes."}]
+  }
+}
