@@ -19,6 +19,8 @@ You are building **Telekinesis Voice** on this Linux computer (joche-GF75-Thin-9
 
 **Computer:** this one (connected to the TV for recording). The owner puts the Azure key on it by hand; until then voice uses the local voice and says so.
 
+**Tracking.** Each task is a GitHub issue with the label `demo`: task N is issue #(18+N), so task 0 is #18 and task 10 is #28. When you start a task, comment on its issue; finish it with a commit that says "Closes #<issue>", so the board moves by itself.
+
 **First tasks, one at a time**
 0. Make the GF75 ready: .NET 10, the Uno desktop build, espeak-ng; both checks pass there. Sentiora Terminal (egarim/sentiora-terminal) is the terminal this is built in: it runs from source and has never been checked on Linux, so if anything in it fails on this machine, write it down as an issue in sentiora-terminal and carry on; never patch it from here.
 1. A beautiful Mail app: redesign Inbox, Message, Compose and the assistant panel from the references, with Uno's Material theme, light and dark, and a visible listening state when the person talks.
