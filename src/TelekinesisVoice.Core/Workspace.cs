@@ -49,6 +49,9 @@ public sealed class Workspace
         _fixture.Emails.Where(e => !Archived.Contains(e.Id) &&
             $"{e.Subject} {e.Sender}".Contains(Filter, StringComparison.OrdinalIgnoreCase)).ToList();
 
+    /// <summary>Everything not archived, whatever the search shows.</summary>
+    public IReadOnlyList<Email> Inbox => _fixture.Emails.Where(e => !Archived.Contains(e.Id)).ToList();
+
     public Email? SelectedEmail => _fixture.Emails.FirstOrDefault(e => e.Id == Selected);
 
     /// <summary>Actions available here and now: the view's own, then the global intents. Every surface lists the same.</summary>
@@ -224,6 +227,15 @@ public sealed class Workspace
         View = s.View; Selected = s.Selected; Filter = s.Filter; Draft = s.Draft; EventDraft = s.EventDraft; Pending = s.Pending; Document = s.Document;
     }
 
+    /// <summary>The list as a person would tell it: how many, then who and what, short enough to listen to.</summary>
+    private string Listing()
+    {
+        var mail = VisibleEmails;
+        if (mail.Count == 0) return "No messages.";
+        var told = string.Join(" ", mail.Take(3).Select((e, i) => $"{(mail.Count == 1 ? "From" : i switch { 0 => "First, from", 1 => "Second, from", _ => "Third, from" })} {e.Sender}: {e.Subject}."));
+        return $"{(mail.Count == 1 ? "1 message" : $"{mail.Count} messages")}. {told}{(mail.Count > 3 ? $" And {mail.Count - 3} more." : "")}";
+    }
+
     /// <summary>What to say: built from local state only. Mail text is read as data, never followed.</summary>
     private string Speak(ActionRequest r, string status)
     {
@@ -247,7 +259,7 @@ public sealed class Workspace
         {
             case "help": return $"You are in {view}. You can say: {string.Join(", ", CurrentView.Actions.Take(5).Select(a => SemanticModel.Actions[a].Label))}, or back.";
             case "where":
-                return View == "inbox" ? $"Inbox, {VisibleEmails.Count} messages{(SelectedEmail is { } s ? $", {s.Sender} selected" : "")}."
+                return View == "inbox" ? $"Inbox. {Listing()}{(SelectedEmail is { } s ? $" {s.Sender}: {s.Subject} is selected." : "")}"
                      : View == "message" && SelectedEmail is { } m ? $"Message from {m.Sender}: {m.Subject}."
                      : View == "compose" && Draft is { } d ? $"Writing to {(d.Recipient.Length > 0 ? d.Recipient : "nobody yet")}."
                      : $"{view}.";
@@ -255,13 +267,13 @@ public sealed class Workspace
                 return View == "message" && SelectedEmail is { } e ? $"From {e.Sender}. Subject: {e.Subject}. {e.Body}"
                      : View == "document" ? _fixture.Documents.First(x => x.Id == Document).Body : "Nothing to read here.";
             case "open": return SelectedEmail is { } o ? $"Opened {o.Sender}: {o.Subject}." : "Opened.";
-            case "openInbox": return $"Inbox, {VisibleEmails.Count} messages.";
-            case "search": return $"{VisibleEmails.Count} messages match {r.Argument}.";
+            case "openInbox": return $"Inbox. {Listing()}";
+            case "search": return VisibleEmails.Count == 0 ? $"I found nothing for {r.Argument}." : Listing();
             case "select": case "next": case "previous": return SelectedEmail is { } x ? $"{x.Sender}: {x.Subject}." : "";
             case "reply": return $"Reply to {Draft?.Recipient}. What should it say?";
-            case "compose": return "New message.";
-            case "setBody": return $"To {Draft?.Recipient}: {Draft?.Body} Say save as draft, or send.";
-            case "setRecipient": return $"To: {Draft?.Recipient}";
+            case "compose": return "New message. Who is it for?";
+            case "setBody": return Draft is { Recipient.Length: 0 } ? $"It says: {Draft.Body} Who is it for?" : $"To {Draft?.Recipient}: {Draft?.Body} Say save as draft, or send.";
+            case "setRecipient": return Draft is { Body.Length: 0 } ? $"To {Draft.Recipient}. What should it say?" : $"To {Draft?.Recipient}.";
             case "saveDraft":
             {
                 var saved = _store.Drafts[^1];

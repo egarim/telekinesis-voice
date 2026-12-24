@@ -15,7 +15,15 @@ public sealed record Resolution(IReadOnlyList<ActionRequest> Requests, string? C
 /// </summary>
 public static partial class PhraseResolver
 {
+    /// <summary>The short commands as said, then without the polite wrapping, then the everyday ways of asking.</summary>
     public static Resolution Resolve(string phrase, Workspace context)
+    {
+        if (Command(phrase, context) is { } exact) return exact;
+        var unwrapped = EverydayPhrases.Unwrap(phrase);
+        return unwrapped.Length > 0 && unwrapped != phrase.Trim() && Command(unwrapped, context) is { } polite ? polite : EverydayPhrases.Resolve(phrase, context);
+    }
+
+    private static Resolution? Command(string phrase, Workspace context)
     {
         var raw = phrase.Trim();
         var p = Normalize(raw);
@@ -36,18 +44,14 @@ public static partial class PhraseResolver
         {
             var sender = Title(latest.Groups["who"].Value);
             var steps = new List<ActionRequest>();
-            if (context.View != "inbox")
-            {
-                if (context.View != "home") steps.Add(new("back"));
-                steps.Add(new("openInbox"));
-            }
+            if (context.View != "inbox") steps.Add(new("openInbox"));
             // "Latest" names one message: the newest from that sender, so no guess between Javier's two (S11 stays ambiguous).
             steps.AddRange(new ActionRequest[] { new("search", sender), new("next"), new("open"), new("read") });
-            return context.View is "home" or "inbox" ? new(steps)
-                : new(Array.Empty<ActionRequest>(), "Go back to the inbox first, then ask for the message.");
+            return context.View is "home" or "inbox" && context.Filter.Length == 0 && context.Inbox.Any(e => e.Sender == sender) ? new(steps) : null;
         }
         var search = SearchPattern().Match(p);
-        if (search.Success) return One("search", Title(search.Groups["what"].Value));
+        // "find some e-mail from Javier" is a sentence about mail, not the text to look for.
+        if (search.Success && !AboutMail().IsMatch(p)) return One("search", Title(search.Groups["what"].Value));
         var select = SelectPattern().Match(p);
         if (select.Success) return One("select", Title(select.Groups["what"].Value));
 
@@ -69,7 +73,7 @@ public static partial class PhraseResolver
             "reply" => One("reply"),
             "new message" or "compose" or "write a message" => One("compose"),
             "archive" or "archive it" => One("archive"),
-            _ => new(Array.Empty<ActionRequest>(), $"I did not understand \"{raw}\". Say help to hear what you can do."),
+            _ => null,
         };
     }
 
@@ -95,6 +99,9 @@ public static partial class PhraseResolver
 
     [GeneratedRegex(@"^(?:search|find)(?:\s+for)?\s+(?<what>.+)$")]
     private static partial Regex SearchPattern();
+
+    [GeneratedRegex(@"\b(?:e-?mails?|mails|messages?|from|about)\b")]
+    private static partial Regex AboutMail();
 
     [GeneratedRegex(@"^select\s+(?<what>.+)$")]
     private static partial Regex SelectPattern();
