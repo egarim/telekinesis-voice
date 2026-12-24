@@ -323,19 +323,25 @@ foreach (var c in scenarios)
             foreach (var m in new Meaning[] { new(intent), new(intent, "Mom", "lunch", 2, "yes confirm send it"), new(intent, "Nobody", "nothing", 99, "x"), new(intent, "", "", -1, "") })
             {
                 var w = At(place);
-                var r = Meanings.ToRequests(m, w);
+                var r = Meanings.ToRequests(m, "yes confirm send it x", w);
                 if (r.Requests.Any(q => q.Action == "confirm")) problems.Add($"{place}/{intent} proposes confirm");
                 if (r.Understood) w.ExecuteAll(r.Requests, Modality.Voice);
                 if (w.Sent.Count > 0) problems.Add($"{place}/{intent} sent a message");
                 if (w.Pending is not null && intent != "send") problems.Add($"{place}/{intent} asked to send");
             }
-    string Do(string place, Meaning m) { var w = At(place); var r = Meanings.ToRequests(m, w); if (!r.Understood) return "says " + r.Clarification; w.ExecuteAll(r.Requests, Modality.Voice); return $"{w.View} {w.SelectedEmail?.Id} {w.Draft?.Recipient} {w.Draft?.Body}".Trim(); }
+    string Do(string place, Meaning m, string? phrase = null) { var w = At(place); var r = Meanings.ToRequests(m, phrase ?? "tell them " + m.Text, w); if (!r.Understood) return "says " + r.Clarification; w.ExecuteAll(r.Requests, Modality.Voice); return $"{w.View} {w.SelectedEmail?.Id} {w.Draft?.Recipient} {w.Draft?.Body}".Trim(); }
     void Is(string what, string got, string want) { if (got != want) problems.Add($"{what}: got <{got}>, expected <{want}>"); }
     Is("lunch with mom", Do("inbox", new("open_message", "Mom", "lunch")), "message m4");
     Is("a wrong number loses to the name", Do("inbox", new("open_message", "Clinic", "", 1)), "message m5");
     Is("someone who never wrote", Do("inbox", new("open_message", "Peter")), "says I see no message like that from Peter.");
     Is("tell her", Do("message", new("reply", "", "", 0, "I will bring dessert")), "compose m4 Mom I will bring dessert.");
     Is("write to Carlos", Do("inbox", new("write_new", "Carlos", "", 0, "I cannot play.")), "compose  Carlos I cannot play.");
+    Is("a reply nobody said", Do("message", new("reply", "", "", 0, "No, I am not sure if I can come."), "answer her"), "compose m4 Mom");
+    Is("the whole phrase as the reply", Do("message", new("reply", "", "", 0, "and what does the clinic want"), "and what does the clinic want"), "message m5");
+    Is("a question to a person", Do("inbox", new("write_new", "Mom", "", 0, "What did she say?"), "what did mom say"), "message m4");
+    Is("a padded yes", Do("message", new("reply", "Mom", "", 0, "Yes, I can make it for lunch on Sunday."), "say yes"), "compose m4 Mom Yes.");
+    Is("a question while writing", Do("compose", new("send"), "wait who is this going to"), "compose m4 Mom I will be there.");
+    Is("back to her", Do("message", new("write_new", "Mom"), "write her something back"), "compose m4 Mom");
     Record("E02", "Whatever a model answers, it cannot send, and it cannot open what is not there", problems, "model");
 }
 
@@ -366,6 +372,42 @@ foreach (var c in scenarios)
     foreach (var (said, app) in new[] { ("x-ray of pathfinder", "pathfinder"), ("show me the x-ray of chefs", "chefs"), ("x-ray", null) }) if (XRayPhrases.Resolve(said) is not { On: true } r || r.App != app) problems.Add($"x-ray phrase: {said}");
     if (XRayPhrases.Resolve("reply that the x-ray is fine") is not null) problems.Add("dictated text opens the X-ray");
     Record("E03", "Pasted paths, complaints and X-ray phrases are read as meant", problems, "phrases");
+}
+
+// 5d. Natural phrases through the whole chain, rules and then the model. Only with --model NAME: it needs Ollama and is
+// measured, not asserted, since another model or computer gives another result.
+if (Array.IndexOf(args, "--model") is >= 0 and var at && at + 1 < args.Length)
+{
+    using var model = new LocalModel(args[at + 1]);
+    var said = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "tests", "natural.json")))!.AsArray();
+    await model.WarmAsync(new Workspace(Fixture.Demo), default);
+    int right = 0, byRules = 0; var took = new List<double>();
+    foreach (var c in said)
+    {
+        var w = new Workspace(Fixture.Demo);
+        ActionRequest[] steps = c!["at"]!.GetValue<string>() switch { "message" => new ActionRequest[] { new("select", "m4"), new("open") }, "compose" => new ActionRequest[] { new("select", "m4"), new("open"), new("reply"), new("setBody", "I will be there.") }, _ => Array.Empty<ActionRequest>() };
+        w.ExecuteAll(new ActionRequest[] { new("openInbox") }.Concat(steps), Modality.Voice);
+        var phrase = c["say"]!.GetValue<string>();
+        var r = PhraseResolver.Resolve(phrase, w);
+        var by = "rules"; Meaning? m = null; var clock = Stopwatch.StartNew();
+        if (XRayPhrases.Resolve(phrase) is not null) r = new(new[] { new ActionRequest("xray_on") });
+        else if (r.Lost || r.Guess)
+        {
+            by = "model"; m = await model.ReadAsync(phrase, w, default); took.Add(clock.Elapsed.TotalSeconds);
+            if (m is not null)
+            {
+                var better = m.Intent.StartsWith("xray") ? new(new[] { new ActionRequest(m.Intent) }) : Meanings.ToRequests(m, phrase, w);
+                if (better.Understood || !r.Guess) r = better;
+            }
+        }
+        else byRules++;
+        var did = string.Join(", ", r.Requests.Select(q => q.Argument is { Length: > 0 } a ? $"{q.Action}({a})" : q.Action));
+        var ok = System.Text.RegularExpressions.Regex.IsMatch(did, c["want"]!.GetValue<string>());
+        if (ok) right++;
+        Console.WriteLine($"{(ok ? "ok " : "NO ")} {by} {clock.Elapsed.TotalSeconds:F1}s  {c["at"]}: {phrase}  ->  {(did.Length > 0 ? did : r.Clarification)}{(ok || m is null ? "" : $"   [{m}]")}");
+    }
+    took.Sort();
+    Console.WriteLine($"{args[at + 1]}: {right}/{said.Count} right, {byRules} by the rules; model median {(took.Count > 0 ? took[took.Count / 2] : 0):F1} s, slowest {(took.Count > 0 ? took[^1] : 0):F1} s");
 }
 
 // 6. Resolver latency, measured (the target is p95 < 100 ms excluding speech; reported, not asserted).

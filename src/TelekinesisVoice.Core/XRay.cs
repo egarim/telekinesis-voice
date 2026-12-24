@@ -6,8 +6,10 @@ namespace TelekinesisVoice.Core;
 /// <summary>One thing a screen reader or an agent can find: what it is, what it is called, and where it is on the screen.</summary>
 public sealed record XRayItem(string Role, string Name, string? Value, double X, double Y, double Width, double Height, bool Control, bool NeedsYes, bool Selected)
 {
-    /// <summary>A control nobody can ask for by name. The X-ray shows the gap instead of hiding it.</summary>
-    public bool Nameless => Control && Name.Length == 0 && Role != "Writing";
+    public bool Picture => Role == "Picture";
+
+    /// <summary>A control nobody can ask for, or a picture nobody can be told about. The X-ray shows the gap instead of hiding it.</summary>
+    public bool Nameless => (Control || Picture) && Name.Length == 0 && Role != "Writing";
 }
 
 /// <summary>
@@ -27,7 +29,7 @@ public sealed record XRayPicture(string Title, double X, double Y, double Width,
     /// <summary>Reads the output of <c>telekinesis tree</c>; null when it holds no window with a place on the screen.</summary>
     public static XRayPicture? Read(string json)
     {
-        using var doc = JsonDocument.Parse(json);
+        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 1024 });
         if (!doc.RootElement.TryGetProperty("NativeRole", out _)) return null;
         var items = new List<XRayItem>();
         (string Name, double X, double Y, double W, double H)? window = null;
@@ -56,6 +58,8 @@ public sealed record XRayPicture(string Title, double X, double Y, double Width,
             {
                 if (control)
                     items.Add(new(writing ? "Writing" : Controls[native], name, value, at.X, at.Y, at.W, at.H, true, e.TryGetProperty("RequiresConfirmation", out var yes) && yes.ValueKind == JsonValueKind.True, (states & Selected) != 0));
+                else if (native == "image" && !inside && at is { W: >= 24, H: >= 24 })
+                    items.Add(new("Picture", name, null, at.X, at.Y, at.W, at.H, false, false, false));
                 // The words inside a button are the button's name already.
                 else if (!inside && children.Count == 0 && native is "label" or "heading" or "paragraph" or "static" && (value ?? name).Trim() is { Length: > 0 } words && !inside)
                     items.Add(new(native == "heading" ? "Heading" : "Text", words, null, at.X, at.Y, at.W, at.H, false, false, false));
@@ -66,7 +70,11 @@ public sealed record XRayPicture(string Title, double X, double Y, double Width,
         Walk(doc.RootElement, false, null);
         if (window is not { } w) return null;
         // What is scrolled or laid out beyond the window's edge is not on the screen.
-        var seen = items.Where(i => i.X + i.Width > w.X && i.Y + i.Height > w.Y && i.X < w.X + w.W && i.Y < w.Y + w.H).ToList();
+        var seen = items.Select(i =>
+        {
+            double left = Math.Max(i.X, w.X), top = Math.Max(i.Y, w.Y), right = Math.Min(i.X + i.Width, w.X + w.W), bottom = Math.Min(i.Y + i.Height, w.Y + w.H);
+            return i with { X = left, Y = top, Width = right - left, Height = bottom - top };
+        }).Where(i => i is { Width: > 3, Height: > 3 }).ToList();
         return new(w.Name, w.X, w.Y, w.W, w.H, seen);
     }
 

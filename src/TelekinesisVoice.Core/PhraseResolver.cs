@@ -3,8 +3,9 @@ using System.Text.RegularExpressions;
 namespace TelekinesisVoice.Core;
 
 /// <summary>A spoken or typed phrase turned into structured requests, or a reason it could not be.</summary>
+/// <param name="Guess">Understood from a word or two, not from the whole phrase. A model may know better; without one, this is it.</param>
 /// <param name="Lost">The rules have no idea, as opposed to a question back. A model may try.</param>
-public sealed record Resolution(IReadOnlyList<ActionRequest> Requests, string? Clarification = null, bool Lost = false)
+public sealed record Resolution(IReadOnlyList<ActionRequest> Requests, string? Clarification = null, bool Lost = false, bool Guess = false)
 {
     public bool Understood => Requests.Count > 0;
 }
