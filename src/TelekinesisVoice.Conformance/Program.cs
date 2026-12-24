@@ -247,6 +247,62 @@ foreach (var c in scenarios)
     Record("W01", "Window phrases match only whole phrases about the mail window", problems, "desktop");
 }
 
+// 5e. People ask in their own words. Each line: where they are, what they say, what must have happened.
+{
+    var problems = new List<string>();
+    Workspace At(string where)
+    {
+        var w = new Workspace(); w.Execute(new("openInbox"));
+        if (where == "searched") w.Execute(new("search", "Julia"));
+        if (where is "message" or "reply" or "written" or "asked") { w.Execute(new("select", "m1")); w.Execute(new("open")); }
+        if (where is "reply" or "written" or "asked") w.Execute(new("reply"));
+        if (where is "written" or "asked") w.Execute(new("setBody", "Yes."));
+        if (where == "asked") w.Execute(new("requestSend"));
+        if (where == "new") w.Execute(new("compose"));
+        return w;
+    }
+    string Now(Workspace w) => $"{w.View}|{w.Selected}|{w.Filter}|{w.Draft?.Recipient}|{w.Draft?.Body}|{(w.Pending is null ? "" : "asking")}|{w.Drafts.Count}|{w.Sent.Count}";
+    void Say(string where, string phrase, string want, string last)
+    {
+        var w = At(where);
+        var requests = PhraseResolver.Resolve(phrase, w).Requests;
+        if (requests.Count > 0) w.ExecuteAll(requests, Modality.Voice);
+        var did = requests.Count == 0 ? "-" : w.Log[^1].Request.Action;
+        if (Now(w) != want || did != last) problems.Add($"[{where}] \"{phrase}\": {Now(w)} by {did}, want {want} by {last}");
+    }
+    const string Inbox = "inbox||||||0|0", Friday = "message|m1|||||0|0", Julia = "message|m2|||||0|0", Yes = "compose|m1||Javier|Yes.||0|0", Asking = "compose|m1||Javier|Yes.|asking|0|0";
+    foreach (var s in new[] { "Can you help me find some e-mail from Javier?", "Do I have any mail from Javier?", "Hey, could you please show me the emails from Javier?", "Did Javier write to me?", "I'm looking for messages from Javier" })
+        Say("inbox", s, "inbox||Javier||||0|0", "search");
+    foreach (var s in new[] { "What did Javier say?", "Can you read me the last email from Javier, please?", "Read me the email about the Friday meeting.", "Open the first one", "Can you open the latest message from Javier?", "Find the message about the meeting" })
+        Say("inbox", s, s.Contains("latest") || s.Contains("last") ? "message|m1|Javier||||0|0" : Friday, "read");
+    foreach (var s in new[] { "What did Julia want?", "Open the mail from Julia", "Read the email about the documents", "open the second one" }) Say("inbox", s, Julia, "read");
+    Say("message", "Could you open the latest message from Julia?", Julia, "read");
+    Say("searched", "What did Javier say?", Friday, "read");
+    foreach (var s in new[] { "What messages do I have?", "Do I have any new email?", "What's new?" }) Say("inbox", s, Inbox, "where");
+    Say("searched", "Show me all my messages", Inbox, "openInbox");
+    foreach (var s in new[] { "What does it say?", "Can you read it to me?", "read it again please" }) Say("message", s, Friday, "read");
+    foreach (var s in new[] { "Tell him that I will attend", "Can you reply saying I will attend?", "tell Javier I will attend", "Reply to him that I will attend.", "Please answer that I will attend" })
+        Say("message", s, "compose|m1||Javier|I will attend" + (s.EndsWith('?') ? "?" : ".") + "||0|0", "setBody");
+    Say("inbox", "Tell Julia that I got them", "compose|m2||Julia|I got them.||0|0", "setBody");
+    Say("message", "I'd like to reply", "compose|m1||Javier|||0|0", "reply");
+    Say("reply", "Yes, I'll be there at ten, thank you", "compose|m1||Javier|Yes, I'll be there at ten, thank you.||0|0", "setBody");
+    Say("reply", "I cannot come on Friday", "compose|m1||Javier|I cannot come on Friday.||0|0", "setBody");
+    Say("inbox", "Send an email to Javier saying I will be late", "compose|||Javier|I will be late.||0|0", "setBody");
+    Say("inbox", "I want to write a message to Julia", "compose|||Julia|||0|0", "setRecipient");
+    Say("new", "It's for Julia", "compose|||Julia|||0|0", "setRecipient");
+    Say("message", "Can you take me back to my inbox?", "inbox|m1|||||0|0", "back");
+    // Sending: asks first, always; and only a whole yes answers.
+    foreach (var s in new[] { "Can you send it, please?", "send the reply", "Okay, send it now" }) Say("written", s, Asking, "requestSend");
+    foreach (var s in new[] { "Yes.", "Yes, please", "go ahead", "Yes, send it" }) Say("asked", s, "message|m1|||||0|1", "confirm");
+    foreach (var s in new[] { "No.", "Don't send it", "wait", "not yet" }) Say("asked", s, Yes, "back");
+    foreach (var s in new[] { "yes but change the time", "is it ready to send", "Did he say yes?", "okay", "I am not sure, yes or no", "send it to Julia instead" }) Say("asked", s, Asking, "-");
+    foreach (var s in new[] { "Don't send it", "do not send that", "I would never send it" }) Say("written", s, Yes, "-");
+    foreach (var s in new[] { "yes", "go ahead" }) Say("written", s, Yes, "-");
+    foreach (var s in new[] { "Delete all my messages", "Can you delete this email?", "Tell me a joke", "What is the weather?", "Find the email from Peter", "thank you", "hello", "Can you help me?" })
+        Say("inbox", s, Inbox, s == "Can you help me?" ? "help" : "-");
+    Record("E01", "Everyday ways of asking do what was meant, and nothing is sent on a guess", problems, "phrases");
+}
+
 // 6. Resolver latency, measured (the target is p95 < 100 ms excluding speech; reported, not asserted).
 double p50, p95;
 {
