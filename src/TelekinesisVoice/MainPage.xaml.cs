@@ -1,7 +1,6 @@
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using TelekinesisVoice.Agent;
 using TelekinesisVoice.Core;
 using TelekinesisVoice.Voice;
 using Windows.System;
@@ -9,19 +8,19 @@ using Windows.System;
 namespace TelekinesisVoice;
 
 /// <summary>
-/// The Mail demo's one screen. It draws from <see cref="Workspace"/> state and sends every click, phrase and agent
-/// request through <see cref="Workspace.Execute"/>, so the three ways to interact cannot drift apart.
+/// The Mail demo's one screen. It draws from <see cref="Workspace"/> state and sends every click and phrase
+/// through <see cref="Workspace.Execute"/>, so the three ways to interact cannot drift apart.
 /// </summary>
 public sealed partial class MainPage : Page
 {
     private readonly Workspace _workspace;
     private readonly JsonMailStore _store;
     private readonly IVoiceProvider _voice;
-    private readonly AgentEndpoint? _agent;
     private CancellationTokenSource? _speaking;
     private readonly DispatcherTimer _reaction = new() { Interval = TimeSpan.FromSeconds(4) };
     private readonly TalkKeys? _talkKeys;
     private Companion? _companion;
+    private readonly OnScreen _onScreen;
     private MicrophoneCheck _check = new();
     private readonly HashSet<VirtualKey> _typedTalkKeys = new();
     private (TextBox Box, string Text, int Caret)? _beforeTalk;
@@ -33,6 +32,7 @@ public sealed partial class MainPage : Page
     public MainPage()
     {
         InitializeComponent();
+        _onScreen = new OnScreen(EmptyPanel, MessagePanel, OpenButton, MessageActions, ComposePanel, ConfirmStrip, ComposeActions);
         var args = Environment.GetCommandLineArgs();
         var dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "telekinesis-voice");
         var mailbox = Path.Combine(dataDir, "mailbox.json");
@@ -55,11 +55,6 @@ public sealed partial class MainPage : Page
         _reaction.Tick += (_, _) => { _reaction.Stop(); if (!_listening) Face(Assistant.Resting(_workspace)); };
 
         _workspace.Changed += _ => DispatcherQueue.TryEnqueue(Render);
-        if (!args.Contains("--no-agent"))
-        {
-            _agent = new AgentEndpoint(47652, ExecuteFromAgent, StateFromAgent);
-            _agent.Start();
-        }
         Loaded += (_, _) =>
         {
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
@@ -67,7 +62,7 @@ public sealed partial class MainPage : Page
             // After the list has drawn its rows: an empty list cannot take the focus.
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
         };
-        Unloaded += (_, _) => { _agent?.Dispose(); _talkKeys?.Dispose(); };
+        Unloaded += (_, _) => { _talkKeys?.Dispose(); };
     }
 
     // ---- The one way in -------------------------------------------------------------------------------------
@@ -105,38 +100,6 @@ public sealed partial class MainPage : Page
         if (!resolution.Understood) { Say(resolution.Clarification!, AssistantMood.Sorry); return; }
         if (_companion is { MailShown: false }) _companion.ShowMail(); // the assistant brings out what it is working on
         RunAll(resolution.Requests, source);
-    }
-
-    private Task<(Outcome, object)> ExecuteFromAgent(ActionRequest request)
-    {
-        var done = new TaskCompletionSource<(Outcome, object)>();
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            try { var o = Run(request, Modality.Agent); done.SetResult((o, Snapshot())); }
-            catch (Exception e) { done.SetException(e); }
-        });
-        return done.Task;
-    }
-
-    private Task<object> StateFromAgent()
-    {
-        var done = new TaskCompletionSource<object>();
-        DispatcherQueue.TryEnqueue(() => done.SetResult(Snapshot()));
-        return done.Task;
-    }
-
-    /// <summary>What an agent sees: the semantic context, not pixels. The mailbox counts are read from the file.</summary>
-    private object Snapshot()
-    {
-        var box = JsonMailStore.Read(_store.Path);
-        return new
-        {
-            view = _workspace.View, selected = _workspace.Selected, stateVersion = _workspace.StateVersion,
-            available = _workspace.AvailableActions,
-            messages = _workspace.View == "inbox" ? _workspace.VisibleEmails.Select(e => new { e.Id, e.Sender, e.Subject }) : null,
-            draft = _workspace.Draft, pending = _workspace.Pending is not null,
-            mailboxOnDisk = new { drafts = box.Drafts.Count, sent = box.Sent.Count },
-        };
     }
 
     // ---- Speech --------------------------------------------------------------------------------------------
@@ -263,11 +226,11 @@ public sealed partial class MainPage : Page
         ViewTitle.Text = SemanticModel.Views[w.View].Label;
         var open = view == "message";
         var preview = view == "inbox" && w.SelectedEmail is not null;
-        MessagePanel.Visibility = Shown(open || preview);
-        MessageActions.Visibility = Shown(open);
-        OpenButton.Visibility = Shown(preview);
-        EmptyPanel.Visibility = Shown(view == "inbox" && !preview);
-        ComposePanel.Visibility = Shown(view == "compose");
+        _onScreen.Show(MessagePanel, open || preview);
+        _onScreen.Show(MessageActions, open);
+        _onScreen.Show(OpenButton, preview);
+        _onScreen.Show(EmptyPanel, view == "inbox" && !preview);
+        _onScreen.Show(ComposePanel, view == "compose");
         CountText.Text = (w.VisibleEmails.Count == 1 ? "1 message" : $"{w.VisibleEmails.Count} messages") + (w.Filter.Length > 0 ? $" matching “{w.Filter}”" : "");
 
         if (SearchBox.Text != w.Filter) SearchBox.Text = w.Filter;
@@ -286,8 +249,8 @@ public sealed partial class MainPage : Page
             if (ToBox.Text != d.Recipient) ToBox.Text = d.Recipient;
             if (BodyBox.Text != d.Body) BodyBox.Text = d.Body;
         }
-        ComposeActions.Visibility = Shown(w.Pending is null);
-        ConfirmStrip.Visibility = w.Pending is null ? Visibility.Collapsed : Visibility.Visible;
+        _onScreen.Show(ComposeActions, w.Pending is null);
+        _onScreen.Show(ConfirmStrip, w.Pending is not null);
         if (w.Pending is { } p) ConfirmText.Text = $"Send to {p.Recipient}: “{p.Body}”? This sample only records it; nothing leaves the machine.";
 
         var box = JsonMailStore.Read(_store.Path); // read back from disk, not from memory
@@ -311,7 +274,7 @@ public sealed partial class MainPage : Page
             MessageList.Items.Clear();
             foreach (var e in emails)
             {
-                var item = new ListViewItem { Tag = e.Id, Content = MessageRow.From(e), ContentTemplate = (DataTemplate)Resources["MessageRow"], HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0), CornerRadius = new CornerRadius(14) };
+                var item = new MessageItem { Tag = e.Id, Content = MessageRow.From(e), ContentTemplate = (DataTemplate)Resources["MessageRow"], HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0), CornerRadius = new CornerRadius(14) };
                 AutomationProperties.SetName(item, $"From {e.Sender}: {e.Subject}");
                 AutomationProperties.SetAutomationId(item, $"message-{e.Id}");
                 MessageList.Items.Add(item);

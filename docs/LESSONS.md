@@ -48,3 +48,11 @@ Kept while working, so the next person (or agent) does not repeat the same mista
 - A recorder started as a separate program outlives the app if it writes to a file, and keeps the microphone busy. Read it through a pipe.
 - Uno 7 on X11: `AutoReverse` and `DisplayArea.Primary` are not implemented; window settings made before the window is
   mapped are lost; the window's root panel is repainted in the theme colour after start, which hides transparency.
+
+## 2026-12-24, Telekinesis drives the app
+
+- Uno 7 on Linux keeps the buttons of a collapsed panel in the accessibility tree, and they work. Take the panel out of its parent (`OnScreen.cs`).
+- Uno answers "done" to *select* on a `ListViewItem` that is itself an item of the list, and selects nothing. The row needs its own automation peer (`MessageItem`).
+- An answer of "done" is not a result. Read the screen or the disk after every action.
+- Automation ids are not published on Linux (`AccessibleId` is empty), so names must be good and unique per view.
+- LibreOffice Writer can be written in and read back through the same tree with no work on its side. A Calc cell does not accept text that way.

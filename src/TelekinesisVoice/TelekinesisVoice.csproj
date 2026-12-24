@@ -31,4 +31,9 @@
     <!-- The semantic core: the one command boundary every surface uses. -->
     <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- What each button means and which need a yes: Telekinesis reads it beside the app (Medium). -->
+    <None Update="telekinesis.medium.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
