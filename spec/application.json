@@ -6,7 +6,7 @@
   "views": {
     "home": {"kind": "navigation", "actions": ["openInbox", "openCalendar", "openDocuments"]},
     "inbox": {"kind": "collection", "object": "email", "default": "open", "actions": ["select", "next", "previous", "search", "open", "compose"]},
-    "message": {"kind": "detail", "object":"email", "actions":["read","reply","archive","appointment"]},
+    "message": {"kind": "detail", "object":"email", "actions":["read","reply","saveAttachment","archive","appointment"]},
     "compose": {"kind": "form", "object":"draft", "actions":["setRecipient","setBody","saveDraft","requestSend","confirm"]},
     "calendar": {"kind":"collection", "object":"event","actions":["createEvent"]},
     "event": {"kind":"form", "object":"event","actions":["setTitle","setTime","saveEvent"]},
@@ -17,6 +17,7 @@
     "requestSend": {"confirmation":true,"risk":"externalCommunication","postcondition":"pending exact draft"},
     "confirm": {"requires":"fresh pending exact draft","postcondition":"one synthetic sent message"},
     "saveDraft": {"postcondition":"persist draft; no send"},
+    "saveAttachment": {"postcondition": "one new file, read back; no file replaced"},
     "archive": {"postcondition":"selected message marked archived"},
     "saveEvent": {"postcondition":"event persisted exactly once; no conflicting time"}
   },

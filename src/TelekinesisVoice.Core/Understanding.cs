@@ -25,13 +25,13 @@ public static partial class Meanings
 {
     public static readonly string[] Intents =
     {
-        "open_message", "list_messages", "read_aloud", "reply", "write_new", "change_text", "archive", "save_draft", "send", "go_back", "next", "previous", "where_am_i", "help", "xray_on", "xray_off", "small_talk", "unclear",
+        "open_message", "list_messages", "read_aloud", "reply", "write_new", "change_text", "archive", "save_file", "save_draft", "send", "go_back", "next", "previous", "where_am_i", "help", "xray_on", "xray_off", "small_talk", "unclear",
     };
 
     /// <summary>What can be meant on this screen. A short list is easier for a small model than a long one.</summary>
     public static string[] On(Workspace w) => w.View switch
     {
-        "message" => new[] { "read_aloud", "reply", "archive", "go_back", "open_message", "list_messages", "write_new", "xray_on", "xray_off", "where_am_i", "help", "small_talk", "unclear" },
+        "message" => new[] { "read_aloud", "reply", "archive", "save_file", "go_back", "open_message", "list_messages", "write_new", "xray_on", "xray_off", "where_am_i", "help", "small_talk", "unclear" },
         "compose" => new[] { "change_text", "send", "save_draft", "go_back", "where_am_i", "help", "xray_on", "xray_off", "small_talk", "unclear" },
         _ => new[] { "open_message", "list_messages", "reply", "write_new", "next", "previous", "where_am_i", "help", "xray_on", "xray_off", "small_talk", "unclear" },
     };
@@ -76,6 +76,7 @@ public static partial class Meanings
             }
             case "change_text": return w.View == "compose" && text.Length > 0 ? One("setBody", text) : Tell("What should it say?");
             case "archive": return open is not null ? One("archive") : Tell("Open the message first, then say archive it.");
+            case "save_file": return open?.File is not null ? One("saveAttachment") : Tell("I see no file here to save.");
             case "save_draft": return w.View == "compose" ? One("saveDraft") : Tell("There is nothing to save here.");
             case "send": return w.View == "compose" ? One("requestSend") : Tell("There is nothing to send here."); // asks for a yes; sends nothing
             case "go_back": return One("back");
@@ -157,7 +158,7 @@ public sealed class LocalModel(string model, string address = "http://localhost:
         reply: answer the open message, or person's latest. text is the finished sentence to write, in the first person, as the user would write it; empty if they did not say what.
         write_new: a new message. person is who it is for. text as above.
         change_text: replace the text of the message being written.
-        archive: put the open message away. save_draft: keep it for later. send: they want the message being written to go out.
+        archive: put the open message away. save_file: keep the file or photo that came with the open message. save_draft: keep it for later. send: they want the message being written to go out.
         go_back: to the list of messages. next, previous. where_am_i: what is on the screen now, who it is for, what is written so far. help.
         xray_on, xray_off: show or hide the X-ray, the view of what an agent sees.
         small_talk: only a greeting or thanks. unclear: anything a mail assistant cannot do, or it could mean two different things.
@@ -170,6 +171,7 @@ public sealed class LocalModel(string model, string address = "http://localhost:
         inbox, "book me a taxi" -> {"intent":"unclear","person":"","about":"","number":0,"text":""}
         an open message, "tell him no, I am busy" -> {"intent":"reply","person":"","about":"","number":0,"text":"No, I am busy."}
         an open message, "again please, I missed that" -> {"intent":"read_aloud","person":"","about":"","number":0,"text":""}
+        an open message, "I want to keep that picture" -> {"intent":"save_file","person":"","about":"","number":0,"text":""}
         an open message, "I want to answer" -> {"intent":"reply","person":"","about":"","number":0,"text":""}
         an open message, "let me respond to him" -> {"intent":"reply","person":"","about":"","number":0,"text":""}
         an open message, "I want the list again" -> {"intent":"go_back","person":"","about":"","number":0,"text":""}

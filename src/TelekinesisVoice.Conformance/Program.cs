@@ -345,6 +345,34 @@ foreach (var c in scenarios)
     Record("E02", "Whatever a model answers, it cannot send, and it cannot open what is not there", problems, "model");
 }
 
+// 5d. Attachments: the name comes from a stranger, the file goes to the person's folder.
+{
+    var problems = new List<string>();
+    var box = Directory.CreateTempSubdirectory("files-").FullName;
+    try
+    {
+        var folder = Path.Combine(box, "Downloads");
+        var w = new Workspace(Fixture.Demo, files: new FolderFileStore(folder));
+        Outcome Say(string phrase) { var r = PhraseResolver.Resolve(phrase, w); return r.Understood ? w.ExecuteAll(r.Requests, Modality.Voice)[^1] : new("asked", r.Clarification!, new("")); }
+        w.Execute(new("openInbox"));
+        if (Say("save the photo from Carlos").Status != Status.Verified || w.SavedFile?.Path != Path.Combine(folder, "Beach.png") || new FileInfo(w.SavedFile.Value.Path).Length < 10_000) problems.Add("the photo from Carlos is not on disk");
+        if (Say("save the attachment").Status != Status.Verified || Directory.GetFiles(folder).Length != 1) problems.Add("the same file twice makes two");
+        File.WriteAllText(Path.Combine(folder, "Invoice December.txt"), "mine");
+        if (Say("download the invoice").Status != Status.Verified || File.ReadAllText(Path.Combine(folder, "Invoice December.txt")) != "mine" || !File.Exists(Path.Combine(folder, "Invoice December (2).txt"))) problems.Add("a file of the person was replaced");
+        if (Say("save the photo from Javier").Status != "asked") problems.Add("saved a file nobody sent");
+        w.ExecuteAll(new ActionRequest[] { new("openInbox") }, Modality.Voice);
+        foreach (var (evil, tame) in new[] { ("../../.bashrc", "bashrc"), ("/etc/passwd", "passwd"), ("..\\..\\run.exe", "run.exe"), ("..", "attachment"), ("", "attachment"), ("a\nb:c.txt", "a_b_c.txt"), (".hidden", "hidden") })
+            if (FolderFileStore.SafeName(evil) != tame) problems.Add($"{evil} became {FolderFileStore.SafeName(evil)}");
+        if (new FolderFileStore(folder).Add("../out.txt", new byte[] { 1 }) is not { } put || Path.GetDirectoryName(put) != folder) problems.Add("a name led out of the folder");
+        foreach (var (say, first) in new[] { ("show it in the explorer", ""), ("Where is it?", ""), ("open the file explorer", ""), ("save the photo from Carlos and show it to me", "save the photo from Carlos"), ("save the photo from Carlos and show me", "save the photo from Carlos"), ("Save it, and show me where it is.", "Save it"), ("show me the messages from Julia", null), ("open the message from Ana", null), ("tell him to save the file and show it", null) })
+            if (ShowPhrases.Resolve(say) != first) problems.Add($"show: <{say}> gave <{ShowPhrases.Resolve(say)}>");
+        foreach (var (say, who) in new (string, MascotKind?)[] { ("be the cat", MascotKind.Cat), ("Change your look.", MascotKind.Cat), ("can you be a ghost please", MascotKind.Ghost), ("tell her I want the cat", null), ("open the message about the cat", null) })
+            if (MascotPhrases.Resolve(say, MascotKind.Caret) != who) problems.Add($"mascot: {say}");
+    }
+    finally { Directory.Delete(box, true); }
+    Record("F01", "An attachment is saved once, under a safe name, and never over another file", problems, "files");
+}
+
 // 5c. A pasted path, in the shapes people have it.
 {
     var problems = new List<string>();

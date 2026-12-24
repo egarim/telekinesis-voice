@@ -10,19 +10,19 @@ namespace TelekinesisVoice;
 /// </summary>
 internal sealed class OnScreen
 {
-    private readonly List<(Panel Home, FrameworkElement Part)> _parts = new();
+    private readonly List<(Panel Home, FrameworkElement Part, List<UIElement> Before)> _parts = new();
 
     public OnScreen(params FrameworkElement[] parts)
     {
-        foreach (var part in parts) _parts.Add(((Panel)part.Parent, part));
+        foreach (var part in parts) { var home = (Panel)part.Parent; _parts.Add((home, part, home.Children.TakeWhile(c => c != part).ToList())); }
     }
 
     public void Show(FrameworkElement part, bool shown)
     {
-        var home = _parts.First(p => p.Part == part).Home;
+        var (home, _, before) = _parts.First(p => p.Part == part);
         part.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
         if (!shown) home.Children.Remove(part);
-        else if (!home.Children.Contains(part)) { home.Children.Add(part); Motion.Arrive(part); }
+        else if (!home.Children.Contains(part)) { home.Children.Insert(home.Children.Count(before.Contains), part); Motion.Arrive(part); }
     }
 }
 

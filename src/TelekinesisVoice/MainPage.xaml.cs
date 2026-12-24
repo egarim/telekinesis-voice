@@ -26,6 +26,7 @@ public sealed partial class MainPage : Page
     private string _shown = "";
     private readonly TelekinesisEyes _eyes = new();
     private readonly HeardLog _heard;
+    private readonly string _mascotFile, _downloads;
     private readonly LocalModel? _model;
     private CancellationTokenSource? _thinking;
     private XRay? _xray;
@@ -41,15 +42,19 @@ public sealed partial class MainPage : Page
     public MainPage()
     {
         InitializeComponent();
-        _onScreen = new OnScreen(ShowAllButton, EmptyPanel, MessagePanel, OpenButton, MessageActions, ComposePanel, ConfirmStrip, ComposeActions);
+        _onScreen = new OnScreen(ShowAllButton, EmptyPanel, MessagePanel, OpenButton, FileCard, SaveFileButton, ShowFileButton, MessageActions, ComposePanel, ConfirmStrip, ComposeActions);
         var args = Environment.GetCommandLineArgs();
         var dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "telekinesis-voice");
         var mailbox = Path.Combine(dataDir, "mailbox.json");
         // A fresh mailbox for a repeatable run from a blank start (issue #10); the previous one is kept beside it.
         if (args.Contains("--fresh-mailbox") && File.Exists(mailbox)) File.Move(mailbox, mailbox + $".{DateTime.UtcNow:yyyyMMddHHmmss}.bak");
         _store = new JsonMailStore(mailbox);
+        _mascotFile = Path.Combine(dataDir, "mascot.txt");
+        Directory.CreateDirectory(dataDir);
+        var asked = args.FirstOrDefault(a => a.StartsWith("--mascot="))?["--mascot=".Length..];
+        if (Enum.TryParse<MascotKind>(asked ?? (File.Exists(_mascotFile) ? File.ReadAllText(_mascotFile) : ""), ignoreCase: true, out var who) && Enum.IsDefined(who)) Controls.Mascot.Current = who;
         _heard = new HeardLog(Environment.GetCommandLineArgs().Contains("--no-log") ? null : Path.Combine(dataDir, "heard.jsonl"));
-        _workspace = new Workspace(Fixture.Demo, _store);
+        _workspace = new Workspace(Fixture.Demo, _store, new FolderFileStore(_downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")));
         // The model for what the rules do not know: TELEKINESIS_VOICE_MODEL names one that Ollama has here. Without it, rules only.
         if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 } name) { _model = new LocalModel(name); _ = _model.WarmAsync(_workspace, new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token); }
         _list = new MovingList(MessageList, NewRow);
@@ -129,6 +134,20 @@ public sealed partial class MainPage : Page
             Note("done", "rules", command.ToString());
             return;
         }
+        if (MascotPhrases.Resolve(phrase, Controls.Mascot.Current) is { } friend) { Become(friend); Note("done", "rules", $"mascot {friend}"); return; }
+        if (_workspace.Pending is null && ShowPhrases.Resolve(phrase) is { } first)
+        {
+            if (first.Length > 0)
+            {
+                var steps = PhraseResolver.Resolve(first, _workspace);
+                if (!steps.Requests.Any(r => r.Action == "saveAttachment")) { Say(steps.Clarification ?? "Save what?", AssistantMood.Sorry); Note("lost", "rules", ""); return; }
+                var done = _workspace.ExecuteAll(steps.Requests, source)[^1];
+                if (done.Status != Status.Verified) { Say(done.Speech, Assistant.MoodFor(done)); Note("refused", "rules", first); return; }
+            }
+            await ShowFile();
+            Note("done", "rules", first.Length > 0 ? $"{first}, show" : "show file");
+            return;
+        }
         if (XRayPhrases.Resolve(phrase) is { } look) { await SwitchXRay(look.On, look.App); Note("done", "rules", look.On ? $"xray {look.App}" : "xray off"); return; }
 
         var resolution = PhraseResolver.Resolve(phrase, _workspace);
@@ -161,6 +180,23 @@ public sealed partial class MainPage : Page
         var last = _workspace.ExecuteAll(resolution.Requests, source)[^1];
         Say(last.Speech, Assistant.MoodFor(last));
         Note(last.Refused ? "refused" : "done", by, string.Join(", ", resolution.Requests.Select(r => r.Argument is { Length: > 0 } a ? $"{r.Action}({a})" : r.Action)));
+    }
+
+    private void Become(MascotKind who)
+    {
+        Controls.Mascot.Current = who;
+        try { File.WriteAllText(_mascotFile, who.ToString()); } catch (IOException) { } // it will be the first one next time
+        Say(MascotPhrases.Greeting(who), AssistantMood.Happy);
+    }
+
+    /// <summary>Opens the file explorer on what was saved last, or on Downloads.</summary>
+    private async Task ShowFile()
+    {
+        var path = _workspace.SavedFile?.Path is { } saved && File.Exists(saved) ? saved : _downloads;
+        Say($"One moment. I will show you {(path == _downloads ? "your downloads" : Path.GetFileName(path))}.", AssistantMood.Thinking);
+        var problem = await Explorer.ShowAsync(path, ActualTheme == ElementTheme.Dark);
+        if (problem is null) Say(path == _downloads ? "Here are your downloads." : $"Here it is: {Path.GetFileName(path)}, in {Path.GetFileName(_downloads)}.", AssistantMood.Happy);
+        else Say(problem, AssistantMood.Sorry);
     }
 
     private Task SwitchXRay(bool on, string? app)
@@ -212,6 +248,7 @@ public sealed partial class MainPage : Page
         companion.SetTheme(ActualTheme);
         companion.TalkRequested += ToggleListening;
         companion.XRayRequested += () => _ = ToggleXRay();
+        companion.FriendRequested += () => RunPhrase("change your look", Modality.Visual);
         Reflect();
     }
 
@@ -328,6 +365,7 @@ public sealed partial class MainPage : Page
         var open = view == "message";
         var preview = view == "inbox" && w.SelectedEmail is not null;
         _onScreen.Show(MessagePanel, open || preview);
+        _onScreen.Show(FileCard, (open || preview) && w.SelectedEmail?.File is not null);
         _onScreen.Show(MessageActions, open);
         _onScreen.Show(OpenButton, preview);
         _onScreen.Show(EmptyPanel, view == "inbox" && !preview);
@@ -344,6 +382,14 @@ public sealed partial class MainPage : Page
             MessageAvatar.Background = MessageRow.TintOf(m.Sender);
             MessageSubject.Text = m.Subject;
             MessageBody.Text = m.Body;
+            if (m.File is { } file)
+            {
+                var saved = w.SavedFile is { } s && s.Message == m.Id ? s.Path : null;
+                FileName.Text = file.Name;
+                FileFacts.Text = saved is null ? $"{Math.Max(1, (file.Bytes().Length + 500) / 1000)} KB" : $"Saved in {Path.GetFileName(Path.GetDirectoryName(saved))}";
+                _onScreen.Show(SaveFileButton, open && saved is null);
+                _onScreen.Show(ShowFileButton, open && saved is not null);
+            }
             if (_shown.Length > 0 && _shown != m.Id) Motion.Arrive(MessagePanel);
             _shown = m.Id;
         }
@@ -587,6 +633,8 @@ public sealed partial class MainPage : Page
     private void OnCompose(object s, RoutedEventArgs e) => RunAll(FromInbox(new ActionRequest("compose")), Modality.Visual);
     private void OnReply(object s, RoutedEventArgs e) { Run(new ActionRequest("reply"), Modality.Visual); BodyBox.Focus(FocusState.Programmatic); }
     private void OnRead(object s, RoutedEventArgs e) => Run(new ActionRequest("read"), Modality.Visual);
+    private void OnSaveFile(object s, RoutedEventArgs e) => Run(new ActionRequest("saveAttachment"), Modality.Visual);
+    private void OnShowFile(object s, RoutedEventArgs e) => _ = ShowFile();
     private void OnArchive(object s, RoutedEventArgs e) => Run(new ActionRequest("archive"), Modality.Visual);
     private void OnBack(object s, RoutedEventArgs e) => Run(new ActionRequest("back"), Modality.Visual);
     private void OnCancel(object s, RoutedEventArgs e) => Run(new ActionRequest("cancel"), Modality.Visual);

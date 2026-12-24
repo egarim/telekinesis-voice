@@ -25,6 +25,7 @@ public static class Assistant
     public static IReadOnlyList<string> Suggestions(Workspace workspace) => workspace.View switch
     {
         "home" or "inbox" => new[] { "Open the latest message from Javier", "New message", "Where am I" },
+        "message" when workspace.SelectedEmail is { File: not null } m => new[] { workspace.SavedFile?.Message == m.Id ? "Show it in the explorer" : "Save the attachment", "Read it", "Archive it" },
         "message" => new[] { "Read it", "Reply that I got it, thanks", "Archive it" },
         "compose" when workspace.Pending is not null => new[] { "Confirm", "Cancel" },
         "compose" => new[] { "Save as draft", "Send it", "Cancel" },

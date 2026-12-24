@@ -38,15 +38,20 @@ internal sealed class TelekinesisEyes : IDisposable
         finally { _one.Release(); }
     }
 
+    /// <summary>TELEKINESIS is the command that runs it, when it is not simply installed.</summary>
+    public static ProcessStartInfo Command(params string[] args)
+    {
+        var command = (Environment.GetEnvironmentVariable("TELEKINESIS") is { Length: > 0 } set ? set : "telekinesis").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var start = new ProcessStartInfo(command[0]) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
+        foreach (var part in command.Skip(1).Concat(args)) start.ArgumentList.Add(part);
+        return start;
+    }
+
     private async Task OpenAsync(CancellationToken stop)
     {
         if (_process is { HasExited: false }) return;
         Close();
-        // TELEKINESIS is the command that runs it, when it is not simply installed.
-        var command = (Environment.GetEnvironmentVariable("TELEKINESIS") is { Length: > 0 } set ? set : "telekinesis").Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        var start = new ProcessStartInfo(command[0]) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
-        foreach (var part in command.Skip(1).Append("--read-only")) start.ArgumentList.Add(part);
-        _process = Process.Start(start) ?? throw new InvalidOperationException("Telekinesis did not start.");
+        _process = Process.Start(Command("--read-only")) ?? throw new InvalidOperationException("Telekinesis did not start.");
         _process.ErrorDataReceived += (_, _) => { };
         _process.BeginErrorReadLine();
         await AskAsync("initialize", new { protocolVersion = "2025-03-26", capabilities = new { }, clientInfo = new { name = "telekinesis-voice", version = "0.1" } }, stop);

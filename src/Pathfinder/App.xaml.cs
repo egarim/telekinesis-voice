@@ -12,7 +12,9 @@ public partial class App : Application
         var start = Environment.GetCommandLineArgs().Skip(1).FirstOrDefault(a => !a.StartsWith("--"));
         _window = new Window { Title = "Pathfinder" };
         _window.AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1180, Height = 760 });
-        _window.Content = new MainPage(start);
+        var page = new MainPage(start);
+        page.Sent += () => _window.Activate(); // another program may have pressed Go: show the result
+        _window.Content = page;
         _window.SetWindowIcon();
         _window.Activate();
     }
