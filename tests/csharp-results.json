@@ -1,0 +1,279 @@
+{
+  "scope": "C# core: structured actions and deterministic phrases. Not tested here: Uno UI, audio, speech services, AT-SPI/Orca, humans, real mail.",
+  "runtime": ".NET 10.0.16 on Ubuntu 24.04.4 LTS",
+  "passed": 38,
+  "total": 38,
+  "resolverLatencyMs": {
+    "p50": 0.002,
+    "p95": 0.0053,
+    "runs": 2000
+  },
+  "results": [
+    {
+      "id": "S01",
+      "name": "Home help",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S02",
+      "name": "Where am I in inbox",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S03",
+      "name": "Back to home",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S04",
+      "name": "Back boundary",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S05",
+      "name": "Next first selection",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S06",
+      "name": "Next second selection",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S07",
+      "name": "Previous selection",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S08",
+      "name": "Previous boundary",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S09",
+      "name": "Search by sender",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S10",
+      "name": "Search empty result",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S11",
+      "name": "Ambiguous sender",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S12",
+      "name": "Missing sender",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S13",
+      "name": "Require selection",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S14",
+      "name": "Open default action",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S15",
+      "name": "Return restores selection",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S16",
+      "name": "Read message",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S17",
+      "name": "Save reply draft",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S18",
+      "name": "Request confirm only",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S19",
+      "name": "Confirm synthetic send",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S20",
+      "name": "Reject send",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S21",
+      "name": "Confirm without request",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S22",
+      "name": "Change after confirmation",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S23",
+      "name": "No implicit commands in dictation",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S24",
+      "name": "Blank required fields",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S25",
+      "name": "Unsaved back",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S26",
+      "name": "Archive selected",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S27",
+      "name": "No action outside current view",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S28",
+      "name": "Create nonconflicting calendar event",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S29",
+      "name": "Reject calendar conflict",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "S30",
+      "name": "Read document",
+      "kind": "shared-scenario",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "C01",
+      "name": "C# semantic model matches spec/application.json",
+      "kind": "contract",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "D01",
+      "name": "Voice script: latest from Javier, reply, save as draft; file readback has 1 draft, 0 sent",
+      "kind": "demo",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "D02",
+      "name": "Visual, voice and agent requests give identical state and log",
+      "kind": "demo",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "H01",
+      "name": "Dictated \u0027send \u2026 confirm\u0027 is text; an edit voids a pending confirmation",
+      "kind": "held-out",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "H02",
+      "name": "An agent request outside the view is refused and changes nothing",
+      "kind": "held-out",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "H03",
+      "name": "\u0027select Javier\u0027 with two Javier messages asks, never guesses",
+      "kind": "held-out",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "H04",
+      "name": "An unknown phrase runs nothing and says how to get help",
+      "kind": "held-out",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "H05",
+      "name": "A typed argument is required: an empty one is refused",
+      "kind": "held-out",
+      "result": "PASS",
+      "problems": []
+    }
+  ]
+}
