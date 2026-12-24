@@ -22,7 +22,7 @@ public sealed partial class Companion : UserControl
 
     public void Raise() => DesktopWindow.Raise(_window);
 
-    public event Action? TalkRequested, XRayRequested;
+    public event Action? TalkRequested, XRayRequested, FriendRequested;
 
     /// <summary>The middle of the assistant's body on the screen.</summary>
     public PointInt32 Hand { get { var at = _window.AppWindow.Position; return new() { X = at.X + Wide / 2 - 40, Y = at.Y + BodyTop + 100 }; } }
@@ -51,12 +51,14 @@ public sealed partial class Companion : UserControl
         Body.Click += (_, _) => { if (!_dragged) ToggleMail(); _dragged = false; };
         TalkTool.Click += (_, _) => TalkRequested?.Invoke();
         XRayTool.Click += (_, _) => XRayRequested?.Invoke();
+        FriendTool.Click += (_, _) => FriendRequested?.Invoke();
         QuitTool.Click += (_, _) => Application.Current.Exit();
         Root.PointerEntered += (_, _) => Hover(true);
         // The buttons wait: the way down to them leads past the edge of the body, and a hand may be slow or shake.
         Root.PointerExited += (_, _) => { _linger.Stop(); _linger.Start(); };
         TalkTool.GotFocus += (_, _) => Hover(true);
         XRayTool.GotFocus += (_, _) => Hover(true);
+        FriendTool.GotFocus += (_, _) => Hover(true);
         QuitTool.GotFocus += (_, _) => Hover(true);
         Loaded += (_, _) =>
         {

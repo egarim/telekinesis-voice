@@ -22,7 +22,7 @@ public static class SemanticModel
     {
         new ViewDescriptor("home", ViewKind.Navigation, null, null, new[] { "openInbox", "openCalendar", "openDocuments" }, "Home"),
         new ViewDescriptor("inbox", ViewKind.Collection, "email", "open", new[] { "select", "next", "previous", "search", "open", "compose" }, "Inbox"),
-        new ViewDescriptor("message", ViewKind.Detail, "email", null, new[] { "read", "reply", "archive", "appointment" }, "Message"),
+        new ViewDescriptor("message", ViewKind.Detail, "email", null, new[] { "read", "reply", "saveAttachment", "archive", "appointment" }, "Message"),
         new ViewDescriptor("compose", ViewKind.Form, "draft", null, new[] { "setRecipient", "setBody", "saveDraft", "requestSend", "confirm" }, "Compose"),
         new ViewDescriptor("calendar", ViewKind.Collection, "event", null, new[] { "createEvent" }, "Calendar"),
         new ViewDescriptor("event", ViewKind.Form, "event", null, new[] { "setTitle", "setTime", "saveEvent" }, "Event"),
@@ -36,6 +36,7 @@ public static class SemanticModel
         new ActionDescriptor("select", "Select a message", TakesArgument: true), new ActionDescriptor("next", "Next message"), new ActionDescriptor("previous", "Previous message"),
         new ActionDescriptor("search", "Search", TakesArgument: true), new ActionDescriptor("open", "Open message"), new ActionDescriptor("compose", "New message"),
         new ActionDescriptor("read", "Read aloud"), new ActionDescriptor("reply", "Reply"),
+        new ActionDescriptor("saveAttachment", "Save attachment", Postcondition: "one new file, read back; no file replaced"),
         new ActionDescriptor("archive", "Archive", Postcondition: "selected message marked archived"), new ActionDescriptor("appointment", "Make an appointment"),
         new ActionDescriptor("setRecipient", "Set recipient", TakesArgument: true), new ActionDescriptor("setBody", "Set message text", TakesArgument: true),
         new ActionDescriptor("saveDraft", "Save as draft", Postcondition: "persist draft; no send"),

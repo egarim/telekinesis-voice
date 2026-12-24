@@ -251,7 +251,8 @@ public sealed partial class MainPage : Page
     // Everything is selected on arrival, so a paste replaces the old path.
     private void OnPathFocus(object s, RoutedEventArgs e) => DispatcherQueue.TryEnqueue(PathBox.SelectAll);
 
-    private void OnGo(object s, RoutedEventArgs e) => Go(PathBox.Text);
+    public event Action? Sent;
+    private void OnGo(object s, RoutedEventArgs e) { Go(PathBox.Text); Sent?.Invoke(); }
     private void OnUp(object s, RoutedEventArgs e) => Up();
     private void OnBack(object s, RoutedEventArgs e) => Back();
     private void OnPathShortcut(KeyboardAccelerator s, KeyboardAcceleratorInvokedEventArgs e) { e.Handled = true; PathBox.Focus(FocusState.Keyboard); PathBox.SelectAll(); }

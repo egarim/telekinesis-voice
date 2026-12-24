@@ -88,6 +88,16 @@ public static partial class EverydayPhrases
             if (ReadThis().IsMatch(p)) return Do(new ActionRequest("read"));
             if (Archive().IsMatch(p)) return Do(new ActionRequest("archive"));
         }
+        if (w.View != "compose" && SaveFile().IsMatch(p))
+        {
+            var with = w.Inbox.Where(e => e.File is not null && (sender is null || e.Sender == sender)).ToList();
+            var file = with.FirstOrDefault(e => Words($"{e.File!.Name} {e.Subject}".ToLowerInvariant().Replace('.', ' ')).Any(t => Regex.IsMatch(p, $@"\b{Regex.Escape(t)}\b")));
+            // With a message open it is the one here, unless another was named.
+            if (w.View == "message" && w.SelectedEmail is { } here && (sender is null || here.Sender == sender) && (file is null || file.Id == here.Id)) return Do(new ActionRequest("saveAttachment"));
+            file ??= sender is not null ? with.FirstOrDefault() : null;
+            if (file is not null) return new(Open(w, file, read: false).Append(new("saveAttachment")).ToList());
+            return Tell(sender is not null ? $"{sender} sent no file." : "Which message is it in? Say, for example, save the attachment from " + (w.Inbox.FirstOrDefault(e => e.File is not null)?.Sender ?? "someone") + ".");
+        }
         if (GoBack().IsMatch(p)) return Do(new ActionRequest("back"));
         if (Lost().IsMatch(p)) return Do(new ActionRequest("help"));
 
@@ -143,11 +153,11 @@ public static partial class EverydayPhrases
         return steps;
     }
 
-    internal static List<ActionRequest> Open(Workspace w, Email e, bool keepSearch = false)
+    internal static List<ActionRequest> Open(Workspace w, Email e, bool keepSearch = false, bool read = true)
     {
-        if (w.View == "message" && w.Selected == e.Id) return new() { new("read") };
+        if (w.View == "message" && w.Selected == e.Id) return read ? new() { new("read") } : new();
         var hidden = !w.VisibleEmails.Any(v => v.Id == e.Id);
-        return ToInbox(w, keepSearch || !hidden).Concat(new ActionRequest[] { new("select", e.Id), new("open"), new("read") }).ToList();
+        return ToInbox(w, keepSearch || !hidden).Concat(new ActionRequest[] { new("select", e.Id), new("open"), new("read") }).SkipLast(read ? 0 : 1).ToList();
     }
 
     private static IEnumerable<string> Words(string subject) =>
@@ -179,6 +189,7 @@ public static partial class EverydayPhrases
     [GeneratedRegex(@"\b(?:don't|do not|never|not)\b")] private static partial Regex Negated();
     [GeneratedRegex(@"\b(?:delete|erase|trash|throw)\b")] private static partial Regex Delete();
     [GeneratedRegex(@"^(?:read|repeat)(?: (?:it|this|that|the message|this message))?(?: (?:to me|aloud|out loud|again))*$|^what (?:does|did) (?:it|this|he|she|they|the message|this message) (?:say|want|write)$|^what is it about$")] private static partial Regex ReadThis();
+    [GeneratedRegex(@"^(?:save|download|keep|store|get)\b.*\b(?:attachments?|files?|photos?|pictures?|images?|documents?|invoice|recipe)\b")] private static partial Regex SaveFile();
     [GeneratedRegex(@"^(?:archive|put away|file)(?: (?:it|this|that|(?:the|this) message|this one))?$")] private static partial Regex Archive();
     [GeneratedRegex(@"^(?:go |take me |get )?back(?: (?:to )?(?:the |my )?(?:inbox|list|messages))?$|^close (?:it|this|the message)$")] private static partial Regex GoBack();
     [GeneratedRegex(@"^(?:i(?:'m| am) lost|help(?: me)?|what (?:can|should) (?:i|you) (?:do|say)(?: here| now)?|what now|what are my options)$")] private static partial Regex Lost();

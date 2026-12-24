@@ -10,12 +10,14 @@ public sealed class Workspace
 {
     private readonly Fixture _fixture;
     private readonly IMailStore _store;
+    private readonly IFileStore _files;
     private readonly List<(string View, string? Selected, string Filter)> _history = new();
     private readonly List<LogEntry> _log = new();
     private string _lastSpeech = "";
 
-    public Workspace(Fixture? fixture = null, IMailStore? store = null)
+    public Workspace(Fixture? fixture = null, IMailStore? store = null, IFileStore? files = null)
     {
+        _files = files ?? new NoFiles();
         _fixture = fixture ?? Fixture.Default;
         _store = store ?? new MemoryMailStore();
         Events = _fixture.Events.ToList();
@@ -31,6 +33,8 @@ public sealed class Workspace
     /// <summary>The exact draft a confirm would send; cleared by any edit, cancel or view change.</summary>
     public Draft? Pending { get; private set; }
     public string? Document { get; private set; }
+    /// <summary>The attachment saved last: its message and where it is.</summary>
+    public (string Message, string Path)? SavedFile { get; private set; }
     public string Status { get; private set; } = Core.Status.Ready;
     /// <summary>Bumped on every accepted change; a screen or agent can tell its picture is stale.</summary>
     public int StateVersion { get; private set; }
@@ -178,6 +182,11 @@ public sealed class Workspace
                 Pop();
                 // Verified means read back from the store, not assumed from the call.
                 return _store.Reload().Drafts.Count > 0 ? Core.Status.Verified : Core.Status.Invalid;
+            case "saveAttachment":
+                if (SelectedEmail?.File is not { } file) return Core.Status.NotFound;
+                if (_files.Add(file.Name, file.Bytes()) is not { } path) return Core.Status.Invalid;
+                SavedFile = (SelectedEmail.Id, path);
+                return Core.Status.Verified;
             case "archive":
                 if (Selected is null) return Core.Status.SelectionRequired;
                 Archived.Add(Selected);
@@ -248,6 +257,8 @@ public sealed class Workspace
         switch (status)
         {
             case Core.Status.Unavailable: return $"{SemanticModel.Actions.GetValueOrDefault(r.Action)?.Label ?? r.Action} is not available in {view}.";
+            case Core.Status.Invalid when r.Action == "saveAttachment": return "I could not save it. Nothing was changed.";
+            case Core.Status.NotFound when r.Action == "saveAttachment": return "This message has no attachment.";
             case Core.Status.Invalid: return View == "compose" ? "The message needs a recipient and text first." : "That needs more information.";
             case Core.Status.Ambiguous: return $"More than one message is from {r.Argument}. Say the latest, or say next to step through them.";
             case Core.Status.NotFound: return $"No message from {r.Argument}.";
@@ -269,7 +280,7 @@ public sealed class Workspace
                      : View == "compose" && Draft is { } d ? $"Writing to {(d.Recipient.Length > 0 ? d.Recipient : "nobody yet")}."
                      : $"{view}.";
             case "read":
-                return View == "message" && SelectedEmail is { } e ? $"From {e.Sender}. Subject: {e.Subject}. {e.Body}"
+                return View == "message" && SelectedEmail is { } e ? $"From {e.Sender}. Subject: {e.Subject}. {e.Body}{(e.File is { } f ? $" A file came with it: {f.Name}." : "")}"
                      : View == "document" ? _fixture.Documents.First(x => x.Id == Document).Body : "Nothing to read here.";
             case "open": return SelectedEmail is { } o ? $"Opened {o.Sender}: {o.Subject}." : "Opened.";
             case "openInbox": return $"Inbox. {Listing()}";
@@ -284,6 +295,7 @@ public sealed class Workspace
                 var saved = _store.Drafts[^1];
                 return $"Draft saved to {saved.Recipient}: {saved.Body} Not sent. Drafts: {_store.Drafts.Count}, sent: {_store.Sent.Count}.";
             }
+            case "saveAttachment": return $"Saved {System.IO.Path.GetFileName(SavedFile!.Value.Path)} in {System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(SavedFile.Value.Path))}.";
             case "archive": return "Archived.";
             case "back": return $"Back in {view}.";
             default: return $"{SemanticModel.Actions.GetValueOrDefault(r.Action)?.Label ?? r.Action}.";

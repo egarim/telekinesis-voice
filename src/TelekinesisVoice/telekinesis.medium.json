@@ -5,6 +5,7 @@
     "Message": {
       "elements": [
         { "semanticId": "mail.reply", "role": "button", "name": "Reply", "intent": "mail.reply", "risk": "read", "actions": ["invoke"] },
+        { "semanticId": "mail.attachment.save", "role": "button", "name": "Save attachment", "intent": "mail.attachment.save", "risk": "write", "description": "Writes a new file in Downloads. Never replaces one.", "actions": ["invoke"] },
         { "semanticId": "mail.archive", "role": "button", "name": "Archive", "intent": "mail.archive", "risk": "write", "actions": ["invoke"] },
         { "semanticId": "assistant.archive", "role": "button", "name": "Archive it", "intent": "mail.archive", "risk": "write", "actions": ["invoke"] }
       ]

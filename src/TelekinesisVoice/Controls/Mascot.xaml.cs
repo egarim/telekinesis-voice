@@ -15,7 +15,16 @@ public sealed partial class Mascot : UserControl
     public static readonly DependencyProperty SpeakingProperty = DependencyProperty.Register(
         nameof(Speaking), typeof(bool), typeof(Mascot), new PropertyMetadata(false, (d, _) => ((Mascot)d).Draw(false)));
     public static readonly DependencyProperty ShellProperty = DependencyProperty.Register(
-        nameof(Shell), typeof(Brush), typeof(Mascot), new PropertyMetadata(new SolidColorBrush(ColorFor(AssistantMood.Idle))));
+        nameof(Shell), typeof(Brush), typeof(Mascot), new PropertyMetadata(new SolidColorBrush(ColorFor(AssistantMood.Idle, MascotKind.Caret))));
+
+    /// <summary>Who the assistant is now; every drawing of it follows. A drawing with its own <see cref="Kind"/> does not.</summary>
+    public static MascotKind Current { get => _current; set { _current = value; CurrentChanged?.Invoke(); } }
+    private static MascotKind _current;
+    private static event Action? CurrentChanged;
+
+    /// <summary>Set to draw one character whoever is chosen, for the design sheet.</summary>
+    public MascotKind? Kind { get; set; }
+    private MascotKind Who => Kind ?? Current;
 
     private readonly bool _animate;
     private bool _measured;
@@ -24,8 +33,9 @@ public sealed partial class Mascot : UserControl
     {
         InitializeComponent();
         _animate = AnimationsWanted();
-        Loaded += (_, _) => Draw(true);
-        Unloaded += (_, _) => { foreach (var s in new[] { Bob, Blink, Talk, Pulse, Tap, Hop }) s.Stop(); };
+        Action follow = () => Draw(true);
+        Loaded += (_, _) => { CurrentChanged -= follow; CurrentChanged += follow; Draw(true); };
+        Unloaded += (_, _) => { CurrentChanged -= follow; foreach (var s in new[] { Bob, Blink, Talk, Pulse, Tap, Hop }) s.Stop(); };
     }
 
     public AssistantMood Mood { get => (AssistantMood)GetValue(MoodProperty); set => SetValue(MoodProperty, value); }
@@ -43,7 +53,15 @@ public sealed partial class Mascot : UserControl
     private void Draw(bool moodChanged)
     {
         var m = Mood;
-        Shell = new SolidColorBrush(ColorFor(m));
+        Shell = new SolidColorBrush(ColorFor(m, Who));
+        Show(CaretBody, Who == MascotKind.Caret);
+        Show(CatBody, Who == MascotKind.Cat);
+        Show(GhostBody, Who == MascotKind.Ghost);
+        Show(FolderBody, Who == MascotKind.Folder);
+        Show(ToastBody, Who == MascotKind.Toast);
+        Show(ChefHat, Who == MascotKind.Toast);
+        Show(Legs, Who != MascotKind.Ghost); // it floats
+        Visor.RadiusX = Visor.RadiusY = Who switch { MascotKind.Ghost => 40, MascotKind.Cat => 32, _ => 11 };
         Show(ArmsUp, m == AssistantMood.Happy);
         Show(ArmsAsk, m is AssistantMood.Asking or AssistantMood.Listening);
         Show(ArmTap, m == AssistantMood.Checking);
@@ -80,7 +98,7 @@ public sealed partial class Mascot : UserControl
 
     private static Windows.UI.Color Rgb(byte r, byte g, byte b) => Windows.UI.Color.FromArgb(255, r, g, b);
 
-    private static Windows.UI.Color ColorFor(AssistantMood mood) => mood switch
+    private static Windows.UI.Color ColorFor(AssistantMood mood, MascotKind who) => mood switch
     {
         AssistantMood.Checking => Rgb(0xF5, 0xA6, 0x98),
         AssistantMood.Listening => Rgb(0xF2, 0x8B, 0x7A),
@@ -88,7 +106,15 @@ public sealed partial class Mascot : UserControl
         AssistantMood.Asking => Rgb(0xF0, 0xB4, 0x3C),
         AssistantMood.Happy => Rgb(0x6F, 0xC2, 0x6B),
         AssistantMood.Sorry => Rgb(0x8E, 0x9A, 0xB5),
-        _ => Rgb(0x6F, 0x97, 0xF5),
+        // A mood has the same colour on everyone; only at rest does each have its own.
+        _ => who switch
+        {
+            MascotKind.Cat => Rgb(0xE5, 0x8F, 0xC0),
+            MascotKind.Ghost => Rgb(0x5B, 0xC4, 0xBE),
+            MascotKind.Folder => Rgb(0x4F, 0xB0, 0xE8),
+            MascotKind.Toast => Rgb(0xC9, 0x8A, 0x4B),
+            _ => Rgb(0x6F, 0x97, 0xF5),
+        },
     };
 
     private static bool AnimationsWanted()
