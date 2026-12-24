@@ -22,7 +22,7 @@ internal sealed class OnScreen
         var home = _parts.First(p => p.Part == part).Home;
         part.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
         if (!shown) home.Children.Remove(part);
-        else if (!home.Children.Contains(part)) home.Children.Add(part);
+        else if (!home.Children.Contains(part)) { home.Children.Add(part); Motion.Arrive(part); }
     }
 }
 

@@ -16,10 +16,16 @@ public sealed partial class Companion : UserControl
     private const int Wide = 300, Tall = 400, BodyWide = 150, BodyTop = 186;
     private readonly Window _window, _mail;
     private readonly DispatcherTimer _quiet = new() { Interval = TimeSpan.FromSeconds(7) };
+    private readonly DispatcherTimer _linger = new() { Interval = TimeSpan.FromSeconds(2) };
     private Windows.Foundation.Point _grip;
     private bool _pressed, _dragged, _over;
 
-    public event Action? TalkRequested;
+    public void Raise() => DesktopWindow.Raise(_window);
+
+    public event Action? TalkRequested, XRayRequested;
+
+    /// <summary>The middle of the assistant's body on the screen.</summary>
+    public PointInt32 Hand { get { var at = _window.AppWindow.Position; return new() { X = at.X + Wide / 2 - 40, Y = at.Y + BodyTop + 100 }; } }
 
     public Companion(Window mail)
     {
@@ -38,25 +44,29 @@ public sealed partial class Companion : UserControl
         // The mail window's close button puts it away; the assistant stays. Quit is on the assistant.
         _mail.AppWindow.Closing += (_, e) => { e.Cancel = true; HideMail(); };
         _quiet.Tick += (_, _) => { _quiet.Stop(); ShowBubble(false); };
+        _linger.Tick += (_, _) => { _linger.Stop(); Hover(false); };
         Body.AddHandler(PointerPressedEvent, new PointerEventHandler(OnPressed), true);
         Body.AddHandler(PointerMovedEvent, new PointerEventHandler(OnMoved), true);
         Body.AddHandler(PointerReleasedEvent, new PointerEventHandler(OnReleased), true);
         Body.Click += (_, _) => { if (!_dragged) ToggleMail(); _dragged = false; };
         TalkTool.Click += (_, _) => TalkRequested?.Invoke();
+        XRayTool.Click += (_, _) => XRayRequested?.Invoke();
         QuitTool.Click += (_, _) => Application.Current.Exit();
         Root.PointerEntered += (_, _) => Hover(true);
-        Root.PointerExited += (_, _) => Hover(false);
+        // The buttons wait: the way down to them leads past the edge of the body, and a hand may be slow or shake.
+        Root.PointerExited += (_, _) => { _linger.Stop(); _linger.Start(); };
         TalkTool.GotFocus += (_, _) => Hover(true);
+        XRayTool.GotFocus += (_, _) => Hover(true);
         QuitTool.GotFocus += (_, _) => Hover(true);
         Loaded += (_, _) =>
         {
-            ClearLayersBehind();
+            DesktopWindow.SeeThrough(this);
             // After the window manager has taken the window in: it ignores these before that.
             var settle = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
             settle.Tick += (_, _) =>
             {
                 settle.Stop();
-                ClearLayersBehind();
+                DesktopWindow.SeeThrough(this);
                 DesktopWindow.Float(_window);
                 var area = DesktopWindow.WorkArea();
                 _window.AppWindow.Move(new PointInt32 { X = area.X + area.Width - Wide - 24, Y = area.Y + area.Height - Tall - 24 });
@@ -64,23 +74,8 @@ public sealed partial class Companion : UserControl
             settle.Start();
             LimitClicks();
         };
+        DesktopWindow.Unlisted(_window);
         _window.Activate();
-    }
-
-    /// <summary>
-    /// Uno puts a panel in the theme's background colour under the window's content, and paints it again whenever the
-    /// desktop's theme is applied (also once shortly after the start). Here it must be see-through.
-    /// </summary>
-    private void ClearLayersBehind()
-    {
-        var clear = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
-        for (var up = VisualTreeHelper.GetParent(this); up is not null; up = VisualTreeHelper.GetParent(up))
-        {
-            if (up is Panel panel) panel.Background = clear;
-            else if (up is Border border) border.Background = clear;
-            else if (up is Control control) control.Background = clear;
-            else if (up is ContentPresenter presenter) presenter.Background = clear;
-        }
     }
 
     public bool MailShown => (_mail.AppWindow.Presenter as OverlappedPresenter)?.State != OverlappedPresenterState.Minimized;
@@ -160,6 +155,8 @@ public sealed partial class Companion : UserControl
 
     private void Hover(bool over)
     {
+        _linger.Stop();
+        if (_over == over) return;
         _over = over;
         Tools.Opacity = over ? 1 : 0;
         LimitClicks();
@@ -168,14 +165,14 @@ public sealed partial class Companion : UserControl
     private void ShowBubble(bool on)
     {
         Bubble.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => { ClearLayersBehind(); LimitClicks(); });
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => { DesktopWindow.SeeThrough(this); LimitClicks(); });
     }
 
     /// <summary>Clicks beside the assistant go to whatever is behind it.</summary>
     private void LimitClicks()
     {
         var areas = new List<RectInt32> { new() { X = (Wide - BodyWide) / 2, Y = BodyTop, Width = BodyWide, Height = 170 } };
-        if (_over) areas.Add(new() { X = 40, Y = BodyTop + 170, Width = Wide - 80, Height = 44 });
+        if (_over) areas.Add(new() { X = 0, Y = BodyTop + 100, Width = Wide, Height = 114 }); // the buttons, and room to reach them at an angle
         if (Bubble.Visibility == Visibility.Visible)
         {
             var h = (int)Math.Min(BodyTop, Bubble.ActualHeight + 8);

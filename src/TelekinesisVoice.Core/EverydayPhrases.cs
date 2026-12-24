@@ -103,7 +103,7 @@ public static partial class EverydayPhrases
         if (sender is not null && (Look().IsMatch(p) || p.Contains("message")))
             return new(ToInbox(w, keepSearch: true).Append(new("search", sender)).ToList());
         if (Someone().Match(p) is { Success: true } other && Look().IsMatch(p))
-            return Tell($"I see no message from {Title(other.Groups["who"].Value)}. You have messages from {string.Join(" and ", w.Inbox.Select(e => e.Sender).Distinct())}.");
+            return Tell($"I see no message from {Title(other.Groups["who"].Value)}. You have messages from {string.Join(" and ", w.Inbox.Select(e => e.Sender).Distinct().Take(4))}.") with { Lost = true };
 
         if (w.View == "inbox")
         {
@@ -116,20 +116,23 @@ public static partial class EverydayPhrases
             if (steps.Count == 0) steps.Add(new("where"));
             return new(steps);
         }
-        return Tell($"I heard “{raw.Trim()}”, but I am not sure what to do. {TryThese(w)}");
+        return NotSure(w);
     }
 
     private static Resolution Do(params ActionRequest[] requests) => new(requests);
     private static Resolution Tell(string words) => new(None, words);
 
-    private static string TryThese(Workspace w)
+    /// <summary>The phrase itself is shown beside this, so it is not read back.</summary>
+    internal static Resolution NotSure(Workspace w) => new(None, $"I am not sure what you want me to do. {TryThese(w)}", Lost: true);
+
+    internal static string TryThese(Workspace w)
     {
         var some = Assistant.Suggestions(w);
         return $"You can say: {some[0]}{(some.Count > 1 ? $", or {char.ToLowerInvariant(some[1][0])}{some[1][1..]}" : "")}.";
     }
 
     /// <summary>The way back to the list. An unsaved draft refuses the first step, and says so.</summary>
-    private static IEnumerable<ActionRequest> ToInbox(Workspace w, bool keepSearch = false)
+    internal static IEnumerable<ActionRequest> ToInbox(Workspace w, bool keepSearch = false)
     {
         if (w.View == "home") return new ActionRequest[] { new("openInbox") };
         var steps = new List<ActionRequest>();
@@ -138,7 +141,7 @@ public static partial class EverydayPhrases
         return steps;
     }
 
-    private static List<ActionRequest> Open(Workspace w, Email e, bool keepSearch = false)
+    internal static List<ActionRequest> Open(Workspace w, Email e, bool keepSearch = false)
     {
         if (w.View == "message" && w.Selected == e.Id) return new() { new("read") };
         var hidden = !w.VisibleEmails.Any(v => v.Id == e.Id);
@@ -146,7 +149,7 @@ public static partial class EverydayPhrases
     }
 
     private static IEnumerable<string> Words(string subject) =>
-        subject.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(t => t.Length > 3);
+        subject.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(t => t.Length > 3 && t is not ("your" or "from" or "here" or "with" or "wanted" or "ready" or "last" or "older"));
 
     private static string Title(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
@@ -166,9 +169,9 @@ public static partial class EverydayPhrases
     [GeneratedRegex(@"^(?:no|nope|wait|no,? wait|not yet|no,? thank(?:s| you)|(?:no,? )?(?:don't|do not)(?: send)?(?: (?:it|that|this))?)$")] private static partial Regex No();
     [GeneratedRegex(@"^(?:send|send (?:it|this|that|(?:the|my|this) (?:message|reply|answer)))(?: now)?$")] private static partial Regex Send();
     [GeneratedRegex(@"^(?:save|keep) (?:it|this|that|(?:the|my|this) (?:message|reply|answer|draft))(?: (?:for later|as (?:a )?draft))?$")] private static partial Regex Save();
-    [GeneratedRegex(@"^(?:write|send|compose|start|create|make)(?: me)? (?:an? )?(?:new )?message(?: to (?<who>[\p{L}'-]+))?(?:$|,? (?:saying|that says|and say|to say|telling)\b)")] private static partial Regex NewMessage();
+    [GeneratedRegex(@"^(?:write|send|compose|start|create|make)(?: me)? (?:an? )?(?:new )?message(?: to (?:my )?(?<who>[\p{L}'-]+))?(?:$|,? (?:saying|that says|and say|to say|telling)\b)")] private static partial Regex NewMessage();
     [GeneratedRegex(@"\b(?:saying|that says|and say|to say|telling (?:him|her|them))(?: that)?[,:]?\s+(?<text>.+)$", I | RegexOptions.Singleline)] private static partial Regex SayingWhat();
-    [GeneratedRegex(@"^(?:(?:tell|let) (?<who>[\p{L}'-]+)(?: know)?(?: that)?|(?:reply|answer|respond|write back|send (?:an? )?(?:reply|answer))(?: (?:to )?(?<who>(?!that\b|saying\b|with\b|and\b|to\b)[\p{L}'-]+))?(?: that| saying| with| and say(?: that)?| to say(?: that)?|:)|say(?: that)?)[,:]?\s+(?!(?:about|something|a joke)\b)(?<text>.+)$", I | RegexOptions.Singleline)] private static partial Regex Answer();
+    [GeneratedRegex(@"^(?:(?:tell|let) (?:my )?(?<who>[\p{L}'-]+)(?: know)?(?: that)?|(?:reply|answer|respond|write back|send (?:an? )?(?:reply|answer))(?: (?:to )?(?<who>(?!that\b|saying\b|with\b|and\b|to\b)[\p{L}'-]+))?(?: that| saying| with| and say(?: that)?| to say(?: that)?|:)|say(?: that)?)[,:]?\s+(?!(?:about|something|a joke)\b)(?<text>.+)$", I | RegexOptions.Singleline)] private static partial Regex Answer();
     [GeneratedRegex(@"^(?:reply|answer|respond|write back)(?: (?:to )?(?:it|this|that|him|her|them|(?:the |this )?message|[\p{L}'-]+))?$")] private static partial Regex JustReply();
     [GeneratedRegex(@"^(?:to |it's for |it is for |for )?(?<who>[\p{L}'-]+)$")] private static partial Regex Recipient();
     [GeneratedRegex(@"\b(?:don't|do not|never|not)\b")] private static partial Regex Negated();

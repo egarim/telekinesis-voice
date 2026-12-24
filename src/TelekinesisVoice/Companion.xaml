@@ -31,6 +31,7 @@
     </Button>
     <StackPanel x:Name="Tools" Grid.Row="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0">
       <Button x:Name="TalkTool" Content="Talk" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.Name="Talk" />
+      <Button x:Name="XRayTool" Content="X-ray" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.Name="X-ray: show what an agent sees" />
       <Button x:Name="QuitTool" Content="Quit" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.Name="Quit Telekinesis Voice" />
     </StackPanel>
   </Grid>

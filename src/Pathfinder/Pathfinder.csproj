@@ -1,0 +1,20 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+    <ApplicationTitle>Pathfinder</ApplicationTitle>
+    <ApplicationId>com.egarim.pathfinder</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <Description>A file explorer with a place to paste a path.</Description>
+    <UnoFeatures>SkiaRenderer;Material;</UnoFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The rows that can be chosen through the accessibility tree, and the way they move, are the mail's. -->
+    <Compile Include="..\TelekinesisVoice\OnScreen.cs" Link="Shared\OnScreen.cs" />
+    <Compile Include="..\TelekinesisVoice\Motion.cs" Link="Shared\Motion.cs" />
+    <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+  </ItemGroup>
+</Project>

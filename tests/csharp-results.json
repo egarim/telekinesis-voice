@@ -1,11 +1,11 @@
 {
   "scope": "C# core: structured actions and deterministic phrases. Not tested here: Uno UI, audio, speech services, AT-SPI/Orca, humans, real mail.",
   "runtime": ".NET 10.0.3 on Ubuntu 24.04.4 LTS",
-  "passed": 44,
-  "total": 44,
+  "passed": 47,
+  "total": 47,
   "resolverLatencyMs": {
-    "p50": 0.002,
-    "p95": 0.0059,
+    "p50": 0.0051,
+    "p95": 0.0177,
     "runs": 2000
   },
   "results": [
@@ -314,6 +314,27 @@
       "id": "W01",
       "name": "Window phrases match only whole phrases about the mail window",
       "kind": "desktop",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E01",
+      "name": "Everyday ways of asking do what was meant, and nothing is sent on a guess",
+      "kind": "phrases",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E02",
+      "name": "Whatever a model answers, it cannot send, and it cannot open what is not there",
+      "kind": "model",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E03",
+      "name": "Pasted paths, complaints and X-ray phrases are read as meant",
+      "kind": "phrases",
       "result": "PASS",
       "problems": []
     }
