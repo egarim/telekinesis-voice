@@ -3,6 +3,10 @@ namespace TelekinesisVoice.Core;
 /// <summary>Where a pasted path leads: a folder to show, the file to choose in it, and what to say when it is not exactly there.</summary>
 public sealed record PathTarget(string Folder, string? File, string? Notice)
 {
+    /// <summary>The path the way people write it: ~ for their own folder. <see cref="From"/> reads it back.</summary>
+    public static string Short(string path, string home) =>
+        path == home ? "~" : path.StartsWith(home.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar) ? "~" + path[home.TrimEnd(Path.DirectorySeparatorChar).Length..] : path;
+
     /// <summary>
     /// Takes a path the way people have it: with quotes around it, with ~, as a file:// address, with escaped spaces, of a
     /// folder or of a file. What does not exist leads to the closest folder that does, and says so.

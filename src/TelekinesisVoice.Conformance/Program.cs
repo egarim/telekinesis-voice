@@ -392,6 +392,7 @@ foreach (var c in scenarios)
         Is("~/My Files", files, null); Is("~", home, null); Is("$HOME/My Files/a b.txt", files, file); Is("My Files/Deep/..", files, null);
         if (!OperatingSystem.IsWindows()) Is(file.Replace(" ", "\\ "), files, file);
         Is(Path.Combine(files, "gone", "deeper.txt"), files, null, notice: true);
+        if (PathTarget.Short(home, home) != "~" || PathTarget.Short(Path.Combine(home, "a b"), home) != "~/a b" || PathTarget.Short(home + "x", home) != home + "x" || PathTarget.From("~/a b", home, home) is null) problems.Add("a path is not shown the short way");
         if (PathTarget.From("   ", home, home) is not null) problems.Add("an empty paste goes somewhere");
     }
     finally { Directory.Delete(home, true); }
