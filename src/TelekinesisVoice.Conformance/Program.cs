@@ -131,6 +131,122 @@ foreach (var c in scenarios)
     Record("H05", "A typed argument is required: an empty one is refused", empty.Status == Status.Unavailable || empty.Status == Status.Invalid ? new() : new() { empty.Status }, "held-out");
 }
 
+// 5b. The assistant's face and suggestions follow the real outcome and the real view.
+{
+    var problems = new List<string>();
+    var w = new Workspace();
+    void Face(string action, string? arg, AssistantMood want)
+    {
+        var o = w.Execute(new ActionRequest(action, arg), Modality.Test);
+        if (Assistant.MoodFor(o) != want) problems.Add($"{action} -> {o.Status}: {Assistant.MoodFor(o)}, want {want}");
+    }
+    Face("openInbox", null, AssistantMood.Idle);
+    Face("open", null, AssistantMood.Sorry); // nothing selected
+    Face("select", "Javier", AssistantMood.Asking); // two of them
+    Face("select", "m1", AssistantMood.Idle);
+    Face("open", null, AssistantMood.Idle);
+    Face("reply", null, AssistantMood.Idle);
+    Face("requestSend", null, AssistantMood.Sorry); // no text yet
+    Face("setBody", "I will attend.", AssistantMood.Idle);
+    Face("back", null, AssistantMood.Asking); // the draft is not saved
+    Face("requestSend", null, AssistantMood.Asking);
+    if (Assistant.Resting(w) != AssistantMood.Asking) problems.Add("stopped asking while a send still waits");
+    Face("setBody", "I will be there.", AssistantMood.Idle);
+    if (Assistant.Resting(w) != AssistantMood.Idle) problems.Add("still asking after an edit voided the send");
+    Face("saveDraft", null, AssistantMood.Happy);
+    Record("A01", "The assistant is happy only after a verified result, asks while a send waits, and is sorry when refused", problems, "assistant");
+}
+{
+    var problems = new List<string>();
+    void Check(string where, Workspace w)
+    {
+        foreach (var phrase in Assistant.Suggestions(w))
+        {
+            var r = PhraseResolver.Resolve(phrase, w);
+            if (!r.Understood) problems.Add($"{where}: \"{phrase}\" is not understood");
+            else if (!SemanticModel.IsAvailable(w.View, r.Requests[0].Action)) problems.Add($"{where}: \"{phrase}\" is not available");
+        }
+    }
+    var w = new Workspace();
+    w.Execute(new("openInbox")); Check("inbox", w);
+    w.Execute(new("select", "m1")); w.Execute(new("open")); Check("message", w);
+    w.Execute(new("reply")); w.Execute(new("setBody", "Hello.")); Check("compose", w);
+    w.Execute(new("requestSend")); Check("confirming", w);
+    foreach (var view in new[] { "openCalendar", "openDocuments" }) { var other = new Workspace(); other.Execute(new(view)); Check(view, other); }
+    Record("A02", "Every suggested phrase is understood and available where it is shown", problems, "assistant");
+}
+
+// 5c. The three physical keys.
+{
+    var problems = new List<string>();
+    const TalkKey F = TalkKey.F, J = TalkKey.J, Space = TalkKey.Space, Up = TalkKey.None;
+    static TimeSpan Ms(int n) => TimeSpan.FromMilliseconds(n);
+    void Expect(string what, KeyGesture got, KeyGesture want) { if (got != want) problems.Add($"{what}: {got}, want {want}"); }
+    // Holds a chord from a fresh start and lists everything it caused.
+    List<KeyGesture> Hold(TalkKey keys, int ms, bool alone = true) { var k = new KeyGestures(); var all = new List<KeyGesture>(); for (var t = 0; t <= ms; t += 20) all.Add(k.Update(keys, alone, Ms(t))); all.Add(k.Update(Up, true, Ms(ms + 20))); return all.Where(g => g != KeyGesture.None).ToList(); }
+    void Causes(string what, List<KeyGesture> got, params KeyGesture[] want) { if (!got.SequenceEqual(want)) problems.Add($"{what}: [{string.Join(",", got)}]"); }
+    Causes("F+J", Hold(F | J, 1000), KeyGesture.TalkStart, KeyGesture.TalkStop);
+    Causes("Space+J", Hold(Space | J, 1000), KeyGesture.Yes);
+    Causes("Space+F", Hold(Space | F, 1000), KeyGesture.No);
+    Causes("all three", Hold(F | J | Space, 1000), KeyGesture.Where);
+    foreach (var one in new[] { F, J, Space }) Causes($"{one} alone", Hold(one, 5000));
+    foreach (var two in new[] { F | J, Space | J, Space | F, F | J | Space }) { Causes($"{two} while typing", Hold(two, 280)); Causes($"{two} with another key", Hold(two, 2000, alone: false)); }
+    Causes("a stuck key", Hold(F | J, 60000), KeyGesture.TalkStart, KeyGesture.TalkStop);
+
+    var h = new KeyGestures();
+    h.Update(F, true, Ms(0)); h.Update(F | J, true, Ms(200)); // fingers land one after the other
+    Expect("counts from the last finger", h.Update(F | J, true, Ms(400)), KeyGesture.None);
+    Expect("then starts", h.Update(F | J, true, Ms(500)), KeyGesture.TalkStart);
+    Expect("another key while talking", h.Update(F | J, false, Ms(600)), KeyGesture.None);
+    Expect("Space throws it away", h.Update(F | J | Space, true, Ms(700)), KeyGesture.TalkCancel);
+    Expect("not also a Where", h.Update(F | J | Space, true, Ms(1500)), KeyGesture.None);
+    Expect("letting go of F first is not a Yes", h.Update(J | Space, true, Ms(2500)), KeyGesture.None);
+    h.Update(Up, true, Ms(2600)); h.Update(J | Space, true, Ms(2700));
+    Expect("works again after all are up", h.Update(J | Space, true, Ms(3000)), KeyGesture.Yes);
+    Record("T01", "Three keys: each chord does its one thing, single keys and typing do nothing, no chord slides into another", problems, "keys");
+
+    var w = new Workspace(); problems = new();
+    w.Execute(new("openInbox")); w.Execute(new("select", "m1")); w.Execute(new("open")); w.Execute(new("reply")); w.Execute(new("setBody", "Hello.")); w.Execute(new("requestSend"));
+    w.Execute(new("back"), Modality.Keys);
+    if (w.Pending is not null || w.Sent.Count != 0) problems.Add("still waiting to send, or sent");
+    if (w.Draft?.Body != "Hello.") problems.Add("the text was lost");
+    if (w.Execute(new("confirm"), Modality.Keys).Status != Status.NoConfirmation || w.Sent.Count != 0) problems.Add("a late Yes sent it");
+    Record("T02", "No keeps the text and voids the send; a Yes after it sends nothing", problems, "keys");
+}
+
+// 5e. The microphone check says what it measured.
+{
+    var problems = new List<string>();
+    static MicrophoneState Run(MicrophoneCheck c, double rms, int fromMs, int toMs) { var s = c.State; for (var t = fromMs; t <= toMs; t += 50) s = c.Add(rms, TimeSpan.FromMilliseconds(t)); return s; }
+    void Expect(string what, MicrophoneState got, MicrophoneState want) { if (got != want) problems.Add($"{what}: {got}, want {want}"); }
+    var c = new MicrophoneCheck();
+    Expect("just opened", Run(c, 0.002, 50, 350), MicrophoneState.Checking);
+    Expect("a quiet room", Run(c, 0.002, 400, 1000), MicrophoneState.Ready);
+    Expect("one click", c.Add(0.3, TimeSpan.FromMilliseconds(1050)), MicrophoneState.Ready);
+    Expect("quiet again", Run(c, 0.002, 1100, 1200), MicrophoneState.Ready);
+    Expect("a voice", Run(c, 0.08, 1250, 1400), MicrophoneState.Hearing);
+    Expect("a pause between words", Run(c, 0.002, 1450, 9000), MicrophoneState.Hearing);
+    Expect("a dead microphone", Run(new(), 0, 50, 3000), MicrophoneState.Silent);
+    Expect("steady fan noise is not a voice", Run(new(), 0.03, 50, 3000), MicrophoneState.Silent);
+    var fan = new MicrophoneCheck(); Run(fan, 0.06, 50, 1000);
+    if (fan.Level > 0.05) problems.Add($"the meter moves for a fan: {fan.Level:F2}");
+    Expect("a voice over a loud fan", Run(fan, 0.25, 1050, 1200), MicrophoneState.Hearing);
+    if (fan.Level < 0.3) problems.Add($"the meter hides a voice over a fan: {fan.Level:F2}");
+    Record("M01", "The microphone check tells a voice from a click, a quiet room, steady noise and a dead microphone", problems, "microphone");
+}
+
+// 5d. Moving the mail window is never confused with mail, or with dictated words.
+{
+    var problems = new List<string>();
+    foreach (var (phrase, want) in new[] {
+        ("Show my mail.", WindowCommand.Show), ("open the mail", WindowCommand.Show), ("Hide my mail.", WindowCommand.Hide), ("close the email window", WindowCommand.Hide),
+        ("Bring my mail here.", WindowCommand.Bring), ("bring me the mail", WindowCommand.Bring),
+        ("open", WindowCommand.None), ("open the latest message from Javier", WindowCommand.None), ("Open the latest email from Javier", WindowCommand.None),
+        ("Reply that hide my mail", WindowCommand.None), ("search mail", WindowCommand.None), ("open inbox", WindowCommand.None) })
+        if (WindowPhrases.Resolve(phrase) != want) problems.Add($"\"{phrase}\": {WindowPhrases.Resolve(phrase)}, want {want}");
+    Record("W01", "Window phrases match only whole phrases about the mail window", problems, "desktop");
+}
+
 // 6. Resolver latency, measured (the target is p95 < 100 ms excluding speech; reported, not asserted).
 double p50, p95;
 {

@@ -1,0 +1,37 @@
+<UserControl x:Class="TelekinesisVoice.Companion"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:TelekinesisVoice.Controls">
+  <!-- The assistant on the desktop. The window around it is see-through; only what is drawn here can be clicked. -->
+  <Grid x:Name="Root" Background="Transparent">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="170" />
+      <RowDefinition Height="44" />
+    </Grid.RowDefinitions>
+    <!-- The words are announced by the mail window's own live text, so a screen reader does not hear them twice. -->
+    <StackPanel x:Name="Bubble" VerticalAlignment="Bottom" Margin="6,6,6,2" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw">
+      <Border CornerRadius="16" Padding="16,12" Background="{ThemeResource BubbleBrush}" BorderThickness="1" BorderBrush="{ThemeResource OutlineVariantBrush}">
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="Heard" FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+          <TextBlock x:Name="Said" FontSize="16" TextWrapping="Wrap" MaxLines="6" TextTrimming="CharacterEllipsis" Foreground="{ThemeResource StageInkBrush}" />
+          <controls:LevelMeter x:Name="Meter" HorizontalAlignment="Center" Margin="0,6,0,2" Visibility="Collapsed" />
+        </StackPanel>
+      </Border>
+      <Polygon Points="0,0 24,0 12,12" Fill="{ThemeResource BubbleBrush}" HorizontalAlignment="Center" />
+    </StackPanel>
+    <Button x:Name="Body" Grid.Row="1" Width="150" Height="170" HorizontalAlignment="Center" AutomationProperties.AutomationId="CompanionButton"
+            AutomationProperties.Name="Assistant. Show or hide the mail window">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <Grid Background="Transparent"><ContentPresenter /></Grid>
+        </ControlTemplate>
+      </Button.Template>
+      <controls:Mascot x:Name="Mascot" Height="170" />
+    </Button>
+    <StackPanel x:Name="Tools" Grid.Row="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0">
+      <Button x:Name="TalkTool" Content="Talk" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.Name="Talk" />
+      <Button x:Name="QuitTool" Content="Quit" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.Name="Quit Telekinesis Voice" />
+    </StackPanel>
+  </Grid>
+</UserControl>

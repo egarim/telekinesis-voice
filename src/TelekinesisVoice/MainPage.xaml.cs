@@ -1,4 +1,3 @@
-using Microsoft.UI;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -20,7 +19,16 @@ public sealed partial class MainPage : Page
     private readonly IVoiceProvider _voice;
     private readonly AgentEndpoint? _agent;
     private CancellationTokenSource? _speaking;
-    private bool _listening, _rendering;
+    private readonly DispatcherTimer _reaction = new() { Interval = TimeSpan.FromSeconds(4) };
+    private readonly TalkKeys? _talkKeys;
+    private Companion? _companion;
+    private MicrophoneCheck _check = new();
+    private readonly HashSet<VirtualKey> _typedTalkKeys = new();
+    private (TextBox Box, string Text, int Caret)? _beforeTalk;
+    private Task _speech = Task.CompletedTask;
+    private bool _listening, _opening, _recognising, _byKeys, _keysHeld, _speakAloud, _rendering;
+    private string _suggested = "";
+    private LogEntry? _startup; // the app opened the inbox itself; the activity list shows only what someone asked for
 
     public MainPage()
     {
@@ -33,9 +41,18 @@ public sealed partial class MainPage : Page
         _store = new JsonMailStore(mailbox);
         _workspace = new Workspace(store: _store);
         _voice = (args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice();
-        ProviderText.Text = $"Voice: {_voice.Name}. Mailbox: {mailbox}";
-        TalkButton.IsEnabled = _voice.CanListen;
-        if (!_voice.CanListen) TalkButton.Content = "Talk (no speech service configured)";
+        ProviderText.Text = $"Voice: {_voice.Name}. Sample mail: no message leaves this computer.{(_voice.CanListen ? " Your voice goes to that service only while you talk." : "")}";
+        if (!_voice.CanListen) { TalkButton.Visibility = Visibility.Collapsed; MicText.Text = "No microphone: type a command"; }
+        _voice.Heard += (loudness, open) => DispatcherQueue.TryEnqueue(() => Hear(loudness, open));
+        SetSpeaking(_voice.CanSpeak && !args.Contains("--quiet"));
+        SpeakButton.Visibility = Shown(_voice.CanSpeak);
+        if (!args.Contains("--no-talk-keys"))
+            _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)));
+        PreviewKeyDown += OnPreviewKeyDown;
+        PreviewKeyUp += (_, e) => _typedTalkKeys.Remove(e.Key);
+        if (args.Contains("--theme=dark")) SetTheme(ElementTheme.Dark);
+        if (args.Contains("--theme=light")) SetTheme(ElementTheme.Light);
+        _reaction.Tick += (_, _) => { _reaction.Stop(); if (!_listening) Face(Assistant.Resting(_workspace)); };
 
         _workspace.Changed += _ => DispatcherQueue.TryEnqueue(Render);
         if (!args.Contains("--no-agent"))
@@ -46,9 +63,11 @@ public sealed partial class MainPage : Page
         Loaded += (_, _) =>
         {
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
-            MessageList.Focus(FocusState.Programmatic);
+            _startup = _workspace.Log[^1];
+            // After the list has drawn its rows: an empty list cannot take the focus.
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
         };
-        Unloaded += (_, _) => _agent?.Dispose();
+        Unloaded += (_, _) => { _agent?.Dispose(); _talkKeys?.Dispose(); };
     }
 
     // ---- The one way in -------------------------------------------------------------------------------------
@@ -56,17 +75,36 @@ public sealed partial class MainPage : Page
     private Outcome Run(ActionRequest request, Modality source, bool speak = true)
     {
         var outcome = _workspace.Execute(request, source);
-        if (speak) Say(outcome.Speech);
+        if (speak) Say(outcome.Speech, Assistant.MoodFor(outcome));
         return outcome;
     }
 
+    /// <summary>Several requests for one click, each through the boundary; the first refusal stops them.</summary>
+    private void RunAll(IEnumerable<ActionRequest> requests, Modality source)
+    {
+        var last = _workspace.ExecuteAll(requests, source)[^1];
+        Say(last.Speech, Assistant.MoodFor(last));
+    }
+
+    /// <summary>The list stays on screen in every view, but its actions belong to the inbox: go back there first.</summary>
+    private IEnumerable<ActionRequest> FromInbox(params ActionRequest[] then) =>
+        _workspace.View is "inbox" or "home" ? then : then.Prepend(new ActionRequest("back"));
+
     private void RunPhrase(string phrase, Modality source)
     {
-        HeardText.Text = source == Modality.Typed ? $"(typed) {phrase}" : phrase;
+        HeardText.Text = source switch { Modality.Typed => $"You typed: {phrase}", Modality.Voice => $"You said: {phrase}", _ => $"You chose: {phrase}" };
+        HeardText.Visibility = Visibility.Visible;
+        if (_companion is not null && WindowPhrases.Resolve(phrase) is var command and not WindowCommand.None)
+        {
+            if (command == WindowCommand.Hide) { _companion.HideMail(); Say("Mail is put away. I am still here."); }
+            else if (command == WindowCommand.Bring) { _companion.BringMail(); Say("Here is your mail."); }
+            else { _companion.ShowMail(); Say("Here is your mail."); }
+            return;
+        }
         var resolution = PhraseResolver.Resolve(phrase, _workspace);
-        if (!resolution.Understood) { Say(resolution.Clarification!); return; }
-        var outcomes = _workspace.ExecuteAll(resolution.Requests, source);
-        Say(outcomes[^1].Speech);
+        if (!resolution.Understood) { Say(resolution.Clarification!, AssistantMood.Sorry); return; }
+        if (_companion is { MailShown: false }) _companion.ShowMail(); // the assistant brings out what it is working on
+        RunAll(resolution.Requests, source);
     }
 
     private Task<(Outcome, object)> ExecuteFromAgent(ActionRequest request)
@@ -103,49 +141,107 @@ public sealed partial class MainPage : Page
 
     // ---- Speech --------------------------------------------------------------------------------------------
 
-    private void Say(string text)
+    /// <summary>The assistant steps out onto the desktop: one body, so the panel keeps the words and gives up the drawing.</summary>
+    public void Attach(Companion companion)
+    {
+        _companion = companion;
+        Mascot.Visibility = Visibility.Collapsed;
+        companion.SetTheme(ActualTheme);
+        companion.TalkRequested += ToggleListening;
+        Reflect();
+    }
+
+    private void Reflect() => _companion?.Show(Mascot.Mood, Mascot.Speaking, HeardText.Text, _listening ? MicText.Text : SaidText.Text, _voice.CanListen);
+
+    /// <summary>The mascot and its stage. The words beside it carry the same state for people who cannot see it.</summary>
+    private void Face(AssistantMood mood)
+    {
+        Mascot.Mood = mood;
+        VisualStateManager.GoToState(this, mood.ToString(), false);
+        _reaction.Stop();
+        if (mood is AssistantMood.Happy or AssistantMood.Sorry or AssistantMood.Asking) _reaction.Start();
+        Reflect();
+    }
+
+    private void Say(string text, AssistantMood mood = AssistantMood.Idle)
     {
         SaidText.Text = text;
-        _speaking?.Cancel();
-        if (string.IsNullOrWhiteSpace(text)) return;
+        if (_listening) return; // the person is talking: write it, never talk over them
+        Face(mood);
+        StopSpeaking();
+        if (!_speakAloud || string.IsNullOrWhiteSpace(text)) return;
         var cts = _speaking = new CancellationTokenSource();
-        _ = Task.Run(async () =>
-        {
-            try { await _voice.SpeakAsync(text, cts.Token); }
-            catch (Exception e) when (e is not OperationCanceledException)
-            {
-                DispatcherQueue.TryEnqueue(() => SaidText.Text = $"{text}  (speech failed: {e.Message})");
-            }
-        });
+        _speech = SpeakAfter(_speech, text, cts);
+    }
+
+    private void StopSpeaking()
+    {
+        _speaking?.Cancel();
+        _speaking = null;
+        if (!Mascot.Speaking) return;
+        Mascot.Speaking = false;
+        Reflect();
+    }
+
+    /// <summary>One voice at a time: the previous answer has really stopped before the next one starts.</summary>
+    private async Task SpeakAfter(Task previous, string text, CancellationTokenSource cts)
+    {
+        await previous;
+        if (cts.IsCancellationRequested) return;
+        Mascot.Speaking = true;
+        Reflect();
+        try { await _voice.SpeakAsync(text, cts.Token); }
+        catch (OperationCanceledException) { }
+        catch (Exception e) { if (_speaking == cts) SaidText.Text = $"{text}  (speech failed: {e.Message})"; }
+        if (_speaking == cts) StopSpeaking();
     }
 
     private async void ToggleListening()
     {
-        if (!_voice.CanListen) { Say("No speech service is configured. Type a command instead."); CommandBox.Focus(FocusState.Programmatic); return; }
+        if (!_voice.CanListen) { _byKeys = false; Say("No speech service is configured. Type a command instead."); CommandBox.Focus(FocusState.Programmatic); return; }
+        if (_recognising || _opening) return;
         if (!_listening)
         {
-            _speaking?.Cancel(); // never record our own voice
-            _voice.StartListening();
-            SetMic(true);
+            // Never record our own voice: wait until the answer has stopped and the room is quiet, then open the microphone.
+            _opening = true;
+            try
+            {
+                var talking = !_speech.IsCompleted;
+                StopSpeaking();
+                await _speech;
+                if (talking) await Task.Delay(250);
+                if (_byKeys && !_keysHeld) { _byKeys = false; return; } // let go before it opened
+                _voice.StartListening();
+                SetMic(true);
+            }
+            catch (Exception e) { Say($"The microphone did not start: {e.Message}", AssistantMood.Sorry); }
+            finally { _opening = false; }
             return;
         }
+        _recognising = true;
         SetMic(false, "Recognising…");
-        try
-        {
-            var text = await _voice.StopListeningAsync(CancellationToken.None);
-            SetMic(false);
-            if (string.IsNullOrWhiteSpace(text)) Say("I did not catch that. Press Control Space and try again.");
-            else RunPhrase(text, Modality.Voice);
-        }
-        catch (Exception e) { SetMic(false); Say($"Speech recognition failed: {e.Message}"); }
+        string? text = null, problem = null;
+        try { text = await _voice.StopListeningAsync(CancellationToken.None); }
+        catch (Exception e) { problem = e.Message; }
+        _recognising = false;
+        SetMic(false);
+        if (problem is not null) Say($"Speech recognition failed: {problem}", AssistantMood.Sorry);
+        else if (string.IsNullOrWhiteSpace(text))
+            Say(_check.State == MicrophoneState.Hearing ? "I heard you, but could not make out the words. Please try again."
+                : "I heard no voice. Hold F and J, speak when I say I am ready, then let go.", AssistantMood.Sorry);
+        else RunPhrase(text, Modality.Voice);
     }
 
     private void SetMic(bool on, string? label = null)
     {
         _listening = on;
-        MicDot.Fill = new SolidColorBrush(on ? Colors.Red : Colors.Gray);
-        MicText.Text = label ?? (on ? "Listening… press Ctrl+Space to stop, Escape to cancel" : "Microphone off");
-        TalkButton.Content = on ? "Stop listening  (Ctrl+Space)" : "Talk  (Ctrl+Space)";
+        MicDot.Opacity = on ? 1 : 0.45;
+        if (on) _check = new MicrophoneCheck();
+        MicText.Text = label ?? (on ? MicWords(MicrophoneState.Checking) : "Microphone off");
+        Meter.Clear();
+        Meter.Visibility = Shown(on);
+        TalkButton.Content = on && !_byKeys ? "Stop listening" : on ? "Listening" : "Hold F + J to talk";
+        Face(on ? AssistantMood.Checking : label is null ? AssistantMood.Idle : AssistantMood.Thinking);
         if (on) Play(true);
         else if (label is null) Play(false);
     }
@@ -165,49 +261,89 @@ public sealed partial class MainPage : Page
         var w = _workspace;
         var view = w.View is "home" ? "inbox" : w.View;
         ViewTitle.Text = SemanticModel.Views[w.View].Label;
-        InboxPanel.Visibility = view == "inbox" ? Visibility.Visible : Visibility.Collapsed;
-        MessagePanel.Visibility = view == "message" ? Visibility.Visible : Visibility.Collapsed;
-        ComposePanel.Visibility = view == "compose" ? Visibility.Visible : Visibility.Collapsed;
+        var open = view == "message";
+        var preview = view == "inbox" && w.SelectedEmail is not null;
+        MessagePanel.Visibility = Shown(open || preview);
+        MessageActions.Visibility = Shown(open);
+        OpenButton.Visibility = Shown(preview);
+        EmptyPanel.Visibility = Shown(view == "inbox" && !preview);
+        ComposePanel.Visibility = Shown(view == "compose");
+        CountText.Text = (w.VisibleEmails.Count == 1 ? "1 message" : $"{w.VisibleEmails.Count} messages") + (w.Filter.Length > 0 ? $" matching “{w.Filter}”" : "");
 
-        if (view == "inbox")
-        {
-            if (SearchBox.Text != w.Filter) SearchBox.Text = w.Filter;
-            MessageList.Items.Clear();
-            foreach (var e in w.VisibleEmails)
-            {
-                var item = new ListViewItem
-                {
-                    Tag = e.Id,
-                    Content = new StackPanel { Children = { new TextBlock { Text = e.Sender, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold }, new TextBlock { Text = e.Subject, Opacity = 0.8 } } },
-                };
-                AutomationProperties.SetName(item, $"From {e.Sender}: {e.Subject}");
-                AutomationProperties.SetAutomationId(item, $"message-{e.Id}");
-                MessageList.Items.Add(item);
-                if (e.Id == w.Selected) MessageList.SelectedItem = item;
-            }
-        }
-        if (view == "message" && w.SelectedEmail is { } m)
+        if (SearchBox.Text != w.Filter) SearchBox.Text = w.Filter;
+        DrawList(w);
+        if ((open || preview) && w.SelectedEmail is { } m)
         {
             MessageFrom.Text = $"From {m.Sender}";
+            MessageInitial.Text = MessageRow.InitialOf(m.Sender);
+            MessageAvatar.Background = MessageRow.TintOf(m.Sender);
             MessageSubject.Text = m.Subject;
             MessageBody.Text = m.Body;
         }
         if (view == "compose" && w.Draft is { } d)
         {
+            ComposeTitle.Text = d.InReplyTo is null ? "New message" : $"Reply to {w.SelectedEmail?.Sender ?? d.Recipient}";
             if (ToBox.Text != d.Recipient) ToBox.Text = d.Recipient;
             if (BodyBox.Text != d.Body) BodyBox.Text = d.Body;
         }
+        ComposeActions.Visibility = Shown(w.Pending is null);
         ConfirmStrip.Visibility = w.Pending is null ? Visibility.Collapsed : Visibility.Visible;
         if (w.Pending is { } p) ConfirmText.Text = $"Send to {p.Recipient}: “{p.Body}”? This sample only records it; nothing leaves the machine.";
 
         var box = JsonMailStore.Read(_store.Path); // read back from disk, not from memory
-        MailboxText.Text = $"Drafts: {box.Drafts.Count} · Sent: {box.Sent.Count}";
+        MailboxText.Text = $"Saved on disk: {Count(box.Drafts.Count, "draft")}, {box.Sent.Count} sent";
         LastDraftText.Text = box.Drafts.Count > 0 ? $"Last draft to {box.Drafts[^1].Recipient}: “{box.Drafts[^1].Body}”" : "No drafts yet.";
 
-        LogList.Items.Clear();
-        foreach (var l in w.Log.TakeLast(10).Reverse())
-            LogList.Items.Add(new TextBlock { Text = $"{l.At.ToLocalTime():HH:mm:ss}  {l.Source,-6}  {l.Request}  → {l.Status}", FontFamily = new FontFamily("monospace"), FontSize = 12 });
+        LogList.ItemsSource = w.Log.Where(l => l != _startup).TakeLast(6).Reverse().Select(ActivityRow.From).ToList();
+        DrawSuggestions(w);
         _rendering = false;
+    }
+
+    private static Visibility Shown(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
+    private static string Count(int n, string noun) => n == 1 ? $"1 {noun}" : $"{n} {noun}s";
+
+    /// <summary>Rebuilds the list only when its messages changed, so the keyboard focus stays on the row it was on.</summary>
+    private void DrawList(Workspace w)
+    {
+        var emails = w.VisibleEmails;
+        if (!emails.Select(e => e.Id).SequenceEqual(MessageList.Items.OfType<ListViewItem>().Select(i => (string)i.Tag)))
+        {
+            MessageList.Items.Clear();
+            foreach (var e in emails)
+            {
+                var item = new ListViewItem { Tag = e.Id, Content = MessageRow.From(e), ContentTemplate = (DataTemplate)Resources["MessageRow"], HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0), CornerRadius = new CornerRadius(14) };
+                AutomationProperties.SetName(item, $"From {e.Sender}: {e.Subject}");
+                AutomationProperties.SetAutomationId(item, $"message-{e.Id}");
+                MessageList.Items.Add(item);
+            }
+        }
+        MessageList.SelectedItem = MessageList.Items.OfType<ListViewItem>().FirstOrDefault(i => (string)i.Tag == w.Selected);
+    }
+
+    /// <summary>Phrases to try here. A click runs the phrase itself, so the button teaches what to say.</summary>
+    private void DrawSuggestions(Workspace w)
+    {
+        var phrases = Assistant.Suggestions(w);
+        var key = string.Join("|", phrases);
+        if (key == _suggested) return;
+        _suggested = key;
+        Suggestions.Children.Clear();
+        foreach (var phrase in phrases)
+        {
+            var b = new Button { Content = $"“{phrase}”", Style = (Style)Application.Current.Resources["OutlinedButtonStyle"], HorizontalAlignment = HorizontalAlignment.Left };
+            AutomationProperties.SetName(b, phrase);
+            b.Click += (_, _) => RunPhrase(phrase, Modality.Visual);
+            Suggestions.Children.Add(b);
+        }
+    }
+
+    private void OnTheme(object s, RoutedEventArgs e) => SetTheme(ActualTheme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark);
+
+    private void SetTheme(ElementTheme theme)
+    {
+        RequestedTheme = theme;
+        _companion?.SetTheme(theme);
+        ThemeIcon.Glyph = theme == ElementTheme.Dark ? "\uE706" : "\uE708"; // the theme a click switches to
     }
 
     // ---- Visual controls: each is one request ----------------------------------------------------------------
@@ -216,8 +352,99 @@ public sealed partial class MainPage : Page
     private void OnTalkShortcut(KeyboardAccelerator s, KeyboardAcceleratorInvokedEventArgs e) { e.Handled = true; ToggleListening(); }
     private void OnEscape(KeyboardAccelerator s, KeyboardAcceleratorInvokedEventArgs e)
     {
-        if (_listening) { _voice.CancelListening(); SetMic(false); Say("Stopped listening."); e.Handled = true; }
-        else if (_speaking is { IsCancellationRequested: false }) { _speaking.Cancel(); e.Handled = true; }
+        if (_listening) { CancelListening(); e.Handled = true; }
+        else if (_speaking is not null) { StopSpeaking(); e.Handled = true; }
+    }
+
+    /// <summary>The meter, and in words what the microphone really gives. The words change only when the state does.</summary>
+    private void Hear(double loudness, TimeSpan open)
+    {
+        if (!_listening) return;
+        var before = _check.State;
+        var state = _check.Add(loudness, open);
+        Meter.Add(_check.Level);
+        Mascot.SetLevel(_check.Level);
+        _companion?.SetLevel(_check.Level);
+        if (state == before) return;
+        MicText.Text = MicWords(state);
+        Face(state is MicrophoneState.Ready or MicrophoneState.Hearing ? AssistantMood.Listening : AssistantMood.Checking);
+    }
+
+    private string MicWords(MicrophoneState state) => state switch
+    {
+        MicrophoneState.Checking => "Checking the microphone…",
+        MicrophoneState.Hearing => _byKeys ? "I can hear you. Let go when you are done" : "I can hear you. Escape cancels",
+        MicrophoneState.Silent => "I can't hear a voice. Come closer?",
+        _ => "Ready. Speak now",
+    };
+
+    /// <summary>The three physical keys. Yes answers a question and does nothing else; No never deletes anything.</summary>
+    private void OnGesture(KeyGesture gesture)
+    {
+        KeepTalkKeysOut();
+        _keysHeld = gesture == KeyGesture.TalkStart;
+        switch (gesture)
+        {
+            case KeyGesture.TalkStart:
+                if (!_listening && !_recognising) { _byKeys = true; ToggleListening(); }
+                break;
+            case KeyGesture.TalkStop:
+                if (_listening && _byKeys) { ToggleListening(); _byKeys = false; }
+                break;
+            case KeyGesture.TalkCancel: CancelListening(); break;
+            case KeyGesture.Yes:
+                if (_workspace.Pending is null) Say("I have not asked you anything. Hold F and J to talk.");
+                else Run(new ActionRequest("confirm"), Modality.Keys);
+                break;
+            case KeyGesture.No:
+                if (_listening) CancelListening();
+                else if (_speaking is not null) StopSpeaking(); // first press: be quiet
+                else if (_workspace.Pending is not null) { Run(new ActionRequest("back"), Modality.Keys, speak: false); Say("Not sent. Your text is still here. Say save as draft, or tell me what to change."); }
+                else Run(new ActionRequest("back"), Modality.Keys);
+                break;
+            case KeyGesture.Where:
+                var where = Run(new ActionRequest("where"), Modality.Keys, speak: false).Speech;
+                Say($"{where} {Run(new ActionRequest("help"), Modality.Keys, speak: false).Speech}");
+                break;
+        }
+    }
+
+    private void CancelListening()
+    {
+        _keysHeld = false;
+        if (!_listening) return;
+        _voice.CancelListening();
+        SetMic(false);
+        _byKeys = false;
+        Say("Stopped listening.");
+    }
+
+    /// <summary>The talk keys are letters too. Remember the text box as it was before them.</summary>
+    private void OnPreviewKeyDown(object s, KeyRoutedEventArgs e)
+    {
+        if (e.Key is not (VirtualKey.F or VirtualKey.J or VirtualKey.Space)) return;
+        if (_typedTalkKeys.Count == 0)
+            _beforeTalk = FocusManager.GetFocusedElement(XamlRoot!) is TextBox box ? (box, box.Text, box.SelectionStart) : null;
+        _typedTalkKeys.Add(e.Key);
+    }
+
+    private void KeepTalkKeysOut()
+    {
+        if (_beforeTalk is not { } b || b.Box.Text == b.Text) return;
+        b.Box.Text = b.Text;
+        b.Box.SelectionStart = b.Caret;
+        _typedTalkKeys.Clear(); // the grab took the key-up events
+    }
+
+    private void OnSpeakToggle(object s, RoutedEventArgs e) => SetSpeaking(!_speakAloud);
+
+    private void SetSpeaking(bool on)
+    {
+        _speakAloud = on;
+        if (!on) StopSpeaking();
+        SpeakIcon.Glyph = on ? "\uE767" : "\uE74F";
+        ReadButton.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        AutomationProperties.SetName(SpeakButton, on ? "Spoken answers on. Turn off" : "Spoken answers off. Turn on");
     }
 
     private void OnCommandKey(object s, KeyRoutedEventArgs e)
@@ -233,23 +460,28 @@ public sealed partial class MainPage : Page
     {
         if (e.Key != VirtualKey.Enter) return;
         e.Handled = true;
-        Run(new ActionRequest("search", SearchBox.Text.Length == 0 ? " " : SearchBox.Text), Modality.Visual);
+        // An empty search shows everything again: leaving and reopening the inbox is how the model clears a filter.
+        if (string.IsNullOrWhiteSpace(SearchBox.Text)) RunAll(FromInbox(new("back"), new("openInbox")), Modality.Visual);
+        else RunAll(FromInbox(new ActionRequest("search", SearchBox.Text)), Modality.Visual);
     }
 
     private void OnMessageSelected(object s, SelectionChangedEventArgs e)
     {
         if (_rendering || MessageList.SelectedItem is not ListViewItem { Tag: string id } || id == _workspace.Selected) return;
-        Run(new ActionRequest("select", id), Modality.Visual, speak: false);
+        if (_workspace.View is "inbox" or "home") { Run(new ActionRequest("select", id), Modality.Visual, speak: false); return; }
+        // From an open message: back, then the one clicked. An unsaved draft refuses, and the list shows the old row again.
+        RunAll(FromInbox(new("select", id), new("open")), Modality.Visual);
     }
 
     private void OnListKey(object s, KeyRoutedEventArgs e)
     {
-        if (e.Key == VirtualKey.Enter) { e.Handled = true; Run(new ActionRequest("open"), Modality.Visual); }
+        if (e.Key == VirtualKey.Enter) { e.Handled = true; OpenSelected(); }
     }
 
-    private void OnMessageOpen(object s, DoubleTappedRoutedEventArgs e) => Run(new ActionRequest("open"), Modality.Visual);
-    private void OnOpen(object s, RoutedEventArgs e) => Run(new ActionRequest("open"), Modality.Visual);
-    private void OnCompose(object s, RoutedEventArgs e) => Run(new ActionRequest("compose"), Modality.Visual);
+    private void OpenSelected() { if (_workspace.View == "inbox") Run(new ActionRequest("open"), Modality.Visual); }
+    private void OnMessageOpen(object s, DoubleTappedRoutedEventArgs e) => OpenSelected();
+    private void OnOpen(object s, RoutedEventArgs e) => OpenSelected();
+    private void OnCompose(object s, RoutedEventArgs e) => RunAll(FromInbox(new ActionRequest("compose")), Modality.Visual);
     private void OnReply(object s, RoutedEventArgs e) { Run(new ActionRequest("reply"), Modality.Visual); BodyBox.Focus(FocusState.Programmatic); }
     private void OnRead(object s, RoutedEventArgs e) => Run(new ActionRequest("read"), Modality.Visual);
     private void OnArchive(object s, RoutedEventArgs e) => Run(new ActionRequest("archive"), Modality.Visual);
