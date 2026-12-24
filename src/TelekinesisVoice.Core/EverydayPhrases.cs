@@ -56,11 +56,13 @@ public static partial class EverydayPhrases
         if (Answer().Match(said) is { Success: true } a)
         {
             var text = Sentence(a.Groups["text"].Value);
+            // "say that one more time" is not an answer to anybody; only the longer forms are certain.
+            var guess = said.StartsWith("say", StringComparison.OrdinalIgnoreCase);
             var named = w.Inbox.FirstOrDefault(e => string.Equals(e.Sender, a.Groups["who"].Value, StringComparison.OrdinalIgnoreCase));
             if (w.View == "compose") return Do(new ActionRequest("setBody", text));
-            if (w.View == "message" && (named is null || named.Sender == w.SelectedEmail?.Sender)) return Do(new("reply"), new("setBody", text));
+            if (w.View == "message" && (named is null || named.Sender == w.SelectedEmail?.Sender)) return Do(new("reply"), new("setBody", text)) with { Guess = guess };
             if (named is not null) return new(Open(w, named).Append(new("reply")).Append(new("setBody", text)).ToList());
-            return Tell("Which message should I answer? Say, for example, open the latest message from " + (w.Inbox.FirstOrDefault()?.Sender ?? "someone") + ".");
+            return Tell("Which message should I answer? Say, for example, open the latest message from " + (w.Inbox.FirstOrDefault()?.Sender ?? "someone") + ".") with { Lost = true };
         }
         if (JustReply().IsMatch(p))
         {
@@ -98,23 +100,23 @@ public static partial class EverydayPhrases
         }
         var about = w.Inbox.FirstOrDefault(e => Words(e.Subject).Any(t => Regex.IsMatch(p, $@"\b{Regex.Escape(t)}\b")) && (sender is null || e.Sender == sender));
         var wantsOne = One().IsMatch(p);
-        if (about is not null && (wantsOne || Look().IsMatch(p))) return new(Open(w, about));
-        if (sender is not null && wantsOne) return new(Open(w, w.Inbox.First(e => e.Sender == sender)));
+        if (about is not null && (wantsOne || Look().IsMatch(p))) return new(Open(w, about), Guess: true);
+        if (sender is not null && wantsOne) return new(Open(w, w.Inbox.First(e => e.Sender == sender)), Guess: true);
         if (sender is not null && (Look().IsMatch(p) || p.Contains("message")))
-            return new(ToInbox(w, keepSearch: true).Append(new("search", sender)).ToList());
+            return new(ToInbox(w, keepSearch: true).Append(new("search", sender)).ToList(), Guess: true);
         if (Someone().Match(p) is { Success: true } other && Look().IsMatch(p))
             return Tell($"I see no message from {Title(other.Groups["who"].Value)}. You have messages from {string.Join(" and ", w.Inbox.Select(e => e.Sender).Distinct().Take(4))}.") with { Lost = true };
 
         if (w.View == "inbox")
         {
-            if (NextOne().IsMatch(p)) return Do(new ActionRequest("next"));
-            if (PreviousOne().IsMatch(p)) return Do(new ActionRequest("previous"));
+            if (NextOne().IsMatch(p)) return Do(new ActionRequest("next")) with { Guess = true };
+            if (PreviousOne().IsMatch(p)) return Do(new ActionRequest("previous")) with { Guess = true };
         }
         if (Everything().IsMatch(p))
         {
             var steps = ToInbox(w).ToList();
             if (steps.Count == 0) steps.Add(new("where"));
-            return new(steps);
+            return new(steps, Guess: true);
         }
         return NotSure(w);
     }

@@ -25,7 +25,7 @@ internal sealed class TelekinesisEyes : IDisposable
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
             limit.CancelAfter(TimeSpan.FromSeconds(8));
             await OpenAsync(limit.Token);
-            var result = await AskAsync("tools/call", new { name = "get_tree", arguments = new { applicationId = app, maxDepth = 60 } }, limit.Token);
+            var result = await AskAsync("tools/call", new { name = "get_tree", arguments = new { applicationId = app, maxDepth = 120 } }, limit.Token);
             if (result.TryGetProperty("isError", out var bad) && bad.ValueKind == JsonValueKind.True) return null;
             var tree = result.GetProperty("content")[0].GetProperty("text").GetString() ?? "{}";
             return await Task.Run(() => XRayPicture.Read(tree), limit.Token);

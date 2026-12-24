@@ -139,8 +139,9 @@ internal sealed class XRay : UserControl
         _boxes.Children.Clear();
         foreach (var item in _picture.Items.Where(i => i is { Width: > 3, Height: > 3 })) _drawn.Add(Make(item));
         var controls = _picture.Items.Count(i => i.Control);
+        var texts = _picture.Items.Count(i => !i.Control && !i.Picture);
         var nameless = _picture.Items.Count(i => i.Nameless);
-        _titleText.Text = $"What an agent and a screen reader get from “{_picture.Title}”: {controls} controls, {_picture.Items.Count - controls} texts{(nameless > 0 ? $", {nameless} without a name" : "")}";
+        _titleText.Text = $"What an agent and a screen reader get from “{_picture.Title}”: {controls} controls, {texts} texts{(nameless > 0 ? $", {nameless} without a name" : "")}";
         // Above the window when there is room, else along its lower edge.
         var above = _picture.Y - _area.Y >= 84;
         _title.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -168,15 +169,16 @@ internal sealed class XRay : UserControl
             Foreground = new SolidColorBrush(i.Control ? Colors.White : Color.FromArgb(255, 176, 188, 214)), Opacity = 0,
         };
         var inside = new StackPanel { VerticalAlignment = i.Height > 80 ? VerticalAlignment.Top : VerticalAlignment.Center };
+        if (i.Picture) { name.FontSize = 13; name.FontWeight = FontWeights.SemiBold; name.Foreground = new SolidColorBrush(tint); if (i.Nameless) name.Text = "picture, no name"; }
         if (i.Control && tall) inside.Children.Add(new TextBlock { Text = role.ToUpperInvariant(), FontSize = 9, FontWeight = FontWeights.Bold, CharacterSpacing = 60, Foreground = new SolidColorBrush(tint), TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap });
         if (!tiny) inside.Children.Add(name);
         var glow = new Border { Background = new SolidColorBrush(tint), CornerRadius = new CornerRadius(8), Opacity = 0 };
         var frame = new Border
         {
             CornerRadius = new CornerRadius(8), Opacity = 0,
-            BorderThickness = new Thickness(i.Control ? 2 : 0), BorderBrush = new SolidColorBrush(tint),
-            Background = new SolidColorBrush(Color.FromArgb((byte)(i.Selected ? 70 : i.Control ? 28 : 0), tint.R, tint.G, tint.B)),
-            Child = new Grid { Children = { glow, new Border { Padding = i.Control ? new Thickness(8, 1, 6, 1) : new Thickness(0), Child = inside } } },
+            BorderThickness = new Thickness(i.Control || i.Picture ? 2 : 0), BorderBrush = new SolidColorBrush(tint),
+            Background = new SolidColorBrush(Color.FromArgb((byte)(i.Selected ? 70 : i.Control ? 28 : i.Picture ? 14 : 0), tint.R, tint.G, tint.B)),
+            Child = new Grid { Children = { glow, new Border { Padding = i.Control || i.Picture ? new Thickness(8, 1, 6, 1) : new Thickness(0), Child = inside } } },
         };
         Set(frame, i.X, i.Y, i.Width, i.Height);
         _boxes.Children.Add(frame);
@@ -231,7 +233,7 @@ internal sealed class XRay : UserControl
 
         foreach (var b in _drawn)
         {
-            b.Frame.Opacity = b.Item.Control ? (_calm ? only : Math.Clamp((at - b.Item.Y) / 50, 0, 1)) : only;
+            b.Frame.Opacity = b.Item.Control || b.Item.Picture ? (_calm ? only : Math.Clamp((at - b.Item.Y) / 50, 0, 1)) : only;
             b.Words.Opacity = only;
             b.Glow.Opacity = 0;
         }

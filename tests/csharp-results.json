@@ -4,8 +4,8 @@
   "passed": 47,
   "total": 47,
   "resolverLatencyMs": {
-    "p50": 0.0051,
-    "p95": 0.0177,
+    "p50": 0.0022,
+    "p95": 0.007,
     "runs": 2000
   },
   "results": [

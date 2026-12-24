@@ -134,7 +134,7 @@ public sealed partial class MainPage : Page
         var resolution = PhraseResolver.Resolve(phrase, _workspace);
         var by = resolution.Lost ? "nobody" : "rules";
         if (resolution.Lost && _workspace.Pending is not null) resolution = new(Array.Empty<ActionRequest>(), "Please say yes, or no.", Lost: true);
-        else if (resolution.Lost && _model is not null)
+        else if ((resolution.Lost || resolution.Guess) && _workspace.Pending is null && _model is not null)
         {
             var mine = _thinking = new CancellationTokenSource(TimeSpan.FromSeconds(12));
             Face(AssistantMood.Thinking);
@@ -146,7 +146,9 @@ public sealed partial class MainPage : Page
             {
                 by = _model.Name;
                 if (meaning.Intent is "xray_on" or "xray_off") { await SwitchXRay(meaning.Intent == "xray_on", null); Note("done", by, meaning.Intent); return; }
-                resolution = Meanings.ToRequests(meaning, _workspace);
+                var better = Meanings.ToRequests(meaning, phrase, _workspace);
+                if (better.Understood || !resolution.Guess) resolution = better;
+                else by = "rules";
             }
         }
         if (!resolution.Understood)
