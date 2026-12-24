@@ -69,7 +69,7 @@ public sealed partial class MainPage : Page
 
     private void Go(string pasted, bool remember = true)
     {
-        if (PathTarget.From(pasted, Home, _folder.Length > 0 ? _folder : Home) is not { } to) { PathBox.Text = _folder; return; }
+        if (PathTarget.From(pasted, Home, _folder.Length > 0 ? _folder : Home) is not { } to) { PathBox.Text = PathTarget.Short(_folder, Home); return; }
         if (to.Folder != _folder)
         {
             if (remember && _folder.Length > 0) _back.Push(_folder);
@@ -178,7 +178,7 @@ public sealed partial class MainPage : Page
     private void ShowChosen()
     {
         var f = _chosen is null ? null : _entries.GetValueOrDefault(_chosen);
-        PathBox.Text = f?.FullName ?? _folder;
+        PathBox.Text = PathTarget.Short(f?.FullName ?? _folder, Home);
         _onScreen.Show(NoneChosen, f is null);
         _onScreen.Show(Details, f is not null);
         if (f is null) return;
@@ -245,7 +245,7 @@ public sealed partial class MainPage : Page
     private void OnPathKey(object s, KeyRoutedEventArgs e)
     {
         if (e.Key == VirtualKey.Enter) { e.Handled = true; Go(PathBox.Text); }
-        else if (e.Key == VirtualKey.Escape) { e.Handled = true; PathBox.Text = _chosen ?? _folder; }
+        else if (e.Key == VirtualKey.Escape) { e.Handled = true; PathBox.Text = PathTarget.Short(_chosen ?? _folder, Home); }
     }
 
     // Everything is selected on arrival, so a paste replaces the old path.

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using TelekinesisVoice.Core;
 
 namespace TelekinesisVoice;
 
@@ -15,16 +16,17 @@ internal static class Explorer
     {
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
         limit.CancelAfter(TimeSpan.FromSeconds(40));
+        var typed = PathTarget.Short(path, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
         try
         {
-            if (!await DoAsync(limit.Token, "set-text", "Edit:Path", path))
+            if (!await DoAsync(limit.Token, "set-text", "Edit:Path", typed))
             {
                 if (Program() is not { } program) return "I cannot find the file explorer.";
-                var start = new ProcessStartInfo("dotnet") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program)! };
+                var start = new ProcessStartInfo(Environment.ProcessPath is { } host && Path.GetFileNameWithoutExtension(host) == "dotnet" ? host : "dotnet") { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(program)! };
                 start.ArgumentList.Add(program);
                 start.ArgumentList.Add(dark ? "--theme=dark" : "--theme=light");
                 Process.Start(start)?.Dispose();
-                while (!await DoAsync(limit.Token, "set-text", "Edit:Path", path)) await Task.Delay(400, limit.Token);
+                while (!await DoAsync(limit.Token, "set-text", "Edit:Path", typed)) await Task.Delay(400, limit.Token);
             }
             if (!await DoAsync(limit.Token, "invoke", "Button:Go to path")) return "The file explorer is open, but its Go button did not answer.";
             if (Directory.Exists(path)) return null;
