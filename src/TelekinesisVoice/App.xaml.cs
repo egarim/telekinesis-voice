@@ -19,7 +19,8 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        MainWindow = new Window();
+        MainWindow = new Window { Title = "Telekinesis Voice" };
+        MainWindow.AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1360, Height = 880 });
 #if DEBUG
         MainWindow.UseStudio();
 #endif
@@ -43,12 +44,16 @@ public partial class App : Application
             // When the navigation stack isn't restored navigate to the first page,
             // configuring the new page by passing required information as a navigation
             // parameter
-            rootFrame.Navigate(typeof(MainPage), args.Arguments);
+            // The design sheet: every face with its name, for reviewing the drawing. It is not a running assistant.
+            var sheet = Environment.GetCommandLineArgs().Contains("--mascot-sheet");
+            rootFrame.Navigate(sheet ? typeof(MascotSheet) : typeof(MainPage), args.Arguments);
         }
 
         MainWindow.SetWindowIcon();
         // Ensure the current window is active
         MainWindow.Activate();
+        if (rootFrame.Content is MainPage page && !Environment.GetCommandLineArgs().Contains("--no-companion"))
+            page.Attach(new Companion(MainWindow));
     }
 
     /// <summary>

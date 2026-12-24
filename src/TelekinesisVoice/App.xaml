@@ -5,12 +5,11 @@
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
-        <!-- Load WinUI resources -->
+        <!-- WinUI controls, then Uno's Material theme with this app's colours. -->
         <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+        <MaterialTheme xmlns="using:Uno.Material" ColorOverrideSource="ms-appx:///Styles/ColorPaletteOverride.xaml" />
+        <ResourceDictionary Source="ms-appx:///Styles/Stage.xaml" />
       </ResourceDictionary.MergedDictionaries>
-
-      <!-- Add resources here -->
-
     </ResourceDictionary>
   </Application.Resources>
 

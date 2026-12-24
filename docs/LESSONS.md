@@ -39,3 +39,12 @@ Kept while working, so the next person (or agent) does not repeat the same mista
 
 - **Label every result by what ran.** Python reference model, C# core (structured, synthetic), Uno app on Linux
   (live UI), speech service (live audio) are different claims. `tests/csharp-results.json` says its scope in the file.
+
+## 2026-12-24, redesign on the Linux demo machine
+
+- Azure recognition could not work: .NET rejects `codecs=audio/pcm` in a parsed Content-Type. Send it unvalidated.
+- With only HDMI output active, the desktop's "default microphone" is a monitor of the speakers. Use the real capture device.
+- The built-in microphone gives about 0.6 s of electrical thump after opening. Skip it before saying "speak now".
+- A recorder started as a separate program outlives the app if it writes to a file, and keeps the microphone busy. Read it through a pipe.
+- Uno 7 on X11: `AutoReverse` and `DisplayArea.Primary` are not implemented; window settings made before the window is
+  mapped are lost; the window's root panel is repainted in the theme colour after start, which hides transparency.
