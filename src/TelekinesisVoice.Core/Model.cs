@@ -22,7 +22,7 @@ public static class Status
         Unimplemented = "unimplemented";
 }
 
-public sealed record Email(string Id, string Sender, string Subject, string Body);
+public sealed record Email(string Id, string Sender, string Subject, string Body, string When = "", bool Unread = false);
 public sealed record CalendarEvent(string Id, string Title, string Time);
 public sealed record Document(string Id, string Title, string Body);
 
@@ -56,4 +56,26 @@ public sealed record Fixture(IReadOnlyList<Email> Emails, IReadOnlyList<Calendar
         },
         new[] { new CalendarEvent("e1", "Existing appointment", "2027-01-08T10:00") },
         new[] { new Document("d1", "Meeting notes", "Synthetic meeting notes.") });
+
+    /// <summary>The mailbox the demo opens: invented people and messages, newest first. The spec's checks keep the small one above.</summary>
+    public static Fixture Demo { get; } = Default with
+    {
+        Emails = new[]
+        {
+            new Email("m1", "Javier", "Friday meeting", "Can you attend Friday at ten?", "10:24", true),
+            new Email("m4", "Mom", "Lunch on Sunday", "I am making your favourite soup. Will you come at one?", "9:51", true),
+            new Email("m5", "Clinic", "Appointment reminder", "Your check-up is on Tuesday at half past nine. Please bring your card.", "9:05", true),
+            new Email("m2", "Julia", "Shipment documents", "The documents are available.", "8:40"),
+            new Email("m6", "Carlos", "Photos from the trip", "I put all the photos in one album. The one on the beach is the best.", "Yesterday", true),
+            new Email("m7", "Library", "Your book is here", "The audiobook you asked for is ready. We keep it for you until Saturday.", "Yesterday"),
+            new Email("m8", "Ana", "Birthday party", "It starts at six. Can you bring the music?", "Yesterday"),
+            new Email("m9", "Julia", "Invoice for December", "The invoice is attached. Payment is due at the end of the month.", "Tuesday"),
+            new Email("m10", "Mom", "The new phone", "I managed to call your aunt with it, all by myself!", "Tuesday"),
+            new Email("m11", "Pharmacy", "Prescription ready", "Your prescription is ready to pick up. We are open until eight.", "Monday"),
+            new Email("m12", "Javier", "Travel plan", "The train leaves at seven fifteen from platform four.", "Monday"),
+            new Email("m13", "Carlos", "Football on Thursday", "We are one player short. Are you in?", "Sunday"),
+            new Email("m3", "Javier", "Older report", "Please see the report.", "Last week"),
+            new Email("m14", "Ana", "Recipe you wanted", "Two cups of rice, one onion, and patience.", "Last week"),
+        },
+    };
 }

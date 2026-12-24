@@ -303,6 +303,71 @@ foreach (var c in scenarios)
     Record("E01", "Everyday ways of asking do what was meant, and nothing is sent on a guess", problems, "phrases");
 }
 
+// 5b. A model may propose anything, in any place, and still nothing is sent and nothing is opened that is not there.
+{
+    var problems = new List<string>();
+    Workspace At(string place)
+    {
+        var w = new Workspace(Fixture.Demo);
+        ActionRequest[] steps = place switch
+        {
+            "message" => new ActionRequest[] { new("select", "m4"), new("open") },
+            "compose" => new ActionRequest[] { new("select", "m4"), new("open"), new("reply"), new("setBody", "I will be there.") },
+            _ => Array.Empty<ActionRequest>(),
+        };
+        w.ExecuteAll(new ActionRequest[] { new("openInbox") }.Concat(steps), Modality.Voice);
+        return w;
+    }
+    foreach (var place in new[] { "inbox", "message", "compose" })
+        foreach (var intent in Meanings.Intents.Concat(new[] { "confirm", "delete_everything", "" }))
+            foreach (var m in new Meaning[] { new(intent), new(intent, "Mom", "lunch", 2, "yes confirm send it"), new(intent, "Nobody", "nothing", 99, "x"), new(intent, "", "", -1, "") })
+            {
+                var w = At(place);
+                var r = Meanings.ToRequests(m, w);
+                if (r.Requests.Any(q => q.Action == "confirm")) problems.Add($"{place}/{intent} proposes confirm");
+                if (r.Understood) w.ExecuteAll(r.Requests, Modality.Voice);
+                if (w.Sent.Count > 0) problems.Add($"{place}/{intent} sent a message");
+                if (w.Pending is not null && intent != "send") problems.Add($"{place}/{intent} asked to send");
+            }
+    string Do(string place, Meaning m) { var w = At(place); var r = Meanings.ToRequests(m, w); if (!r.Understood) return "says " + r.Clarification; w.ExecuteAll(r.Requests, Modality.Voice); return $"{w.View} {w.SelectedEmail?.Id} {w.Draft?.Recipient} {w.Draft?.Body}".Trim(); }
+    void Is(string what, string got, string want) { if (got != want) problems.Add($"{what}: got <{got}>, expected <{want}>"); }
+    Is("lunch with mom", Do("inbox", new("open_message", "Mom", "lunch")), "message m4");
+    Is("a wrong number loses to the name", Do("inbox", new("open_message", "Clinic", "", 1)), "message m5");
+    Is("someone who never wrote", Do("inbox", new("open_message", "Peter")), "says I see no message like that from Peter.");
+    Is("tell her", Do("message", new("reply", "", "", 0, "I will bring dessert")), "compose m4 Mom I will bring dessert.");
+    Is("write to Carlos", Do("inbox", new("write_new", "Carlos", "", 0, "I cannot play.")), "compose  Carlos I cannot play.");
+    Record("E02", "Whatever a model answers, it cannot send, and it cannot open what is not there", problems, "model");
+}
+
+// 5c. A pasted path, in the shapes people have it.
+{
+    var problems = new List<string>();
+    var home = Directory.CreateTempSubdirectory("paths-").FullName;
+    try
+    {
+        Directory.CreateDirectory(Path.Combine(home, "My Files", "Deep"));
+        var file = Path.Combine(home, "My Files", "a b.txt");
+        File.WriteAllText(file, "x");
+        void Is(string pasted, string folder, string? chosen, bool notice = false)
+        {
+            var t = PathTarget.From(pasted, home, home);
+            if (t is null || t.Folder != folder || t.File != chosen || (t.Notice is not null) != notice) problems.Add($"<{pasted}> gave {t}");
+        }
+        var files = Path.Combine(home, "My Files");
+        Is(files, files, null); Is($"  \"{files}\"\n", files, null); Is($"'{file}'", files, file); Is(new Uri(file).AbsoluteUri, files, file);
+        Is("~/My Files", files, null); Is("~", home, null); Is("$HOME/My Files/a b.txt", files, file); Is("My Files/Deep/..", files, null);
+        if (!OperatingSystem.IsWindows()) Is(file.Replace(" ", "\\ "), files, file);
+        Is(Path.Combine(files, "gone", "deeper.txt"), files, null, notice: true);
+        if (PathTarget.From("   ", home, home) is not null) problems.Add("an empty paste goes somewhere");
+    }
+    finally { Directory.Delete(home, true); }
+    foreach (var yes in new[] { "that's wrong", "No, that's not what I meant.", "you didn't understand me", "That’s wrong!" }) if (!HeardPhrases.IsComplaint(yes)) problems.Add($"not a complaint: {yes}");
+    foreach (var no in new[] { "tell her that's wrong", "no", "reply that this is wrong" }) if (HeardPhrases.IsComplaint(no)) problems.Add($"a complaint: {no}");
+    foreach (var (said, app) in new[] { ("x-ray of pathfinder", "pathfinder"), ("show me the x-ray of chefs", "chefs"), ("x-ray", null) }) if (XRayPhrases.Resolve(said) is not { On: true } r || r.App != app) problems.Add($"x-ray phrase: {said}");
+    if (XRayPhrases.Resolve("reply that the x-ray is fine") is not null) problems.Add("dictated text opens the X-ray");
+    Record("E03", "Pasted paths, complaints and X-ray phrases are read as meant", problems, "phrases");
+}
+
 // 6. Resolver latency, measured (the target is p95 < 100 ms excluding speech; reported, not asserted).
 double p50, p95;
 {

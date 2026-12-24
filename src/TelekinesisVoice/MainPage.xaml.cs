@@ -21,6 +21,15 @@ public sealed partial class MainPage : Page
     private readonly TalkKeys? _talkKeys;
     private Companion? _companion;
     private readonly OnScreen _onScreen;
+    private readonly MovingList _list;
+    private readonly DispatcherTimer _typing = new() { Interval = TimeSpan.FromMilliseconds(220) };
+    private string _shown = "";
+    private readonly TelekinesisEyes _eyes = new();
+    private readonly HeardLog _heard;
+    private readonly LocalModel? _model;
+    private CancellationTokenSource? _thinking;
+    private XRay? _xray;
+    private bool _xrayOpening;
     private MicrophoneCheck _check = new();
     private readonly HashSet<VirtualKey> _typedTalkKeys = new();
     private (TextBox Box, string Text, int Caret)? _beforeTalk;
@@ -32,14 +41,19 @@ public sealed partial class MainPage : Page
     public MainPage()
     {
         InitializeComponent();
-        _onScreen = new OnScreen(EmptyPanel, MessagePanel, OpenButton, MessageActions, ComposePanel, ConfirmStrip, ComposeActions);
+        _onScreen = new OnScreen(ShowAllButton, EmptyPanel, MessagePanel, OpenButton, MessageActions, ComposePanel, ConfirmStrip, ComposeActions);
         var args = Environment.GetCommandLineArgs();
         var dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "telekinesis-voice");
         var mailbox = Path.Combine(dataDir, "mailbox.json");
         // A fresh mailbox for a repeatable run from a blank start (issue #10); the previous one is kept beside it.
         if (args.Contains("--fresh-mailbox") && File.Exists(mailbox)) File.Move(mailbox, mailbox + $".{DateTime.UtcNow:yyyyMMddHHmmss}.bak");
         _store = new JsonMailStore(mailbox);
-        _workspace = new Workspace(store: _store);
+        _heard = new HeardLog(Environment.GetCommandLineArgs().Contains("--no-log") ? null : Path.Combine(dataDir, "heard.jsonl"));
+        _workspace = new Workspace(Fixture.Demo, _store);
+        // The model for what the rules do not know: TELEKINESIS_VOICE_MODEL names one that Ollama has here. Without it, rules only.
+        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 } name) { _model = new LocalModel(name); _ = _model.WarmAsync(_workspace, new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token); }
+        _list = new MovingList(MessageList, NewRow);
+        _typing.Tick += (_, _) => { _typing.Stop(); FilterAsTyped(); };
         _voice = (args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice();
         ProviderText.Text = $"Voice: {_voice.Name}. Sample mail: no message leaves this computer.{(_voice.CanListen ? " Your voice goes to that service only while you talk." : "")}";
         if (!_voice.CanListen) { TalkButton.Visibility = Visibility.Collapsed; MicText.Text = "No microphone: type a command"; }
@@ -54,7 +68,11 @@ public sealed partial class MainPage : Page
         if (args.Contains("--theme=light")) SetTheme(ElementTheme.Light);
         _reaction.Tick += (_, _) => { _reaction.Stop(); if (!_listening) Face(Assistant.Resting(_workspace)); };
 
-        _workspace.Changed += _ => DispatcherQueue.TryEnqueue(Render);
+        _workspace.Changed += o =>
+        {
+            if (!o.Refused) { var chosen = _workspace.SelectedEmail; DispatcherQueue.TryEnqueue(() => _xray?.Touch(_xray.Picture.For(o.Request, chosen))); }
+            DispatcherQueue.TryEnqueue(Render);
+        };
         Loaded += (_, _) =>
         {
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
@@ -62,7 +80,7 @@ public sealed partial class MainPage : Page
             // After the list has drawn its rows: an empty list cannot take the focus.
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
         };
-        Unloaded += (_, _) => { _talkKeys?.Dispose(); };
+        Unloaded += (_, _) => { _talkKeys?.Dispose(); _eyes.Dispose(); _model?.Dispose(); };
     }
 
     // ---- The one way in -------------------------------------------------------------------------------------
@@ -85,21 +103,101 @@ public sealed partial class MainPage : Page
     private IEnumerable<ActionRequest> FromInbox(params ActionRequest[] then) =>
         _workspace.View is "inbox" or "home" ? then : then.Prepend(new ActionRequest("back"));
 
-    private void RunPhrase(string phrase, Modality source)
+    private void RunPhrase(string phrase, Modality source) => _ = RunPhraseAsync(phrase, source);
+
+    /// <summary>The rules answer at once; only what they do not know goes to the model. Either way it is written down.</summary>
+    private async Task RunPhraseAsync(string phrase, Modality source)
     {
+        _thinking?.Cancel();
+        _thinking = null;
         HeardText.Text = source switch { Modality.Typed => $"You typed: {phrase}", Modality.Voice => $"You said: {phrase}", _ => $"You chose: {phrase}" };
         HeardText.Visibility = Visibility.Visible;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var screen = LocalModel.Screen(_workspace);
+        void Note(string result, string by, string did) => _heard.Add(new(DateTimeOffset.Now, phrase, source.ToString(), screen, result, by, did, SaidText.Text, clock.ElapsedMilliseconds));
+
+        if (HeardPhrases.IsComplaint(phrase))
+        {
+            Say(_heard.LastWasWrong() ? "Sorry. I wrote that down so it can be fixed. Try saying it another way." : "Sorry. Try saying it another way.", AssistantMood.Sorry);
+            return;
+        }
         if (_companion is not null && WindowPhrases.Resolve(phrase) is var command and not WindowCommand.None)
         {
             if (command == WindowCommand.Hide) { _companion.HideMail(); Say("Mail is put away. I am still here."); }
             else if (command == WindowCommand.Bring) { _companion.BringMail(); Say("Here is your mail."); }
             else { _companion.ShowMail(); Say("Here is your mail."); }
+            Note("done", "rules", command.ToString());
             return;
         }
+        if (XRayPhrases.Resolve(phrase) is { } look) { await SwitchXRay(look.On, look.App); Note("done", "rules", look.On ? $"xray {look.App}" : "xray off"); return; }
+
         var resolution = PhraseResolver.Resolve(phrase, _workspace);
-        if (!resolution.Understood) { Say(resolution.Clarification!, AssistantMood.Sorry); return; }
+        var by = resolution.Lost ? "nobody" : "rules";
+        if (resolution.Lost && _workspace.Pending is not null) resolution = new(Array.Empty<ActionRequest>(), "Please say yes, or no.", Lost: true);
+        else if (resolution.Lost && _model is not null)
+        {
+            var mine = _thinking = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+            Face(AssistantMood.Thinking);
+            Meaning? meaning = null;
+            try { meaning = await _model.ReadAsync(phrase, _workspace, mine.Token); } catch (OperationCanceledException) { }
+            if (_thinking != mine) { Note("dropped", "nobody", ""); return; } // something else was said meanwhile
+            _thinking = null;
+            if (meaning is not null && _workspace.Pending is null)
+            {
+                by = _model.Name;
+                if (meaning.Intent is "xray_on" or "xray_off") { await SwitchXRay(meaning.Intent == "xray_on", null); Note("done", by, meaning.Intent); return; }
+                resolution = Meanings.ToRequests(meaning, _workspace);
+            }
+        }
+        if (!resolution.Understood)
+        {
+            Say(resolution.Clarification!, AssistantMood.Sorry);
+            Note(resolution.Lost ? "lost" : "answered", by, "");
+            return;
+        }
         if (_companion is { MailShown: false }) _companion.ShowMail(); // the assistant brings out what it is working on
-        RunAll(resolution.Requests, source);
+        var last = _workspace.ExecuteAll(resolution.Requests, source)[^1];
+        Say(last.Speech, Assistant.MoodFor(last));
+        Note(last.Refused ? "refused" : "done", by, string.Join(", ", resolution.Requests.Select(r => r.Argument is { Length: > 0 } a ? $"{r.Action}({a})" : r.Action)));
+    }
+
+    private Task SwitchXRay(bool on, string? app)
+    {
+        if (on) return OpenXRay(app);
+        _xray?.Leave();
+        Say("Back to the normal screen.");
+        return Task.CompletedTask;
+    }
+
+    // ---- The X-ray ------------------------------------------------------------------------------------------
+
+    private void OnXRay(object s, RoutedEventArgs e) => _ = ToggleXRay();
+
+    private Task ToggleXRay()
+    {
+        if (_xray is null) return OpenXRay(null);
+        _xray.Leave();
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Shows an application as its accessibility tree tells it. Null is the mail.</summary>
+    private async Task OpenXRay(string? app)
+    {
+        if (_xrayOpening) return;
+        _xrayOpening = true;
+        try
+        {
+            if (app is null) _companion?.ShowMail();
+            var picture = await _eyes.LookAsync(app ?? TelekinesisEyes.Self);
+            if (picture is null) { Say(app is null ? "I cannot look: Telekinesis is not answering." : $"I cannot see {app}. Is it open?", AssistantMood.Sorry); return; }
+            _xray?.Leave();
+            var xray = new XRay(picture, app ?? TelekinesisEyes.Self, _eyes, () => _companion?.Hand, calm: !Motion.On);
+            xray.Opened += () => _companion?.Raise(); // the assistant stands in front of what it shows
+            xray.Closed += () => { if (_xray == xray) _xray = null; };
+            _xray = xray;
+            Say("This is what I see: names and places, no picture. A screen reader gets the same.");
+        }
+        finally { _xrayOpening = false; }
     }
 
     // ---- Speech --------------------------------------------------------------------------------------------
@@ -111,6 +209,7 @@ public sealed partial class MainPage : Page
         Mascot.Visibility = Visibility.Collapsed;
         companion.SetTheme(ActualTheme);
         companion.TalkRequested += ToggleListening;
+        companion.XRayRequested += () => _ = ToggleXRay();
         Reflect();
     }
 
@@ -233,7 +332,8 @@ public sealed partial class MainPage : Page
         _onScreen.Show(ComposePanel, view == "compose");
         CountText.Text = (w.VisibleEmails.Count == 1 ? "1 message" : $"{w.VisibleEmails.Count} messages") + (w.Filter.Length > 0 ? $" matching “{w.Filter}”" : "");
 
-        if (SearchBox.Text != w.Filter) SearchBox.Text = w.Filter;
+        _onScreen.Show(ShowAllButton, w.Filter.Length > 0);
+        if (!SearchBox.Text.Trim().Equals(w.Filter, StringComparison.OrdinalIgnoreCase)) SearchBox.Text = w.Filter;
         DrawList(w);
         if ((open || preview) && w.SelectedEmail is { } m)
         {
@@ -242,6 +342,8 @@ public sealed partial class MainPage : Page
             MessageAvatar.Background = MessageRow.TintOf(m.Sender);
             MessageSubject.Text = m.Subject;
             MessageBody.Text = m.Body;
+            if (_shown.Length > 0 && _shown != m.Id) Motion.Arrive(MessagePanel);
+            _shown = m.Id;
         }
         if (view == "compose" && w.Draft is { } d)
         {
@@ -265,22 +367,32 @@ public sealed partial class MainPage : Page
     private static Visibility Shown(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
     private static string Count(int n, string noun) => n == 1 ? $"1 {noun}" : $"{n} {noun}s";
 
-    /// <summary>Rebuilds the list only when its messages changed, so the keyboard focus stays on the row it was on.</summary>
+    /// <summary>Rows stay the same objects while their message is shown, so the keyboard focus stays on the row it was on.</summary>
     private void DrawList(Workspace w)
     {
-        var emails = w.VisibleEmails;
-        if (!emails.Select(e => e.Id).SequenceEqual(MessageList.Items.OfType<ListViewItem>().Select(i => (string)i.Tag)))
-        {
-            MessageList.Items.Clear();
-            foreach (var e in emails)
-            {
-                var item = new MessageItem { Tag = e.Id, Content = MessageRow.From(e), ContentTemplate = (DataTemplate)Resources["MessageRow"], HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0), CornerRadius = new CornerRadius(14) };
-                AutomationProperties.SetName(item, $"From {e.Sender}: {e.Subject}");
-                AutomationProperties.SetAutomationId(item, $"message-{e.Id}");
-                MessageList.Items.Add(item);
-            }
-        }
-        MessageList.SelectedItem = MessageList.Items.OfType<ListViewItem>().FirstOrDefault(i => (string)i.Tag == w.Selected);
+        if (w.SelectedEmail is { } mail && _list.Row(mail.Id) is { Content: MessageRow { Unread: true } } row && !w.IsUnread(mail)) Fill(row, mail);
+        _list.Show(w.VisibleEmails.Select(e => e.Id).ToList());
+        var chosen = _list.Row(w.Selected);
+        if (MessageList.SelectedItem == chosen) return;
+        MessageList.SelectedItem = chosen;
+        if (chosen is not null) MessageList.ScrollIntoView(chosen);
+    }
+
+    private ListViewItem NewRow(string id)
+    {
+        var e = _workspace.Inbox.First(m => m.Id == id);
+        var item = new MessageItem { Tag = e.Id, ContentTemplate = (DataTemplate)Resources["MessageRow"], HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0), CornerRadius = new CornerRadius(14) };
+        Fill(item, e);
+        AutomationProperties.SetAutomationId(item, $"message-{e.Id}");
+        return item;
+    }
+
+    /// <summary>The dot of a new message is for the eyes; the name says the same to everyone else.</summary>
+    private void Fill(ListViewItem row, Email e)
+    {
+        var unread = _workspace.IsUnread(e);
+        row.Content = MessageRow.From(e, unread);
+        AutomationProperties.SetName(row, $"From {e.Sender}: {e.Subject}{(unread ? ", unread" : "")}");
     }
 
     /// <summary>Phrases to try here. A click runs the phrase itself, so the button teaches what to say.</summary>
@@ -297,6 +409,7 @@ public sealed partial class MainPage : Page
             AutomationProperties.SetName(b, phrase);
             b.Click += (_, _) => RunPhrase(phrase, Modality.Visual);
             Suggestions.Children.Add(b);
+            Motion.Arrive(b, fromX: 16, fromY: 0, delay: 60 * Suggestions.Children.Count);
         }
     }
 
@@ -412,8 +525,16 @@ public sealed partial class MainPage : Page
 
     private void OnCommandKey(object s, KeyRoutedEventArgs e)
     {
-        if (e.Key != VirtualKey.Enter || string.IsNullOrWhiteSpace(CommandBox.Text)) return;
+        if (e.Key != VirtualKey.Enter) return;
         e.Handled = true;
+        RunCommand();
+    }
+
+    private void OnRunCommand(object s, RoutedEventArgs e) => RunCommand();
+
+    private void RunCommand()
+    {
+        if (string.IsNullOrWhiteSpace(CommandBox.Text)) return;
         var text = CommandBox.Text;
         CommandBox.Text = "";
         RunPhrase(text, Modality.Typed); // typed fallback: the same phrases as speech, logged as typed
@@ -427,6 +548,23 @@ public sealed partial class MainPage : Page
         if (string.IsNullOrWhiteSpace(SearchBox.Text)) RunAll(FromInbox(new("back"), new("openInbox")), Modality.Visual);
         else RunAll(FromInbox(new ActionRequest("search", SearchBox.Text)), Modality.Visual);
     }
+
+    /// <summary>The list narrows while the person types; a pause of a moment counts as one search.</summary>
+    private void OnSearchTyped(object s, TextChangedEventArgs e)
+    {
+        _typing.Stop();
+        if (!_rendering && _workspace.View == "inbox" && !SearchBox.Text.Trim().Equals(_workspace.Filter, StringComparison.OrdinalIgnoreCase)) _typing.Start();
+    }
+
+    private void FilterAsTyped()
+    {
+        var text = SearchBox.Text.Trim();
+        if (_workspace.View != "inbox" || text.Equals(_workspace.Filter, StringComparison.OrdinalIgnoreCase)) return;
+        if (text.Length > 0) Run(new ActionRequest("search", text), Modality.Visual, speak: false);
+        else _workspace.ExecuteAll(new ActionRequest[] { new("back"), new("openInbox") }, Modality.Visual);
+    }
+
+    private void OnShowAll(object s, RoutedEventArgs e) => RunAll(FromInbox(new("back"), new("openInbox")), Modality.Visual);
 
     private void OnMessageSelected(object s, SelectionChangedEventArgs e)
     {

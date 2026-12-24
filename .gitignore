@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# raw footage and pictures for the devlog: too big, and may show a desktop
+artifacts/
+evidence/

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Uno.UI.NativeElementHosting;
+using Microsoft.UI.Xaml.Media;
 using Uno.UI.Xaml;
 using Windows.Graphics;
 
@@ -28,6 +29,66 @@ internal static class DesktopWindow
             XSendEvent(display, XDefaultRootWindow(display), 0, SubstructureMask, ref e);
         }
     });
+
+    /// <summary>
+    /// Uno puts a panel in the theme's background colour under a window's content, and paints it again whenever the
+    /// desktop's theme is applied (also once shortly after the start). A window that must be see-through clears it.
+    /// </summary>
+    public static void SeeThrough(FrameworkElement content)
+    {
+        var clear = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+        for (var up = VisualTreeHelper.GetParent(content); up is not null; up = VisualTreeHelper.GetParent(up))
+        {
+            if (up is Panel panel) panel.Background = clear;
+            else if (up is Border border) border.Background = clear;
+            else if (up is Control control) control.Background = clear;
+            else if (up is ContentPresenter presenter) presenter.Background = clear;
+        }
+    }
+
+    /// <summary>
+    /// Before the window is shown: not in the taskbar, so GNOME does not announce "X-ray is ready" for a window that
+    /// comes up without a click. After it is shown the window manager owns this property, and <see cref="Float"/> asks it.
+    /// </summary>
+    public static void Unlisted(Window window) => With(window, (display, id) =>
+        XChangeProperty(display, id, XInternAtom(display, "_NET_WM_STATE", 0), 4 /* atom */, 32, 0,
+            new nint[] { XInternAtom(display, "_NET_WM_STATE_SKIP_TASKBAR", 0), XInternAtom(display, "_NET_WM_STATE_SKIP_PAGER", 0), XInternAtom(display, "_NET_WM_STATE_ABOVE", 0) }, 3));
+
+    /// <summary>In front of the other windows that float.</summary>
+    public static void Raise(Window window) => With(window, (display, id) => XRaiseWindow(display, id));
+
+    /// <summary>The window that has the keyboard, for giving it back after opening one that should not take it.</summary>
+    public static IntPtr Active()
+    {
+        if (!OperatingSystem.IsLinux()) return IntPtr.Zero;
+        var display = XOpenDisplay(null);
+        if (display == IntPtr.Zero) return IntPtr.Zero;
+        try
+        {
+            var found = IntPtr.Zero;
+            if (XGetWindowProperty(display, XDefaultRootWindow(display), XInternAtom(display, "_NET_ACTIVE_WINDOW", 0), 0, 1, 0, 0, out _, out _, out var count, out _, out var data) == 0 && data != IntPtr.Zero)
+            {
+                if (count > 0) found = Marshal.ReadIntPtr(data);
+                XFree(data);
+            }
+            return found;
+        }
+        finally { XCloseDisplay(display); }
+    }
+
+    public static void Activate(IntPtr id)
+    {
+        if (id == IntPtr.Zero || !OperatingSystem.IsLinux()) return;
+        var display = XOpenDisplay(null);
+        if (display == IntPtr.Zero) return;
+        try
+        {
+            var e = new XClientMessageEvent { type = ClientMessage, display = display, window = id, message_type = XInternAtom(display, "_NET_ACTIVE_WINDOW", 0), format = 32, l0 = 2 /* asked by a tool the person uses */ };
+            XSendEvent(display, XDefaultRootWindow(display), 0, SubstructureMask, ref e);
+            XFlush(display);
+        }
+        finally { XCloseDisplay(display); }
+    }
 
     public static void AcceptClicksOnlyIn(Window window, IReadOnlyList<RectInt32> areas)
     {
@@ -82,6 +143,7 @@ internal static class DesktopWindow
     private const string X11 = "libX11.so.6";
     [DllImport(X11)] private static extern IntPtr XOpenDisplay(string? name);
     [DllImport(X11)] private static extern int XCloseDisplay(IntPtr display);
+    [DllImport(X11)] private static extern int XRaiseWindow(IntPtr display, IntPtr window);
     [DllImport(X11)] private static extern int XFlush(IntPtr display);
     [DllImport(X11)] private static extern IntPtr XDefaultRootWindow(IntPtr display);
     [DllImport(X11)] private static extern IntPtr XInternAtom(IntPtr display, string name, int onlyIfExists);

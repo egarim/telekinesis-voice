@@ -3,7 +3,8 @@ using System.Text.RegularExpressions;
 namespace TelekinesisVoice.Core;
 
 /// <summary>A spoken or typed phrase turned into structured requests, or a reason it could not be.</summary>
-public sealed record Resolution(IReadOnlyList<ActionRequest> Requests, string? Clarification = null)
+/// <param name="Lost">The rules have no idea, as opposed to a question back. A model may try.</param>
+public sealed record Resolution(IReadOnlyList<ActionRequest> Requests, string? Clarification = null, bool Lost = false)
 {
     public bool Understood => Requests.Count > 0;
 }

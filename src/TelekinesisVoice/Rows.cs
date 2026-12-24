@@ -4,13 +4,16 @@ using TelekinesisVoice.Core;
 namespace TelekinesisVoice;
 
 /// <summary>One message as the list draws it.</summary>
-public sealed record MessageRow(string Sender, string Subject, string Preview)
+public sealed record MessageRow(string Sender, string Subject, string Preview, string When, bool Unread)
 {
     private static readonly uint[] Tints = { 0xFFB9CBFF, 0xFFFFC9BD, 0xFFBFE8C4, 0xFFFFDF9E, 0xFFD9CCFA };
     public string Initial => InitialOf(Sender);
     public Brush Tint => TintOf(Sender);
 
-    public static MessageRow From(Email e) => new(e.Sender, e.Subject, e.Body);
+    public Visibility Dot => Unread ? Visibility.Visible : Visibility.Collapsed;
+    public Windows.UI.Text.FontWeight Weight => Unread ? Microsoft.UI.Text.FontWeights.Bold : Microsoft.UI.Text.FontWeights.Normal;
+
+    public static MessageRow From(Email e, bool unread) => new(e.Sender, e.Subject, e.Body, e.When, unread);
     public static string InitialOf(string name) => name.Length == 0 ? "?" : name[..1].ToUpperInvariant();
 
     /// <summary>The same sender always gets the same colour (a plain sum: string hash codes change per run).</summary>

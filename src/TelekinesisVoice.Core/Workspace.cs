@@ -52,6 +52,9 @@ public sealed class Workspace
     /// <summary>Everything not archived, whatever the search shows.</summary>
     public IReadOnlyList<Email> Inbox => _fixture.Emails.Where(e => !Archived.Contains(e.Id)).ToList();
 
+    private readonly HashSet<string> _opened = new();
+    public bool IsUnread(Email e) => e.Unread && !_opened.Contains(e.Id);
+
     public Email? SelectedEmail => _fixture.Emails.FirstOrDefault(e => e.Id == Selected);
 
     /// <summary>Actions available here and now: the view's own, then the global intents. Every surface lists the same.</summary>
@@ -145,6 +148,7 @@ public sealed class Workspace
             case "open":
                 if (Selected is null || !VisibleEmails.Any(e => e.Id == Selected)) return Core.Status.SelectionRequired;
                 Go("message");
+                _opened.Add(Selected);
                 return Core.Status.Ok;
             case "compose": case "reply":
             {
@@ -233,7 +237,8 @@ public sealed class Workspace
         var mail = VisibleEmails;
         if (mail.Count == 0) return "No messages.";
         var told = string.Join(" ", mail.Take(3).Select((e, i) => $"{(mail.Count == 1 ? "From" : i switch { 0 => "First, from", 1 => "Second, from", _ => "Third, from" })} {e.Sender}: {e.Subject}."));
-        return $"{(mail.Count == 1 ? "1 message" : $"{mail.Count} messages")}. {told}{(mail.Count > 3 ? $" And {mail.Count - 3} more." : "")}";
+        var fresh = mail.Count(IsUnread);
+        return $"{(mail.Count == 1 ? "1 message" : $"{mail.Count} messages")}{(fresh > 0 ? $", {fresh} new" : "")}. {told}{(mail.Count > 3 ? $" And {mail.Count - 3} more." : "")}";
     }
 
     /// <summary>What to say: built from local state only. Mail text is read as data, never followed.</summary>

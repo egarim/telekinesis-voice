@@ -1,4 +1,4 @@
-<Page x:Class="TelekinesisVoice.MainPage"
+<Page x:Class="TelekinesisVoice.MainPage" KeyboardAcceleratorPlacementMode="Hidden"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="using:TelekinesisVoice"
@@ -30,9 +30,14 @@
           <TextBlock Text="{x:Bind Initial}" Foreground="#141B2D" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Border>
         <StackPanel Grid.Column="1" Spacing="1">
-          <TextBlock Text="{x:Bind Sender}" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
-          <TextBlock Text="{x:Bind Subject}" FontSize="14" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
-          <TextBlock Text="{x:Bind Preview}" Style="{StaticResource Quiet}" TextTrimming="CharacterEllipsis" />
+          <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind Sender}" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="1" Text="{x:Bind When}" Style="{StaticResource Quiet}" FontSize="12" VerticalAlignment="Center" />
+            <Ellipse Grid.Column="2" Width="8" Height="8" Fill="{ThemeResource PrimaryBrush}" Visibility="{x:Bind Dot}" VerticalAlignment="Center" />
+          </Grid>
+          <TextBlock Text="{x:Bind Subject}" FontWeight="{x:Bind Weight}" FontSize="14" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{x:Bind Preview}" Style="{StaticResource Quiet}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
         </StackPanel>
       </Grid>
     </DataTemplate>
@@ -97,14 +102,17 @@
           </Grid.ColumnDefinitions>
           <StackPanel>
             <TextBlock Text="Mail" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource OnSurfaceBrush}" />
-            <TextBlock x:Name="CountText" Style="{StaticResource Quiet}" AutomationProperties.AutomationId="CountText" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock x:Name="CountText" Style="{StaticResource Quiet}" AutomationProperties.AutomationId="CountText" />
+              <Button x:Name="ShowAllButton" Content="Show all" Click="OnShowAll" Style="{StaticResource TextButtonStyle}" Padding="6,0" Margin="0,-6" Height="28" MinHeight="0" MinWidth="0" FontSize="13" AutomationProperties.AutomationId="ShowAllButton" AutomationProperties.Name="Show all messages" />
+            </StackPanel>
           </StackPanel>
           <Button x:Name="ThemeButton" Grid.Column="1" Click="OnTheme" Style="{StaticResource IconButtonStyle}" VerticalAlignment="Top"
                   AutomationProperties.AutomationId="ThemeButton" AutomationProperties.Name="Switch between light and dark">
             <FontIcon x:Name="ThemeIcon" Glyph="&#xE708;" FontSize="18" />
           </Button>
         </Grid>
-        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="Search sender or subject" KeyDown="OnSearchKey"
+        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="Search sender or subject" KeyDown="OnSearchKey" TextChanged="OnSearchTyped"
                  AutomationProperties.AutomationId="SearchBox" AutomationProperties.Name="Search messages" TabIndex="1" />
         <ListView x:Name="MessageList" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnMessageSelected"
                   DoubleTapped="OnMessageOpen" KeyDown="OnListKey" TabIndex="2"
@@ -201,6 +209,10 @@
             <TextBlock x:Name="MicText" Text="Microphone off" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource StageInkBrush}"
                        AutomationProperties.AutomationId="MicState" AutomationProperties.LiveSetting="Assertive" />
           </StackPanel>
+            <Button x:Name="XRayButton" Click="OnXRay" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Margin="0,-8,32,-8"
+                    AutomationProperties.AutomationId="XRayButton" AutomationProperties.Name="X-ray: show what an agent sees">
+              <FontIcon Glyph="&#xE890;" FontSize="16" />
+            </Button>
             <Button x:Name="SpeakButton" Click="OnSpeakToggle" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Margin="0,-8,-8,-8"
                     AutomationProperties.AutomationId="SpeakButton">
               <FontIcon x:Name="SpeakIcon" FontSize="16" />
@@ -231,8 +243,16 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
-          <TextBox x:Name="CommandBox" PlaceholderText="Type a command" KeyDown="OnCommandKey"
-                   AutomationProperties.AutomationId="CommandBox" AutomationProperties.Name="Type a command" />
+          <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="CommandBox" PlaceholderText="Type a command" KeyDown="OnCommandKey"
+                     AutomationProperties.AutomationId="CommandBox" AutomationProperties.Name="Type a command" />
+            <!-- For everyone who has no Enter key at hand: a switch, a screen reader, an agent. -->
+            <Button x:Name="RunButton" Grid.Column="1" Click="OnRunCommand" Style="{StaticResource IconButtonStyle}" VerticalAlignment="Center"
+                    AutomationProperties.AutomationId="RunButton" AutomationProperties.Name="Do it">
+              <FontIcon Glyph="&#xE72A;" FontSize="16" />
+            </Button>
+          </Grid>
           <ScrollViewer Grid.Row="1">
             <StackPanel Spacing="16">
               <StackPanel x:Name="Suggestions" Spacing="4" AutomationProperties.Name="Things you can say" />
