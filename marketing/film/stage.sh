@@ -8,10 +8,11 @@ scene="$(realpath "$1")"; take="$(realpath -m "$2")"; export here root scene tak
 export real_home="$HOME" CHEFS="${CHEFS:-}" TELEKINESIS="${TELEKINESIS:-dotnet $root/../telekinesis/src/Telekinesis.Cli/bin/Release/net10.0/Telekinesis.Cli.dll}"
 rm -rf "$take"; mkdir -p "$take/lines"; export FILM_DIR="$take" box; box="$(mktemp -d)"; chmod 700 "$box"
 mkdir -p "$box/run" "$box/ana/.config"; chmod 700 "$box/run"
-[ -d "$HOME/.config/telekinesis-voice" ] && ln -s "$HOME/.config/telekinesis-voice" "$box/ana/.config/telekinesis-voice"
+mkdir -p "$box/ana/.config/telekinesis-voice"; speech="$HOME/.config/telekinesis-voice/azure-speech.env" # only this file: a scene must not write into the real settings
+[ -f "$speech" ] && ln -s "$speech" "$box/ana/.config/telekinesis-voice/azure-speech.env"
 XDG_RUNTIME_DIR="$box/run" timeout "${T:-300}" dbus-run-session -- bash -c '
-Xvfb :77 -screen 0 1920x1080x24 +extension Composite >/dev/null 2>&1 &
-export DISPLAY=:77 HOME=$box/ana XDG_RUNTIME_DIR=$box/run GIO_USE_VFS=local PATH=$here/bin:$PATH TKV_MIC=film; unset XAUTHORITY SESSION_MANAGER; sleep 1
+Xvfb :${SCREEN:-77} -screen 0 1920x1080x24 +extension Composite >/dev/null 2>&1 &
+export DISPLAY=:${SCREEN:-77} HOME=$box/ana XDG_RUNTIME_DIR=$box/run GIO_USE_VFS=local PATH=$here/bin:$PATH TKV_MIC=film TELEKINESIS_VOICE_CAPTIONS=$take/captions; unset XAUTHORITY SESSION_MANAGER; sleep 1
 xfwm4 --compositor=on --vblank=off >/dev/null 2>&1 & sleep 1.5; python3 $here/wall.py $here/wall.png
 busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
 V="Telekinesis Voice"

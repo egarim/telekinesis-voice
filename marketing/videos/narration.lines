@@ -16,3 +16,37 @@ s3b|So we repaired it. Same look, same app. Now it is thirty five of thirty five
 s6|We let an agent use our mail app. No private A P I. It only gets the names on the screen. It opens the message. It presses reply. It writes the answer. Then it tries to press confirm, and it gets told no. Sending needs a person.
 s7|We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it never matches the middle of a word. And we are hungry.
 s8|You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.
+g1|Some buttons have no words on them, only a picture. You see a shopping cart. A screen reader says: button. An agent says: button. Nobody knows what it does. So we made a small check that finds them while you build.
+g2|Start with a new app. This is a bakery, made with Uno, five minutes old. One command adds the check.
+g3|Now build. Three warnings, with the file, the line, and a suggestion. This one looks like Cart. That one looks like Search.
+g4|Here is the same app in the X-ray. Red means that nobody can ask for it.
+g5|The repair is one attribute. But look at the last one. Every bread has a plus button. So the name says which one it is. Add Croissant.
+g6|Build again. Zero warnings. And one more line turns them into errors, so the next button without a name does not get in.
+g7|And now an agent can go shopping. It asks for Add Croissant, by name. Then Add Pretzel. Then the cart. Excellent taste.
+g8|But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings.
+g9|You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear.
+g10|Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same.
+g11|New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it.
+k1|How do you use a computer without looking at it? Start with your fingers. Put them on the keyboard. Do you feel two small bumps? That is F, and J. Almost every keyboard has them.
+k2|Your thumb is already on the space bar. And that is the whole remote control. Three keys, and nothing to look for.
+k3|F and J together: talk. Hold them while you speak, then let go. Space and J, the right hand: yes. Space and F, the left hand: no. It also means stop, and go back. And all three, at any time: where am I, and what can I say?
+k4|The first time you start it, the assistant takes you through it. First, its voice. You bring your own key for the speech service. It is tried before it is saved, and it stays on your computer. No key? Then you type.
+k5|Then you try the keys, until your fingers know them. Nothing can go wrong here.
+k6|Then the microphone. Say something, and it tells you what it heard.
+k7|And then the most important question. Who should I be? There are five of them. But you can also bring your own. Make a folder, and put one picture in it. We made an avocado. The assistant brings its own face.
+k8|Three keys, one voice, and maybe an avocado. Build it once with Uno. Everyone can use it.
+h1|How does it work? There is not much magic in it, and most of the parts already existed. So let us look under the hood.
+h2|You talk, and Azure Speech turns it into text. Then comes a surprise. For simple sentences, no language model is needed. Plain C sharp rules know what to do, and they answer at once.
+h3|Everything else goes to a small language model on this computer. We call it through Microsoft Extensions A I. No Semantic Kernel, and no agent framework, because this model gets no tools. It only fills in a small form. What do you want, who is it about, and what should be written.
+h4|Our own code decides what that form may do. That is why the model can never send your mail by itself. There is no word for confirm in the form. The yes has to come from you.
+h5|Now the other half. How does anything know what is on the screen? Uno draws every pixel by itself. So on Linux, an Uno app was only a picture to every other program. Beautiful, and silent.
+h6|So we wrote the missing part, and offered it to Uno. Four thousand lines, thirty six commits, and a lot of good review from the Uno team, who also tried it with a real screen reader. It was merged in November.
+h7|Now the name you give a button in the markup travels. From Uno, to the accessibility bus of the desktop, and to anyone who listens. A screen reader listens there. So do we.
+h8|We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours.
+h9|And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots.
+h10|The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person.
+h11|So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Build it once with Uno. Everyone can use it.
+s9|This button has a picture, but no name. A screen reader just says: button. So we made a check for your build. One command. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.
+s10|This is the whole remote control. Three keys. You find F and J by the small bumps. Both together: talk. Space and J: yes. Space and F: no. And all three: where am I? No looking needed.
+s11|The assistant can be a cat. It can be a toast. But what if you want an avocado? Make a folder. Put one picture in it. The assistant brings its own face. And there it is.
+s12|What does the assistant really see? This. A list of names, live. You talk. Rules, or a small model on this computer, work out what you mean. Our code decides. Uno draws it, and tells the desktop. And Telekinesis reads it back. No screenshots. No secret door.

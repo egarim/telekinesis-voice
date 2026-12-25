@@ -1,19 +1,18 @@
-// Writes script.md, the talking script for long-camera.mp4, and the chapter list for YouTube, from the film itself.
-// npx tsx is not needed: Node reads the bundle that esbuild (part of Remotion) makes. node script.mjs
+// Writes script.md (the words of the four longer films) and prints their chapters for YouTube, from the films themselves.
 import { build } from 'esbuild'; import { writeFileSync } from 'node:fs';
-const r = await build({ entryPoints: [new URL('src/Films.tsx', import.meta.url).pathname], bundle: true, write: false, format: 'esm', platform: 'node', packages: 'external', jsx: 'automatic', loader: { '.json': 'json' } });
+const r = await build({ entryPoints: [new URL('src/Stories.tsx', import.meta.url).pathname], bundle: true, write: false, format: 'esm', platform: 'node', packages: 'external', jsx: 'automatic', loader: { '.json': 'json' } });
 const file = new URL('.films.mjs', import.meta.url); writeFileSync(file, r.outputFiles[0].text);
-const { chapters, chapterTimes, longSeconds, narrationText } = await import(file.href);
-const at = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; const last = chapterTimes.at(-1)[0] + chapterTimes.at(-1)[1];
-const rows = chapters.map((c, i) => `| ${at(chapterTimes[i][0])} | ${c.title} | ${c.say ? narrationText(c.say) : '*(let the film talk)*'} |`);
-writeFileSync(new URL('script.md', import.meta.url), `# Talking script for the long film
+const { stories, times, storySeconds, narrationText } = await import(file.href);
+const at = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const titles = { long: 'The long film (long.mp4, long-camera.mp4, long-own-voice.mp4)', names: 'Names, please (names.mp4)', keys: 'Three keys (keys.mp4)', built: 'Under the hood (built.mp4)' };
+let out = `# The words of the longer films
 
-For \`long-camera.mp4\` (${at(longSeconds)}). It has the app's own sound and no narrator. The camera goes in the empty box: left 1216,
-top 689, 624x351, in a 1920x1080 picture. These are the narrator's words from \`long.mp4\`; say them your own way.
-
-| Time | Chapter | Say |
-| --- | --- | --- |
-${rows.join('\n')}
-| ${at(last)} | The end | ${narrationText('n12')} |
-`);
-const seen = new Set(); console.log(chapters.map((c, i) => seen.has(c.title) ? null : (seen.add(c.title), `${at(chapterTimes[i][0])} ${c.title}`)).filter(Boolean).join('\n'));
+\`long-own-voice.mp4\` has the app's own sound and no narrator, for your voice: these are the words, say them your own way.
+Your camera goes into the empty box of the two camera versions: left 1216, top 689, 624x351, in a 1920x1080 picture.
+`;
+for (const [name, s] of Object.entries(stories)) {
+  const t = times(s), last = t.at(-1)[0] + t.at(-1)[1];
+  out += `\n## ${titles[name]}, ${at(storySeconds(name))}\n\n| Time | Chapter | Say |\n| --- | --- | --- |\n${s.chapters.map((c, i) => `| ${at(t[i][0])} | ${c.title} | ${c.say ? narrationText(c.say) : '*(let the film talk)*'} |`).join('\n')}\n| ${at(last)} | The end | ${narrationText(s.end)} |\n`;
+  let before; console.log(`\n${name}`); s.chapters.forEach((c, i) => { if (c.title !== before) console.log(`${at(t[i][0])} ${c.title}`); before = c.title; });
+}
+writeFileSync(new URL('script.md', import.meta.url), out);
