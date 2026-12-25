@@ -13,9 +13,18 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 | 5 | `short-chefs` + article 3 | all, LinkedIn | We X-rayed a beautiful app. 6 of 11, then 35 of 35. Same look, only markup changed. |
 | 7 | `short-no` + article 2 | all, r/dotnet | We let an agent use our mail. It got told no. |
 | 8 | `short-potatoes` | all | We asked for "Back". We got potatoes. A true bug, replayed for the camera. |
-| 10 | `short-photo` | all | "Save the photo and show it to me." Two apps, no shared code, one sentence. |
-| 11 | `short-looks` | all | Be the cat. (It did.) |
-| 12 | `short-install` | all | One command to try it. |
+| 9 | `short-names` | all | This button has no name. So nobody can ask for it. |
+| 10 | `names` | YouTube, r/dotnet | Names, please: a check for a new Uno app, and for one you already have. |
+| 11 | `short-photo` | all | "Save the photo and show it to me." Two apps, no shared code, one sentence. |
+| 12 | `short-keys` | all | Three keys. No looking. |
+| 13 | `keys` | YouTube | From install to "hello": the keys, the voice, and your own mascot. |
+| 14 | `short-looks` | all | Be the cat. (It did.) |
+| 15 | `short-own` | all | What if you want an avocado? |
+| 17 | `short-hood` | all, r/dotnet | What happens between "tell her" and the button. |
+| 18 | `built` + article 2 | YouTube, LinkedIn | How it is built: Uno, our pull request, Telekinesis, Microsoft.Extensions.AI. |
+| 20 | `short-install` | all | One command to try it. |
+
+`long-camera` has an empty space for a camera. `long-own-voice` has no narrator, to speak over.
 
 ## Launch post, X / Bluesky / Mastodon
 
@@ -81,3 +90,8 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 - **X-ray:** the same window, dark. Every button, box and row is an outline with its name in it.
 - **Chefs before:** a recipe page seen by the X-ray. Most outlines are red and say "no name".
 - **Chefs after:** the same page. All outlines are blue, and each has the name of a recipe, a category or a person.
+- **Bakery:** a small shop with six breads. In the X-ray before the repair, all eight buttons are red and say "no name".
+  After it they are blue and say Search, Cart, Add Croissant and so on.
+- **Setup:** a keyboard row with F, J and Space in yellow, and a list of what each pair means.
+- **Under the hood:** a dark window beside the mail. At the top, five lines from "Heard" to "Said". Below, the
+  accessibility tree as text, with new lines marked in green.

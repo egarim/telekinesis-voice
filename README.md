@@ -1,91 +1,169 @@
-# Telekinesis Voice
+<p align="center"><img src="docs/media/landing.png" alt="Build it once with Uno. Everyone can use it. By sight, by voice, or by agent. The mail app, half as you see it, half as a screen reader or an agent gets it, and the assistant waving."></p>
 
-**Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.**
+<h1 align="center">Telekinesis Voice</h1>
+<p align="center"><b>Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.</b></p>
+<p align="center"><a href="#try-it">Try it</a> · <a href="#three-keys">Three keys</a> · <a href="#how-the-parts-fit">How the parts fit</a> · <a href="#your-app">Your app</a> · <a href="#what-it-cannot-do-yet">What it cannot do yet</a></p>
 
-![The mail app, the X-ray, the file explorer and the assistant](docs/media/collage.png)
+A small assistant lives on your desktop. Hold two keys and say “Open the message from Mom.” It opens it and reads it to
+you. Say what to answer. It writes that, reads it back once, and asks before it sends.
 
-A small animated assistant floats on your desktop. Hold **F and J** and talk, or type. It opens a message, writes the
-answer, saves the photo and shows it to you. It uses apps through the same description a screen reader gets, with no
-private door into them. An agent can do the same.
+It uses apps by the names on the screen, the same names a screen reader gets. There is no private door for it. So an app
+that works for people with disabilities works for your voice, and for an AI agent too.
 
-If your mom can use it by voice, an agent can use it too.
+**If your mom can use it by voice, an agent can use it too.**
 
-## Try it
+## “Show me what you see”
 
-```bash
-dotnet tool install -g TelekinesisVoice --prerelease
-telekinesis-voice doctor     # what works on this computer
-telekinesis-voice
-```
+![The mail window turns into an X-ray: every button, row and text box becomes an outline with its name](docs/media/xray-live.webp)
 
-> The package is not on NuGet yet. Until then: `tools/pack-tool.sh`, then
-> `dotnet tool install -g TelekinesisVoice --prerelease --source artifacts/tool`.
+That is the X-ray. It is read from the running app at that moment. Whatever has no name shows up in red, and nobody can
+ask for it.
 
-You need Linux with an X11 desktop and the .NET 10 SDK. Speech needs your own Azure Speech key; `doctor` says where it
-goes. Without one, you type. Then say, or type:
+## Three ways, one front door
 
-- "Open the message from Mom." "Tell her I will be there at one." "Send it."
-- "Save the photo and show it to me."
-- "Show me what you see." That is the X-ray.
-- "Be the cat."
+| By sight | By voice | By agent |
+| --- | --- | --- |
+| Click Reply, type, click Send. It is a normal app, and that comes first. | “Tell her that I will be there at one, and I will bring the dessert.” | It finds the button called “Reply” and presses it. No picture needed. |
 
-A small local model can help with less usual phrases: `TELEKINESIS_VOICE_MODEL=granite4:3b telekinesis-voice`, with
-[Ollama](https://ollama.com) running.
+**Sending always needs a yes from a person.** When an agent presses “Confirm send” by itself, it is
+[told no](docs/media/agent-refused.png).
 
-## The keys
+## Three keys
+
+F and J have small bumps. Rest a finger on each and a thumb on Space. You can find them without looking, and they work
+while another window is in front.
 
 | Hold | It means |
 | --- | --- |
-| F + J | Talk. Let go when you are done. |
-| Space + J | Yes |
-| Space + F | No |
-| F + J + Space | Where am I? |
+| **F + J** | Talk. Let go when you are done. |
+| **Space + J** | Yes, when it asked |
+| **Space + F** | No. Also stop, and back. |
+| **F + J + Space** | Where am I? |
 
-F and J have the bumps you can feel. The keys work while another window is in front.
+The right hand says yes, the left hand says no. The first start shows the keys and lets you try each one.
 
-## What is in here
+## How the parts fit
 
-| | |
+We had the parts. This project puts them together.
+
+![You, the assistant, Telekinesis, AT-SPI and the Uno app, in a row. Each talks only to its neighbour.](docs/media/parts.png)
+
+| Part | What we use it for |
 | --- | --- |
-| `src/TelekinesisVoice` | The mail app and the assistant, made with Uno Platform |
-| `src/Pathfinder` | A file explorer made with Uno, with a path you can paste into |
-| `src/TelekinesisVoice.Core` | What can be done and what is allowed, in plain C# |
-| `src/TelekinesisVoice.Tool` | The `telekinesis-voice` command |
-| [Telekinesis](https://github.com/egarim/telekinesis) | The engine that reads and uses the screen. A separate, older project |
-| `marketing/` | How the films are made, so that anyone can make them again |
+| [Uno Platform](https://platform.uno) | Draws the mail app, the file explorer and the assistant, and describes them to the system |
+| [Our pull request to Uno](https://github.com/unoplatform/uno/pull/24381) | On Linux with X11, that description goes through a backend we contributed: 18 files, reviewed and merged in November 2026. It has known limits, listed there. |
+| AT-SPI | The Linux channel that screen readers use: names, roles, places and actions, as a tree |
+| [Telekinesis](https://github.com/egarim/telekinesis) | Reads that tree and presses things by name. Its Medium part marks what needs a person. |
+| [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai) | Talks to a small model on your own computer, through OllamaSharp and Ollama. Optional. |
+| Azure AI Speech | Your voice to text, and the assistant's voice. With your own key. |
 
-How it works, and what went wrong: [One front door](docs/press/article-2-how-it-works.md).
-Make your own app usable this way: [From 6 of 11 to 35 of 35](docs/press/article-3-repair-an-app.md).
+**Is it an agent framework?** No. There is no Semantic Kernel and no Agent Framework in here. Plain C# rules decide first.
+Only when they do not understand, the model may pick a meaning from a list. It gets no tools, it may not make up words,
+and it can never give the yes for sending.
 
-## Rules it keeps
+### Look under the hood
 
-- **It never sends without a yes from a person.** An agent that presses "Confirm send" by itself is refused.
-- **It only writes what you said.** A model may choose a meaning from a list. It may not make up words.
-- **It checks.** "Saved" means that the file was read back.
-- **It listens only while you hold the keys.** The sound goes to the speech service you set up, and nowhere else.
-- The mail is sample mail. Nothing leaves the computer.
+<img align="right" width="440" src="docs/media/hood.webp" alt="The Under the hood window: what was heard, understood, decided and said, and the accessibility tree with new lines marked">
+
+Say “look under the hood”, or run `telekinesis-voice hood`. A window shows what was heard, what was understood, who
+decided it, and the app's real tree while it changes.
+
+More: [One front door](docs/press/article-2-how-it-works.md), with what went wrong.
+
+<br clear="right">
+
+## Your app
+
+Does every button have a name?
+
+![The X-ray of a bakery app twice. Left: eight buttons in red, no name. Right: Search, Cart, Add Croissant and so on.](docs/media/names.webp)
+
+We made a check that warns while you build: `Telekinesis.AccessCheck`. The repair is one attribute.
+
+```xml
+<Button AutomationProperties.Name="Cart">
+```
+
+- **A new app:** [the bakery](examples/README.md), where a button without a name stops the build.
+- **An app you already have:** [From 6 of 11 to 35 of 35](docs/press/article-3-repair-an-app.md), with Uno's own Chefs
+  sample.
+
+## It can be a cat
+
+![Caret, Cat, Ghost, Folder, Toast and a home-made avocado, all with the same face and headset](docs/media/mascots.png)
+
+Say “Be the cat.” Or bring your own. One picture is enough; the assistant adds the face, the arms and the headset.
+
+```bash
+telekinesis-voice mascot add pizza ~/Pictures/pizza.png
+```
+
+## Try it
+
+You need Linux with an X11 desktop and the .NET 10 SDK. The package is not on NuGet yet, so build it from the code, with
+[Telekinesis](https://github.com/egarim/telekinesis) in a folder beside this one:
+
+```bash
+tools/pack-tool.sh
+dotnet tool install -g TelekinesisVoice --prerelease --source artifacts/tool
+telekinesis-voice
+```
+
+The first start opens a setup: voice, keys, microphone and looks. Speech needs your own Azure Speech key. Without one,
+you type. `telekinesis-voice doctor` says what works on your computer. Then try:
+
+- “Open the message from Mom.” “Tell her I will be there at one.” “Send it.”
+- “Save the photo and show it to me.”
+- “Show me what you see.”
+
+For less usual phrases, start [Ollama](https://ollama.com) and run
+`TELEKINESIS_VOICE_MODEL=granite4:3b telekinesis-voice`.
+
+## Three projects, one idea
+
+> **Move things without touching them.**
+> [Telekinesis](https://github.com/egarim/telekinesis): an agent should ask for “the Save button”, not guess at pixels.
+
+> **Agent accessibility is an extension of human accessibility, not a competing parallel system.**
+> [Medium](https://github.com/egarim/telekinesis/blob/main/docs/MEDIUM.md): people come first, then the app can say more.
+
+> **Give intelligence senses.**
+> [Sentiora](https://github.com/egarim/sentiora-terminal): to act in the world, an agent must first be able to perceive it.
 
 ## What it cannot do yet
 
-- It has not been tested with a screen reader, or by people who use one. It is not a certified accessibility product.
+- It has not been tested with a screen reader, or by people with disabilities. It is not a certified accessibility product.
 - Linux with X11 only. Uno runs on Windows, macOS, phones and the web too; this assistant has not been tried there.
 - English only.
+- The mail is sample mail. Nothing is really sent.
 - The confirmation stops an agent that uses the engine as intended. It is no protection against a malicious program.
+- Your voice goes to the speech service you set up, only while you hold the keys.
 
-## Tests
+## For developers
+
+| | |
+| --- | --- |
+| `src/TelekinesisVoice` | The mail app, the assistant, the setup and the X-ray, made with Uno |
+| `src/Pathfinder` | A file explorer made with Uno, with a path you can paste into |
+| `src/TelekinesisVoice.Core` | What can be done and what is allowed, in plain C# |
+| `src/TelekinesisVoice.Agent` | The optional model, through Microsoft.Extensions.AI |
+| `src/TelekinesisVoice.Tool` | The `telekinesis-voice` command |
+| `examples/` | The bakery |
+| `marketing/` | How the films are made, so that anyone can make them again |
 
 ```bash
-dotnet run --project src/TelekinesisVoice.Conformance -- .   # 48 checks of the core
+dotnet run --project src/TelekinesisVoice.Conformance -- .   # 51 checks of the core
 python3 tools/run_experiments.py                             # the reference model of the rules
 tools/demo_check_linux.sh                                    # the real app, through the accessibility tree
 ```
 
-They were run by the authors, and by nobody else so far.
+These were run by the authors, and by nobody else so far.
 
 ## Credits and licence
 
 Made for [UNO TANK 2027](docs/UNO-TANK-SUBMISSION.md) by Joche Ojeda, with AI tools that are
-[all listed](docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used). Uno Platform has not endorsed it.
+[all listed](docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used). Uno Platform has not endorsed it. Bread pictures: Noto Emoji
+by Google.
 
 No licence has been chosen for this repository yet, so for now all rights are reserved; see
 [LICENSING.md](docs/LICENSING.md). The Telekinesis engine is AGPL-3.0 or commercial.

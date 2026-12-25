@@ -61,3 +61,52 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **Facts:** a hidden screen with its own keys, microphone and speakers. The line is played into the app's real listening
   path. The speech service understood "Mom" from two of the three computer voices we tried.
 - **Show:** `marketing/film/stage.sh`, the first bad take in the list of things we never used.
+
+## 9. "It is read like four times"
+
+- **Joke:** Mom's email was read aloud so often that we know the soup by heart.
+- **Facts:** the owner watched the films and wrote notes. The assistant now reads your answer back once. When it asks for
+  the yes, it asks only that. A sound was missing at the end, one film was silent for too long, and one showed the
+  assistant twice in the same picture.
+- **Commits:** `8df1690`.
+
+## 10. Names, please
+
+- **Joke:** the bakery's cart is empty. So is its heart.
+- **Facts:** the check became a package, `Telekinesis.AccessCheck`. First try: "0 gaps", because the build had failed and
+  the script did not notice. Now the script fails when the build does. Emoji are drawn as black blobs in Uno on Linux, so
+  the breads are pictures.
+- **Numbers:** 3 warnings in the source, 8 nameless buttons on the page, 0 after.
+- **Show:** `docs/media/names.webp`, `names`, `short-names`. **Commit in Telekinesis:** `ff3b615`.
+
+## 11. A product has a front door
+
+- **Joke:** the setup introduced itself, went silent, and showed a blank page.
+- **Facts:** Uno holds on to elements with a name in XAML only weakly. We took the mail page out of the window to show the
+  setup, and the garbage collector took the page. Keep your own reference. Also: colours taken from
+  `Application.Current.Resources` follow the desktop's theme, not the window's; styles with `ThemeResource` do it right.
+- **Also here:** three keys with a meaning for each hand, a key for speech that is checked before it is kept, and an avocado.
+- **Show:** `keys`, `short-keys`, `short-own`. **Commit:** `f0e6ab2`.
+
+## 12. Under the hood
+
+- **Joke:** "Is it an agent framework?" It is a form with a nice face.
+- **Facts:** the model part moved from hand-written HTTP to Microsoft.Extensions.AI. Same answers, 26 of 32, same 0.7
+  seconds. A window shows each sentence on its way, and the tree while it changes.
+- **Found on the way, in our own Uno backend:** after a window grows, controls that did not move keep their old "off
+  screen" mark in the tree. Seen with Uno 7.0.22. Not reported yet.
+- **Show:** `docs/media/hood.webp`, `built`, `short-hood`.
+
+## 13. The cat that was not a cat
+
+- **Joke:** it said "Meow" with the face of a blue robot.
+- **Facts:** the assistant's window had stopped drawing for good: `Failed vulkan call. Error: -4`, the graphics device was
+  lost. A language model was using the same 4 GB card, which is the likely reason, not a proven one. Twelve tries to
+  repeat it failed. Both apps now draw with OpenGL.
+
+## 14. The parts, together
+
+- **Joke:** a landing page about accessibility gets a typeface made for people with low vision. Of course it does.
+- **Facts:** each section has the colour of one of the assistant's moods. Half of the first picture is what you see, half is
+  what a screen reader gets, and you can drag the line. The three keys work on the page.
+- **Show:** `docs/index.html`, `docs/media/landing.png`.
