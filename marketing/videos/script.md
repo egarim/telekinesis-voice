@@ -3,7 +3,7 @@
 `long-own-voice.mp4` has the app's own sound and no narrator, for your voice: these are the words, say them your own way.
 Your camera goes into the empty box of the two camera versions: left 1216, top 689, 624x351, in a 1920x1080 picture.
 
-## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:46
+## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:48
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -14,16 +14,16 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:17 | By agent | So here is an agent. No voice, no mouse, no private API. It finds Reply by its name, and writes the answer. But sending is marked as something only a person decides. So when the agent presses Confirm, the answer is no. |
 | 1:34 | Somebody else’s app | Then we tried it on somebody else's app. This is Uno Chefs, a beautiful open source sample. And like most apps, it had a problem nobody could see. To an agent, the recipes were pictures without a name. Only six of eleven controls had one. |
 | 1:51 | The repair | So we built repair tools. A check for the running app. Build warnings that suggest the missing name. And a skill that teaches a coding agent how to fix it. Only the markup changed. |
-| 2:02 | Same app, same look | Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it. |
+| 2:03 | Same app, same look | Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it. |
 | 2:11 | The potato incident | It was not always this clever. Once, we asked for the Back button. It opened the Hasselback Potatoes. Because, well. Hassel-back. That is fixed now. We kept the recipe. |
-| 2:22 | From one app to another | Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there. |
-| 2:35 | From one app to another | *(let the film talk)* |
-| 2:48 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
-| 2:54 | Allowed to be fun | *(let the film talk)* |
-| 3:20 | Try it | This is an early preview, and we want to be honest about it. It runs on Linux. The mail is sample mail, and nothing is really sent. Testing with a real screen reader comes next. It installs like any .NET tool, with one command. |
-| 3:36 | The end | Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too. |
+| 2:23 | From one app to another | Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there. |
+| 2:36 | From one app to another | *(let the film talk)* |
+| 2:50 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
+| 2:56 | Allowed to be fun | *(let the film talk)* |
+| 3:22 | Try it | This is an early preview, and we want to be honest about it. It runs on Linux. The mail is sample mail, and nothing is really sent. Testing with a real screen reader comes next. It installs like any .NET tool, with one command. |
+| 3:38 | The end | Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too. |
 
-## Names, please (names.mp4), 1:53
+## Names, please (names.mp4), 1:51
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -31,13 +31,13 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 0:13 | A new app | Start with a new app. This is a bakery, made with Uno, five minutes old. One command adds the check. |
 | 0:21 | The build says it | Now build. Three warnings, with the file, the line, and a suggestion. This one looks like Cart. That one looks like Search. |
 | 0:31 | The same app in the X-ray | Here is the same app in the X-ray. Red means that nobody can ask for it. |
-| 0:39 | One attribute each | The repair is one attribute. But look at the last one. Every bread has a plus button. So the name says which one it is. Add Croissant. |
-| 0:48 | And it stays that way | Build again. Zero warnings. And one more line turns them into errors, so the next button without a name does not get in. |
-| 0:57 | An agent goes shopping | And now an agent can go shopping. It asks for Add Croissant, by name. Then Add Pretzel. Then the cart. Excellent taste. |
-| 1:08 | An app that exists already | But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings. |
-| 1:17 | A skill does the typing | You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear. |
-| 1:31 | Same app, same look | Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same. |
-| 1:43 | The end | New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it. |
+| 0:38 | One attribute each | The repair is one attribute. But look at the last one. Every bread has a plus button. So the name says which one it is. Add Croissant. |
+| 0:47 | And it stays that way | Build again. Zero warnings. And one more line turns them into errors, so the next button without a name does not get in. |
+| 0:56 | An agent goes shopping | And now an agent can go shopping. It asks for Add Croissant, by name. Then Add Pretzel. Then the cart. Excellent taste. |
+| 1:06 | An app that exists already | But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings. |
+| 1:15 | A skill does the typing | You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear. |
+| 1:29 | Same app, same look | Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same. |
+| 1:41 | The end | New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it. |
 
 ## Three keys (keys.mp4), 1:57
 

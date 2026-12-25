@@ -868,6 +868,14 @@
   "s12": {
    "text": "What does the assistant really see? This. A list of names, live. You talk. Rules, or a small model on this computer, work out what you mean. Our code decides. Uno draws it, and tells the desktop. And Telekinesis reads it back. No screenshots. No secret door.",
    "len": 18.375
+  },
+  "e1": {
+   "text": "Now an agent. It finds the same buttons by their names, and writes an answer.",
+   "len": 4.6375
+  },
+  "e2": {
+   "text": "But it may not press Confirm. That needs a person.",
+   "len": 2.7625
   }
  }
 }
