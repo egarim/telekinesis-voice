@@ -11,7 +11,7 @@
 | 1:05 | The agent opens Javier's message, answers, tries Confirm send | "So an agent can use it too. And this is where it gets told no. Sending needs a person." |
 | 1:22 | Uno Chefs, red X-ray, then blue | "Your own Uno Chefs. Six of eleven had a name. We changed only markup. Thirty-five of thirty-five." |
 | 1:40 | "Be the cat." | "And software is allowed to be fun." |
-| 1:48 | Tagline | "Build it once with Uno. Everyone can use it. By sight, by voice, or by agent. And if your mom can use it by voice, an agent can use it too." |
+| 1:48 | Tagline | "Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent. And if your mom can use it by voice, an agent can use it too." |
 
 Practise with a clock: the assistant's answers take about 25 of the 120 seconds. If the time is short, skip the cat.
 
@@ -20,7 +20,7 @@ Practise with a clock: the assistant's answers take about 25 of the 120 seconds.
 1. `telekinesis-voice doctor`: everything `ok`, also the speech service.
 2. Say one sentence into the real microphone in the real room.
 3. Start the app new, so the mail is unread. Start Chefs, signed in, behind it.
-4. Have `artifacts/films/entry.mp4` open and paused, for when the network goes.
+4. Have `artifacts/films/contest.mp4` open and paused, for when the network goes.
 5. If the network goes: type the same sentences. Everything except speech works without it.
 
 ## Questions people will ask

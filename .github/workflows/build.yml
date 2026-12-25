@@ -1,0 +1,67 @@
+# Does it build and start, on each system Uno can bring it to? On a Linux screen the live check runs too.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Checks of the core
+        run: dotnet run --project src/TelekinesisVoice.Conformance -- .
+      - name: Build both apps
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in TelekinesisVoice Pathfinder; do dotnet build "src/$p" -c Release -f net10.0-desktop --nologo -v q; done
+      # It must still be running after half a minute. The log is kept either way.
+      - name: Start it
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          cd src/TelekinesisVoice/bin/Release/net10.0-desktop
+          dotnet TelekinesisVoice.dll --no-setup --no-azure > start.log 2>&1 & app=$!
+          sleep 30
+          if kill -0 $app 2>/dev/null; then echo "still running"; else echo "it stopped"; cat start.log; exit 1; fi
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; [Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('screen.png')"
+          else screencapture -x screen.png || true; fi
+          kill $app || true; cat start.log
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os != 'Linux'
+        with:
+          name: start-${{ matrix.os }}
+          path: |
+            src/TelekinesisVoice/bin/Release/net10.0-desktop/screen.png
+            src/TelekinesisVoice/bin/Release/net10.0-desktop/start.log
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet workload install wasm-tools
+      - run: dotnet publish src/TelekinesisVoice -p:Web=true -f net10.0-browserwasm -c Release -o web --nologo -v q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: web/wwwroot

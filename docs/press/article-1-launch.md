@@ -56,7 +56,7 @@ It is a preview, and we would rather tell you now:
 
 - It runs on Linux, on an X11 desktop. Uno runs in many more places. The assistant has not been tried there.
 - The mail is sample mail. Nothing is really sent.
-- We have not tested it yet with a screen reader and the people who use one every day. That is the next step, and the
+- We have not tested it yet with people who use a screen reader every day. We only ran one ourselves. That is the next step, and the
   most important one. It is not a certified accessibility product.
 - Talking needs your own speech service key. Typing does not.
 
@@ -70,7 +70,7 @@ telekinesis-voice
 Say "open the message from Carlos". Then "save the photo and show it to me". Then "be the cat", because software is
 allowed to be fun.
 
-**Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.**
+**Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.**
 
 *Telekinesis Voice is our entry for UNO TANK 2027. It was written with the help of AI tools, all listed in the
 repository: https://github.com/egarim/telekinesis-voice*

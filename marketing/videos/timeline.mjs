@@ -8,15 +8,9 @@ const said = Object.fromEntries(readdirSync(join(root, 'marketing/film/scenes'))
   .flatMap(f => readFileSync(join(root, 'marketing/film/scenes', f), 'utf8').trim().split('\n').map(l => l.split('|'))));
 // What the assistant wrote on screen while it said this, in order.
 const see = 'This is what I see: names and places, no picture. A screen reader gets the same.', back = 'Back to the normal screen.';
-const answers = {
-  mail: ['From Mom. Lunch on Sunday. I am making your favourite soup. Will you come at one?', 'To Mom: I will be there at 1 and I will bring the dessert. Say save as draft, or send.',
-    'Send to Mom: I will be there at 1 and I will bring the dessert. Say confirm to send, or cancel.', 'Sent, in this sample only.', see, back,
-    'From Carlos. Photos from the trip. I put all the photos in one album. This one from the beach is the best. A file came with it: Beach.png.',
-    'One moment. I will show you Beach.png.', 'Here it is: Beach.png, in Downloads.', 'Boo! Only me. How can I help?'],
-  looks: ['Meow. I mean, how can I help?', 'Everything in its place. How can I help?', 'Fresh and warm. How can I help?', 'Boo! Only me. How can I help?', 'It is me again. How can I help?'],
-  'chefs-before': [see], 'chefs-after': [see, back],
-  agent: ['Opened Mom, Lunch on Sunday.', 'Reply to Mom. What should it say?', 'Cancelled. Nothing was sent.', 'Back in Inbox.', 'Opened Javier, Friday meeting.', 'Reply to Javier. What should it say?', 'Send to Javier: Yes, Friday at ten is fine. Say confirm to send, or cancel.'],
-};
+// Takes made since the app writes its own captions have a file; these two are older.
+const answers = { 'chefs-before': [see], 'chefs-after': [see, back] };
+for (const take of readdirSync(takes)) if (existsSync(join(takes, take, 'captions')) && existsSync(join(takes, take, 'film.mp4'))) answers[take] = readFileSync(join(takes, take, 'captions'), 'utf8').trim().split('\n');
 const out = { takes: {}, narration: {} };
 for (const take of Object.keys(answers)) {
   const dir = join(takes, take), film = length(join(dir, 'film.mp4')), zero = Number(readFileSync(join(dir, 'end'), 'utf8')) - film;
@@ -30,6 +24,12 @@ for (const take of Object.keys(answers)) {
   if (n !== answers[take].length) throw new Error(`${take}: ${n} answers, ${answers[take].length} texts`);
   const keys = marks.filter(m => m[1].startsWith('keys down')).map(m => [m[0], marks.find(u => u[0] > m[0] && u[1].startsWith('keys up'))[0]]);
   out.takes[take] = { film, sounds, keys };
+}
+// The screen reader's own log: what it really said, and when.
+for (const take of readdirSync(takes)) if (existsSync(join(takes, take, 'orca.txt'))) {
+  const dir = join(takes, take), film = length(join(dir, 'film.mp4')), zero = Number(readFileSync(join(dir, 'end'), 'utf8')) - film;
+  const sounds = readFileSync(join(dir, 'orca.txt'), 'utf8').trim().split('\n').map(l => { const i = l.indexOf(' '), text = l.slice(i + 1), file = `${take}/${text.toLowerCase().replaceAll(' ', '-').replace(/\.$/, '')}.wav`; return { t: Number(l.slice(0, i)) - zero, who: 'reader', file, len: length(join(takes, file)), text }; }).filter(x => x.t > 0 && x.t < film);
+  out.takes[take] = { film, sounds, keys: [] };
 }
 const lines = join(root, 'marketing/videos/narration.lines');
 if (existsSync(lines)) for (const l of readFileSync(lines, 'utf8').trim().split('\n')) {

@@ -26,7 +26,8 @@ internal sealed class XRay : UserControl
     private readonly string _app;
     private readonly Func<PointInt32?> _hand;
     private readonly bool _calm;
-    private readonly Window _window;
+    private readonly Window? _window;
+    private readonly Panel? _host;
     private readonly Canvas _sheet = new() { IsHitTestVisible = false }, _boxes = new();
     private readonly Rectangle _night = new() { Fill = new SolidColorBrush(Night), Opacity = 0, RadiusX = 14, RadiusY = 14 };
     private readonly Rectangle _line = new() { Height = 90, Opacity = 0 };
@@ -48,8 +49,9 @@ internal sealed class XRay : UserControl
     public event Action? Opened, Closed;
 
     /// <param name="hand">Where the assistant stands, so the line can start at it.</param>
+    /// <param name="host">In a browser: the page to lie on, as there is only one window.</param>
     /// <param name="calm">No scan and no flashes: it fades in and stays still.</param>
-    public XRay(XRayPicture picture, string app, TelekinesisEyes eyes, Func<PointInt32?> hand, bool calm)
+    public XRay(XRayPicture picture, string app, TelekinesisEyes eyes, Func<PointInt32?> hand, bool calm, Panel? host = null)
     {
         _picture = picture; _app = app; _eyes = eyes; _hand = hand; _calm = calm;
         _title.Background = new SolidColorBrush(Color.FromArgb(255, 47, 85, 212));
@@ -63,15 +65,25 @@ internal sealed class XRay : UserControl
         Content = _sheet;
         AutomationProperties.SetAccessibilityView(this, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
 
+        if (host is not null)
+        {
+            _host = host;
+            _area = new RectInt32 { Width = (int)picture.Width, Height = (int)picture.Height };
+            IsHitTestVisible = false;
+            Loaded += (_, _) => { Opened?.Invoke(); Begin(); };
+            _frame.Tick += (_, _) => Draw();
+            OnePage.Lay(this, host);
+            return;
+        }
         _area = DesktopWindow.WorkArea();
         // A window may reach under the panels, and without a window manager there is no work area to ask for.
         int right = Math.Max(_area.X + _area.Width, (int)(picture.X + picture.Width)), bottom = Math.Max(_area.Y + _area.Height, (int)(picture.Y + picture.Height));
         _area.X = Math.Min(_area.X, Math.Max(0, (int)picture.X)); _area.Y = Math.Min(_area.Y, Math.Max(0, (int)picture.Y));
         _area.Width = right - _area.X; _area.Height = bottom - _area.Y;
-        _window = new Window { Title = "X-ray", Content = this };
-        _window.SetBackground(new SolidColorBrush(Colors.Transparent));
-        if (_window.AppWindow.Presenter is OverlappedPresenter p) { p.SetBorderAndTitleBar(false, false); p.IsAlwaysOnTop = true; p.IsResizable = false; }
-        _window.AppWindow.Resize(new SizeInt32 { Width = _area.Width, Height = _area.Height });
+        var window = _window = new Window { Title = "X-ray", Content = this };
+        window.SetBackground(new SolidColorBrush(Colors.Transparent));
+        if (window.AppWindow.Presenter is OverlappedPresenter p) { p.SetBorderAndTitleBar(false, false); p.IsAlwaysOnTop = true; p.IsResizable = false; }
+        window.AppWindow.Resize(new SizeInt32 { Width = _area.Width, Height = _area.Height });
         var before = DesktopWindow.Active();
         Loaded += (_, _) =>
         {
@@ -81,21 +93,26 @@ internal sealed class XRay : UserControl
             {
                 settle.Stop();
                 DesktopWindow.SeeThrough(this);
-                DesktopWindow.Float(_window);
-                DesktopWindow.AcceptClicksOnlyIn(_window, Array.Empty<RectInt32>());
-                _window.AppWindow.Move(new PointInt32 { X = _area.X, Y = _area.Y });
+                DesktopWindow.Float(window);
+                DesktopWindow.AcceptClicksOnlyIn(window, Array.Empty<RectInt32>());
+                window.AppWindow.Move(new PointInt32 { X = _area.X, Y = _area.Y });
                 Opened?.Invoke();
                 DesktopWindow.Activate(before); // the person was typing somewhere
-                Place();
-                _clock.Start();
-                _frame.Start();
-                _ = KeepLooking();
+                Begin();
             };
             settle.Start();
         };
         _frame.Tick += (_, _) => Draw();
-        DesktopWindow.Unlisted(_window);
-        _window.Activate();
+        DesktopWindow.Unlisted(window);
+        window.Activate();
+    }
+
+    private void Begin()
+    {
+        Place();
+        _clock.Start();
+        _frame.Start();
+        _ = KeepLooking();
     }
 
     /// <summary>The assistant uses this control now: a line from its hand, and the box lights up.</summary>
@@ -108,6 +125,15 @@ internal sealed class XRay : UserControl
     public XRayPicture Picture => _picture;
 
     public void Leave() { if (_leaving < 0) _leaving = _clock.Elapsed.TotalSeconds; }
+
+    /// <summary>The X-ray's own words are not part of what it shows. In one page with the app it would read itself.</summary>
+    internal static void Unread(UIElement part)
+    {
+        AutomationProperties.SetAccessibilityView(part, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+        if (part is Panel panel) foreach (var child in panel.Children) Unread(child);
+        else if (part is Border { Child: { } only }) Unread(only);
+        else if (part is ScrollViewer { Content: UIElement inside }) Unread(inside);
+    }
 
     private async Task KeepLooking()
     {
@@ -148,6 +174,7 @@ internal sealed class XRay : UserControl
         Canvas.SetLeft(_title, _picture.X - _area.X + (above ? 16 : Math.Max(16, (_picture.Width - _title.DesiredSize.Width) / 2)));
         Canvas.SetTop(_title, above ? _picture.Y - _area.Y - 84 : _picture.Y - _area.Y + _picture.Height - 44);
         Draw();
+        Unread(_sheet);
     }
 
     private void Set(FrameworkElement e, double x, double y, double w, double h)
@@ -260,7 +287,8 @@ internal sealed class XRay : UserControl
         _frame.Stop();
         if (_stop.IsCancellationRequested) return;
         _stop.Cancel();
-        _window.Close();
+        _window?.Close();
+        _host?.Children.Remove(this);
         Closed?.Invoke();
     }
 

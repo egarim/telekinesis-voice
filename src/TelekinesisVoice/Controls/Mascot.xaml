@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False" IsTabStop="False">
-  <!-- The assistants: one face, one headset, five bodies. The first is a terminal cursor that grew legs. Decorative for a screen reader;
+  <!-- The assistants: one face, one headset, five bodies, and room for your own. The first is a terminal cursor that grew legs. Decorative for a screen reader;
        the state is always written beside it. The drawing is original vector work in this file. -->
   <UserControl.Resources>
     <Storyboard x:Name="Bob" RepeatBehavior="Forever">
@@ -65,6 +65,8 @@
       <Canvas Width="210" Height="250">
         <Canvas.RenderTransform><CompositeTransform x:Name="BodyMove" /></Canvas.RenderTransform>
 
+        <Image x:Name="OwnWhole" Width="210" Height="250" Stretch="Uniform" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
+        <Canvas x:Name="Drawn">
         <!-- Arms: one pair at a time. -->
         <Path x:Name="ArmsRest" Data="M47,162 L28,188 M163,162 L182,188" Stroke="{x:Bind Shell, Mode=OneWay}" StrokeThickness="11" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
         <Path x:Name="ArmsUp" Data="M47,162 L18,136 M163,162 L192,136" Stroke="{x:Bind Shell, Mode=OneWay}" StrokeThickness="11" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
@@ -96,6 +98,7 @@
           <Path Data="M110,172 Q108,156 126,158 Q138,150 146,162 Q156,170 148,182 Q146,196 130,192 Q112,194 110,172 Z" Fill="#FFFFFF" />
           <Ellipse Canvas.Left="121" Canvas.Top="166" Width="17" Height="17" Fill="#F5B02E" />
         </Canvas>
+        <Image x:Name="OwnBody" Width="210" Height="250" Stretch="Uniform" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
         <Rectangle x:Name="Visor" Canvas.Left="61" Canvas.Top="60" Width="88" Height="84" RadiusX="11" RadiusY="11" Fill="#141B2D" />
         <!-- Headset: band, cups, microphone -->
         <Path Data="M42,92 L42,72 C42,8 168,8 168,72 L168,92" Stroke="{ThemeResource HeadsetBrush}" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
@@ -145,6 +148,7 @@
         <Ellipse x:Name="MouthTalk" Canvas.Left="91" Canvas.Top="115" Width="28" Height="22" Fill="#F3F6FF" Visibility="Collapsed">
           <Ellipse.RenderTransform><CompositeTransform x:Name="TalkScale" CenterY="11" /></Ellipse.RenderTransform>
         </Ellipse>
+        </Canvas>
       </Canvas>
     </Canvas>
   </Viewbox>

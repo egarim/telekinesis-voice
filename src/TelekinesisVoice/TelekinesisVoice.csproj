@@ -1,6 +1,8 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0-desktop</TargetFrameworks>
+    <!-- In a browser: dotnet publish -p:Web=true -f net10.0-browserwasm (needs: dotnet workload install wasm-tools). -->
+    <TargetFrameworks Condition="'$(Web)' == 'true'">net10.0-desktop;net10.0-browserwasm</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
     <UnoSingleProject>true</UnoSingleProject>
@@ -30,10 +32,24 @@
   <ItemGroup>
     <!-- The semantic core: the one command boundary every surface uses. -->
     <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+    <ProjectReference Include="..\TelekinesisVoice.Agent\TelekinesisVoice.Agent.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
+    <!-- The web build is trimmed; the mailbox is read and written by reflection. -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks> <!-- for JSImport -->
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
+    <TrimmerRootAssembly Include="TelekinesisVoice.Core" />
+    <EmbeddedResource Include="telekinesis.medium.json" LogicalName="telekinesis.medium.json" />
+    <EmbeddedResource Include="Platforms/WebAssembly/WasmScripts/Tree.js" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- What each button means and which need a yes: Telekinesis reads it beside the app (Medium). -->
+    <Content Remove="Examples/**" />
+    <None Include="Examples/**" CopyToOutputDirectory="PreserveNewest" LinkBase="Examples" />
     <None Update="telekinesis.medium.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

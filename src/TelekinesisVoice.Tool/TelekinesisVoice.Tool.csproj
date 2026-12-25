@@ -10,12 +10,15 @@
     <PackageId>TelekinesisVoice</PackageId>
     <Version>0.1.0-preview.1</Version>
     <Authors>Joche Ojeda</Authors>
-    <Description>A desktop assistant that uses apps the way you do: through what they say about themselves. Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.</Description>
+    <Description>A desktop assistant that uses apps the way you do: through what they say about themselves. Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.</Description>
     <PackageTags>uno-platform;accessibility;voice;assistant;at-spi;linux;agent</PackageTags>
     <RepositoryUrl>https://github.com/egarim/telekinesis-voice</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Payload Condition="'$(Payload)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\tool\payload</Payload>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="$(Payload)\**" Pack="true" PackagePath="tools\net10.0\any" Visible="false" />

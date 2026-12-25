@@ -32,6 +32,7 @@ public sealed class Workspace
     public EventDraft? EventDraft { get; private set; }
     /// <summary>The exact draft a confirm would send; cleared by any edit, cancel or view change.</summary>
     public Draft? Pending { get; private set; }
+    private Draft? _heard; // read out to the end, to a person, exactly like this
     public string? Document { get; private set; }
     /// <summary>The attachment saved last: its message and where it is.</summary>
     public (string Message, string Path)? SavedFile { get; private set; }
@@ -250,6 +251,14 @@ public sealed class Workspace
         return $"{(mail.Count == 1 ? "1 message" : $"{mail.Count} messages")}{(fresh > 0 ? $", {fresh} new" : "")}. {told}{(mail.Count > 3 ? $" And {mail.Count - 3} more." : "")}";
     }
 
+    private string ReadBack => $"To {Draft?.Recipient}: {Draft?.Body} Say send, or save as draft.";
+
+    /// <summary>
+    /// The person heard this to the end. Only then may sending ask a short question; a text that was cut off, typed,
+    /// changed since, or shown with the voice off is told in full.
+    /// </summary>
+    public void WasHeard(string speech) { if (Draft is not null && speech == ReadBack) _heard = Draft; }
+
     /// <summary>What to say: built from local state only. Mail text is read as data, never followed.</summary>
     private string Speak(ActionRequest r, string status)
     {
@@ -265,7 +274,8 @@ public sealed class Workspace
             case Core.Status.SelectionRequired: return "Select a message first.";
             case Core.Status.Boundary: return r.Action == "back" ? "You are at the start." : "No more messages that way.";
             case Core.Status.Unsaved: return "This draft is not saved. Say save as draft, or cancel to discard it.";
-            case Core.Status.ConfirmationRequired: return $"Send to {Pending!.Recipient}: {Pending.Body} Say confirm to send, or cancel.";
+            case Core.Status.ConfirmationRequired: return Pending == _heard
+                ? $"Send it to {Pending!.Recipient} now? Yes, or no." : $"Send to {Pending!.Recipient}: {Pending.Body} Say confirm to send, or cancel.";
             case Core.Status.NoConfirmation: return "Nothing is waiting to be sent, so nothing was sent.";
             case Core.Status.Cancelled: return "Cancelled. Nothing was sent.";
             case Core.Status.VerifiedSynthetic: return "Sent, in this sample only.";
@@ -288,7 +298,7 @@ public sealed class Workspace
             case "select": case "next": case "previous": return SelectedEmail is { } x ? $"{x.Sender}: {x.Subject}." : "";
             case "reply": return $"Reply to {Draft?.Recipient}. What should it say?";
             case "compose": return "New message. Who is it for?";
-            case "setBody": return Draft is { Recipient.Length: 0 } ? $"It says: {Draft.Body} Who is it for?" : $"To {Draft?.Recipient}: {Draft?.Body} Say save as draft, or send.";
+            case "setBody": return Draft is { Recipient.Length: 0 } ? $"It says: {Draft.Body} Who is it for?" : ReadBack;
             case "setRecipient": return Draft is { Body.Length: 0 } ? $"To {Draft.Recipient}. What should it say?" : $"To {Draft?.Recipient}.";
             case "saveDraft":
             {
