@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+    <ProjectReference Include="..\TelekinesisVoice.Agent\TelekinesisVoice.Agent.csproj" />
   </ItemGroup>
 </Project>

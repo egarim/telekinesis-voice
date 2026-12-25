@@ -19,7 +19,7 @@ tk(){ $TELEKINESIS "$@" 2>/dev/null; }
 mark(){ echo "$(date +%s.%3N) $*" >> $take/marks; }
 shot(){ import -window root $take/$1.png; }
 seen(){ local i; for i in $(seq ${3:-60}); do tk find "$2" --app "$1" | grep -q "\"Ref\"" && return 0; sleep .3; done; echo "NOT SEEN: $2 in $1"; return 1; }
-voice(){ (cd $root/src/TelekinesisVoice/bin/Release/net10.0-desktop; exec dotnet TelekinesisVoice.dll --theme=light "$@") >$take/app.log 2>&1 & seen "$V" "Button:Do it"; }
+voice(){ (cd $root/src/TelekinesisVoice/bin/Release/net10.0-desktop; exec dotnet TelekinesisVoice.dll --theme=light --no-setup "$@") >$take/app.log 2>&1 & seen "$V" "Button:Do it"; }
 # Uno Chefs, signed in with its own demo account. CHEFS is the folder of a build.
 chefs(){ (cd $CHEFS; exec dotnet Chefs.dll) >/dev/null 2>&1 & seen Chefs "Button:Skip" 130; sleep 2; local w=$(xdotool search --onlyvisible --name "^Chefs" | tail -1)
   xdotool windowsize $w 1360 960; xdotool windowmove $w 40 50; sleep 1; press Chefs "Button:Skip" 2.5; tk set-text "Edit:Username" demo --app Chefs --enable-actions >/dev/null

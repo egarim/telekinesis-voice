@@ -30,10 +30,13 @@
   <ItemGroup>
     <!-- The semantic core: the one command boundary every surface uses. -->
     <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+    <ProjectReference Include="..\TelekinesisVoice.Agent\TelekinesisVoice.Agent.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- What each button means and which need a yes: Telekinesis reads it beside the app (Medium). -->
+    <Content Remove="Examples/**" />
+    <None Include="Examples/**" CopyToOutputDirectory="PreserveNewest" LinkBase="Examples" />
     <None Update="telekinesis.medium.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

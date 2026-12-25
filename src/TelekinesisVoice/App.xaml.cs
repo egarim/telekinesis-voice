@@ -13,6 +13,9 @@ public partial class App : Application
     public App()
     {
         this.InitializeComponent();
+        // What nobody caught goes to the log (telekinesis-voice.log beside the mailbox when started by the tool).
+        UnhandledException += (_, e) => Console.Error.WriteLine($"unhandled: {e.Exception}");
+        TaskScheduler.UnobservedTaskException += (_, e) => Console.Error.WriteLine($"unobserved: {e.Exception}");
     }
 
     protected Window? MainWindow { get; private set; }

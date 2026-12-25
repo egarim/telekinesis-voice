@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
+using TelekinesisVoice.Core;
 
 namespace TelekinesisVoice.Voice;
 
@@ -200,23 +201,13 @@ public sealed class AzureVoice : IVoiceProvider
     private readonly Recorder _recorder = new();
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20) };
 
-    private AzureVoice(string key, string region, string voice) { _key = key; _region = region; _voice = voice; }
+    public AzureVoice(SpeechSettings s) { _key = s.Key; _region = s.Region; _voice = s.Voice is { Length: > 0 } v ? v : "en-US-AvaMultilingualNeural"; }
 
     public string Name => $"Azure AI Speech ({_region}, {_voice})";
     public bool CanListen => true;
     public bool CanSpeak => true;
 
-    public static AzureVoice? FromConfiguration()
-    {
-        var values = new Dictionary<string, string>();
-        var file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "telekinesis-voice", "azure-speech.env");
-        if (File.Exists(file))
-            foreach (var line in File.ReadAllLines(file))
-                if (line.Split('=', 2) is [var k, var v] && !line.TrimStart().StartsWith('#')) values[k.Trim()] = v.Trim().Trim('"');
-        string? Get(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } e ? e : values.GetValueOrDefault(name);
-        var key = Get("AZURE_SPEECH_KEY"); var region = Get("AZURE_SPEECH_REGION");
-        return key is { Length: > 0 } && region is { Length: > 0 } ? new AzureVoice(key, region, Get("AZURE_SPEECH_VOICE") ?? "en-US-AvaMultilingualNeural") : null;
-    }
+    public static AzureVoice? FromConfiguration() => SpeechSettings.Load(SpeechSettings.DefaultFile, Environment.GetEnvironmentVariable) is { } s ? new(s) : null;
 
     public event Action<double, TimeSpan>? Heard { add => _recorder.Heard += value; remove => _recorder.Heard -= value; }
     public void StartListening() => _recorder.Start();

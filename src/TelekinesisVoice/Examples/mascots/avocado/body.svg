@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 210 250">
+  <!-- The canvas of every mascot: 210 x 250. The face is drawn at 61,60 to 149,144; the arms start at 47,162 and 163,162; the feet stand at 230. -->
+  <path d="M105 10 C146 10 156 52 163 92 C169 126 182 142 180 168 C178 200 146 214 105 214 C64 214 32 200 30 168 C28 142 41 126 47 92 C54 52 64 10 105 10 Z" fill="#3F6B2F"/>
+  <path d="M105 19 C139 19 147 56 154 94 C160 128 172 146 170 167 C168 193 141 205 105 205 C69 205 42 193 40 167 C38 146 50 128 56 94 C63 56 71 19 105 19 Z" fill="#DDE99A"/>
+  <path d="M105 27 C132 27 139 58 145 96 C151 130 161 148 159 166 C157 187 135 196 105 196 C75 196 53 187 51 166 C49 148 59 130 65 96 C71 58 78 27 105 27 Z" fill="#EEF3BE"/>
+  <circle cx="105" cy="174" r="20" fill="#8A5A34"/><ellipse cx="98" cy="167" rx="6" ry="4.5" fill="#B98458"/>
+</svg>

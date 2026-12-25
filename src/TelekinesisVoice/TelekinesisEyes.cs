@@ -17,7 +17,11 @@ internal sealed class TelekinesisEyes : IDisposable
     /// <summary>What this app calls itself on the accessibility bus.</summary>
     public const string Self = "Telekinesis Voice";
 
-    public async Task<XRayPicture?> LookAsync(string app, CancellationToken stop = default)
+    public async Task<XRayPicture?> LookAsync(string app, CancellationToken stop = default) =>
+        await TreeAsync(app, stop) is { } tree ? await Task.Run(() => XRayPicture.Read(tree), stop) : null;
+
+    /// <summary>The tree as Telekinesis gives it, or null when the application is not there.</summary>
+    public async Task<string?> TreeAsync(string app, CancellationToken stop = default)
     {
         await _one.WaitAsync(stop);
         try
@@ -27,8 +31,7 @@ internal sealed class TelekinesisEyes : IDisposable
             await OpenAsync(limit.Token);
             var result = await AskAsync("tools/call", new { name = "get_tree", arguments = new { applicationId = app, maxDepth = 120 } }, limit.Token);
             if (result.TryGetProperty("isError", out var bad) && bad.ValueKind == JsonValueKind.True) return null;
-            var tree = result.GetProperty("content")[0].GetProperty("text").GetString() ?? "{}";
-            return await Task.Run(() => XRayPicture.Read(tree), limit.Token);
+            return result.GetProperty("content")[0].GetProperty("text").GetString() ?? "{}";
         }
         catch (Exception e) when (e is not OperationCanceledException || !stop.IsCancellationRequested)
         {

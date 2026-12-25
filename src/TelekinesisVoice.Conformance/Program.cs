@@ -5,6 +5,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using TelekinesisVoice.Agent;
 using TelekinesisVoice.Core;
 
 var root = args.Length > 0 ? args[0] : FindRoot();
@@ -198,8 +199,8 @@ foreach (var c in scenarios)
     Expect("counts from the last finger", h.Update(F | J, true, Ms(400)), KeyGesture.None);
     Expect("then starts", h.Update(F | J, true, Ms(500)), KeyGesture.TalkStart);
     Expect("another key while talking", h.Update(F | J, false, Ms(600)), KeyGesture.None);
-    Expect("Space throws it away", h.Update(F | J | Space, true, Ms(700)), KeyGesture.TalkCancel);
-    Expect("not also a Where", h.Update(F | J | Space, true, Ms(1500)), KeyGesture.None);
+    Expect("all three while talking is still Where", h.Update(F | J | Space, true, Ms(700)), KeyGesture.Where);
+    Expect("and only once", h.Update(F | J | Space, true, Ms(1500)), KeyGesture.None);
     Expect("letting go of F first is not a Yes", h.Update(J | Space, true, Ms(2500)), KeyGesture.None);
     h.Update(Up, true, Ms(2600)); h.Update(J | Space, true, Ms(2700));
     Expect("works again after all are up", h.Update(J | Space, true, Ms(3000)), KeyGesture.Yes);
@@ -379,11 +380,53 @@ foreach (var c in scenarios)
         if (new FolderFileStore(folder).Add("../out.txt", new byte[] { 1 }) is not { } put || Path.GetDirectoryName(put) != folder) problems.Add("a name led out of the folder");
         foreach (var (say, first) in new[] { ("show it in the explorer", ""), ("Where is it?", ""), ("open the file explorer", ""), ("save the photo from Carlos and show it to me", "save the photo from Carlos"), ("save the photo from Carlos and show me", "save the photo from Carlos"), ("Save it, and show me where it is.", "Save it"), ("show me the messages from Julia", null), ("open the message from Ana", null), ("tell him to save the file and show it", null) })
             if (ShowPhrases.Resolve(say) != first) problems.Add($"show: <{say}> gave <{ShowPhrases.Resolve(say)}>");
-        foreach (var (say, who) in new (string, MascotKind?)[] { ("be the cat", MascotKind.Cat), ("Change your look.", MascotKind.Cat), ("can you be a ghost please", MascotKind.Ghost), ("tell her I want the cat", null), ("open the message about the cat", null) })
-            if (MascotPhrases.Resolve(say, MascotKind.Caret) != who) problems.Add($"mascot: {say}");
+        foreach (var (say, who) in new (string, MascotKind?)[] { ("give me the message", null), ("be the dragon", null), ("be the cat", MascotKind.Cat), ("Change your look.", MascotKind.Cat), ("can you be a ghost please", MascotKind.Ghost), ("tell her I want the cat", null), ("open the message about the cat", null) })
+            if (MascotPhrases.Resolve(say, MascotLook.BuiltIn[0], MascotLook.BuiltIn)?.Kind != who) problems.Add($"mascot: {say}");
     }
     finally { Directory.Delete(box, true); }
     Record("F01", "An attachment is saved once, under a safe name, and never over another file", problems, "files");
+}
+
+// 5c. Setting it up: the speech key stays private, and a picture becomes a mascot that can be called by its name.
+{
+    var problems = new List<string>();
+    var home = Directory.CreateTempSubdirectory("setup-").FullName;
+    try
+    {
+        const string fake = "0123456789abcdef0123456789abcdef";
+        var file = Path.Combine(home, "config", "azure-speech.env");
+        static string? None(string name) => null;
+        foreach (var (key, region, good) in new[] { (fake, "eastus", true), ($" {fake}\n", "East US", true), ("", "eastus", false), ("two words of a key, not one", "eastus", false), (fake, "", false), (fake, "evil.example/x?", false), (fake + "\nX=1", "eastus", false) })
+            if (SpeechSettings.Read(key, region).Settings is not null != good) problems.Add($"key of {key.Length} in <{region}>: wanted {good}");
+        SpeechSettings.Read(fake, "East US").Settings!.Save(file);
+        if (SpeechSettings.Load(file, None) is not { Key: fake, Region: "eastus" }) problems.Add("what was saved is not what is read");
+        if (!OperatingSystem.IsWindows() && File.GetUnixFileMode(file) != (UnixFileMode.UserRead | UnixFileMode.UserWrite)) problems.Add($"others can read the key file: {File.GetUnixFileMode(file)}");
+        if (SpeechSettings.Load(file, None)!.ToString().Contains("0123")) problems.Add("printing the settings prints the key");
+        File.AppendAllText(file, "AZURE_SPEECH_VOICE=en-US-AvaMultilingualNeural\n");
+        SpeechSettings.Read(fake.ToUpperInvariant(), "westeurope").Settings!.Save(file);
+        if (SpeechSettings.Load(file, None) is not { Region: "westeurope", Voice: "en-US-AvaMultilingualNeural" } || File.ReadAllLines(file).Length != 3) problems.Add("a new key lost the voice, or left the old key");
+        if (SpeechSettings.Load(file, n => n == "AZURE_SPEECH_REGION" ? "northeurope" : null) is not { Region: "northeurope" }) problems.Add("the environment does not come first");
+
+        var shelf = new MascotShelf(Path.Combine(home, "mascots"));
+        var picture = Path.Combine(home, "drawing.png");
+        File.WriteAllBytes(picture, new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A });
+        File.WriteAllText(Path.Combine(home, "words.png"), "not a picture");
+        if (shelf.All().Count != 5) problems.Add("no folder yet, and not just the five");
+        if (shelf.Add("Avocado", picture) is { } no) problems.Add(no);
+        foreach (var (name, from) in new[] { ("Avocado", picture), ("cat", picture), ("../evil", picture), ("ok", Path.Combine(home, "words.png")), ("ok", Path.Combine(home, "none.png")) })
+            if (shelf.Add(name, from) is null) problems.Add($"accepted {name} from {Path.GetFileName(from)}");
+        Directory.CreateDirectory(Path.Combine(shelf.Folder, "empty"));
+        var all = shelf.All();
+        if (all.Count != 6 || all[5] is not { Kind: MascotKind.Own, Body: not null }) problems.Add($"{all.Count} looks");
+        if (MascotPhrases.Resolve("Be the avocado.", all[0], all) != all[5]) problems.Add("cannot be called by its name");
+        if (MascotPhrases.Resolve("change your look", all[4], all) != all[5] || MascotPhrases.Resolve("change your look", all[5], all) != all[0]) problems.Add("not in the round");
+        File.WriteAllText(Path.Combine(shelf.Folder, "avocado", "hello.txt"), "\nHoly guacamole.\nMore.");
+        if (MascotPhrases.Greeting(all[5]) != "Holy guacamole.") problems.Add("does not say its own hello");
+        foreach (var (say, step) in new (string, int?)[] { ("Open the setup.", 0), ("set up", 0), ("Show me the keys", 1), ("which keys do I use?", 1), ("I set up the table", null), ("tell him where the keys are", null) })
+            if (SetupPhrases.Resolve(say) != step) problems.Add($"setup: {say}");
+    }
+    finally { Directory.Delete(home, true); }
+    Record("G01", "Setup: only the person can read the key, bad input is refused, and a picture becomes a mascot with a name", problems, "setup");
 }
 
 // 5c. A pasted path, in the shapes people have it.
@@ -416,11 +459,26 @@ foreach (var c in scenarios)
     Record("E03", "Pasted paths, complaints and X-ray phrases are read as meant", problems, "phrases");
 }
 
+// 5e. Under the hood: the tree as text says what is there, what is new, and hides nothing that has a name.
+{
+    var problems = new List<string>();
+    const string One = """{"NativeRole":"application","Name":"Mail","Children":[{"NativeRole":"panel","Children":[{"NativeRole":"button","Name":"Reply","Actions":["click"],"Bounds":{"X":1,"Y":2,"Width":3,"Height":4}},{"NativeRole":"button","Name":""}]}]}""";
+    var a = TreeText.Read(One)!; var b = TreeText.Read(One.Replace("\"Reply\"", "\"Confirm send\"").Replace("\"Actions\"", "\"RequiresConfirmation\":true,\"Actions\""))!;
+    if (a.Lines.Count != 3 || a.LeftOut != 1) problems.Add($"{a.Lines.Count} lines, {a.LeftOut} left out");
+    if (a.Lines[1] is not { Depth: 1, Did: "click", Place: "1,2 3×4" }) problems.Add($"line: {a.Lines[1]}");
+    if (b.Since(a) is not { New.Count: 1, Gone: 1 } || !b.Lines[1].NeedsYes) problems.Add("the change was not seen");
+    if (a.Since(a) is not { New.Count: 0, Gone: 0 }) problems.Add("a change where there is none");
+    foreach (var (said, on, app) in new[] { ("look under the hood", true, (string?)null), ("open the debugging window", true, null), ("look under the hood of pathfinder", true, "pathfinder"), ("close the hood", false, null) })
+        if (HoodPhrases.Resolve(said) is not { } r || r.On != on || r.App != app) problems.Add($"hood phrase: {said}");
+    if (HoodPhrases.Resolve("tell him the car has a problem under the hood") is not null) problems.Add("dictated text opens the hood");
+    Record("E04", "The tree as text shows every named thing and what changed", problems, "tree");
+}
+
 // 5d. Natural phrases through the whole chain, rules and then the model. Only with --model NAME: it needs Ollama and is
 // measured, not asserted, since another model or computer gives another result.
 if (Array.IndexOf(args, "--model") is >= 0 and var at && at + 1 < args.Length)
 {
-    using var model = new LocalModel(args[at + 1]);
+    using var model = ChatUnderstanding.Local(args[at + 1]);
     var said = JsonNode.Parse(File.ReadAllText(Path.Combine(root, "tests", "natural.json")))!.AsArray();
     await model.WarmAsync(new Workspace(Fixture.Demo), default);
     int right = 0, byRules = 0; var took = new List<double>();
