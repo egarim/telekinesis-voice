@@ -463,8 +463,8 @@
    "len": 14.525
   },
   "s7": {
-   "text": "We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it only matches whole words. And we are hungry.",
-   "len": 11.125
+   "text": "We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it never matches the middle of a word. And we are hungry.",
+   "len": 11.3375
   },
   "s8": {
    "text": "You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.",

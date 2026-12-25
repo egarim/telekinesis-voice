@@ -19,7 +19,7 @@ node script.mjs        # script.md and the YouTube chapters
 - **What is real:** the app, the keys, speech recognition, the answers and their voice, the accessibility tree, every
   press. **What is not:** the person is a computer voice, played straight into the app instead of a microphone.
 - **Cuts:** waiting time is cut out, nothing is sped up. The films say so; keep it that way.
-- **The potato bug** is replayed with today's version, which no longer has it. The film says so.
+- **The potato bug** is replayed with today's version, which no longer has it. The short says so on screen; for the long film, say it in the description.
 - A new take changes the times in `videos/src/Films.tsx`; `timeline.mjs` reads the sounds and stops if the count of
   answers is not what it expects.
 - `collage.html` makes `docs/media/collage.png` from stills of the takes in a folder `collage/`.
