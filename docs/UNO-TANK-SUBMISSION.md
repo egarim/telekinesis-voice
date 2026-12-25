@@ -117,7 +117,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 > https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
 >
 > New since Step 1: the assistant that floats on the desktop, the setup, the X-ray, the window that shows what happens
-> under the hood, the file explorer, and an install as a .NET tool.
+> under the hood, the file explorer, an install as a .NET tool, and the mail app with its X-ray in a browser.
 >
 > Thank you, Joche Ojeda
 
