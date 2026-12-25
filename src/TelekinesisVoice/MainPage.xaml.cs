@@ -61,6 +61,8 @@ public sealed partial class MainPage : Page
         if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 } name) { _model = ChatUnderstanding.Local(name); _ = _model.WarmAsync(_workspace, new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token); }
         _list = new MovingList(MessageList, NewRow);
         _typing.Tick += (_, _) => { _typing.Stop(); FilterAsTyped(); };
+        // A web page is no place for a key, and the rest of the setup is about this computer.
+        if (OperatingSystem.IsBrowser()) SetupButton.Visibility = Visibility.Collapsed;
         UseVoice((args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice());
         if (!args.Contains("--no-talk-keys"))
             _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)), k => DispatcherQueue.TryEnqueue(() => _setup?.Held(k)));
@@ -79,9 +81,10 @@ public sealed partial class MainPage : Page
         {
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
             _startup = _workspace.Log[^1];
+            if (OperatingSystem.IsBrowser()) _ = _eyes.TreeAsync(TelekinesisEyes.Self); // Uno describes a page only when asked; here it is on from the start
             // After the list has drawn its rows: an empty list cannot take the focus.
             if (args.Contains("--hood")) DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => SwitchHood(true, null));
-            if (args.Contains("--setup") || (!File.Exists(_setupDone) && !args.Contains("--no-setup"))) { DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => OpenSetup(0)); return; }
+            if (args.Contains("--setup") || (!File.Exists(_setupDone) && !args.Contains("--no-setup") && !OperatingSystem.IsBrowser())) { DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => OpenSetup(0)); return; }
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
         };
         Unloaded += (_, _) => { _talkKeys?.Dispose(); _eyes.Dispose(); _model?.Dispose(); };
@@ -232,17 +235,19 @@ public sealed partial class MainPage : Page
     {
         if (_xrayOpening) return;
         _xrayOpening = true;
+        var typing = OperatingSystem.IsBrowser() ? FocusManager.GetFocusedElement(XamlRoot!) as Control : null;
         try
         {
             if (app is null) _companion?.ShowMail();
             var picture = await _eyes.LookAsync(app ?? TelekinesisEyes.Self);
             if (picture is null) { Say(app is null ? "I cannot look: Telekinesis is not answering." : $"I cannot see {app}. Is it open?", AssistantMood.Sorry); return; }
             _xray?.Leave();
-            var xray = new XRay(picture, app ?? TelekinesisEyes.Self, _eyes, () => _companion?.Hand, calm: !Motion.On);
+            var xray = new XRay(picture, app ?? TelekinesisEyes.Self, _eyes, () => _companion?.Hand, calm: !Motion.On, OperatingSystem.IsBrowser() ? Root : null);
             xray.Opened += () => _companion?.Raise(); // the assistant stands in front of what it shows
             xray.Closed += () => { if (_xray == xray) _xray = null; };
             _xray = xray;
             Say("This is what I see: names and places, no picture. A screen reader gets the same.");
+            if (typing is not null) xray.Opened += () => DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => typing.Focus(FocusState.Programmatic));
         }
         finally { _xrayOpening = false; }
     }
@@ -258,7 +263,7 @@ public sealed partial class MainPage : Page
         if (!on) { _hood?.Close(); Say("Closed. You do not need to know any of it."); return; }
         if (_hood is null)
         {
-            _hood = new Hood(app ?? TelekinesisEyes.Self, _eyes);
+            _hood = new Hood(app ?? TelekinesisEyes.Self, _eyes, OperatingSystem.IsBrowser() ? Root : null);
             _hood.Closed += () => _hood = null;
             _companion?.Raise();
         }

@@ -22,11 +22,12 @@ internal sealed class Hood : UserControl
     private static readonly FontFamily Mono = new("DejaVu Sans Mono, Consolas, Menlo, monospace");
     private static readonly (string Title, string With)[] Stations =
     {
-        ("Heard", ""), ("Understood", ""), ("Decided", "Our core: plain C#, no packages"), ("On screen", "Uno Platform draws it and tells AT-SPI"), ("Said", ""),
+        ("Heard", ""), ("Understood", ""), ("Decided", "Our core: plain C#, no packages"), ("On screen", OperatingSystem.IsBrowser() ? "Uno Platform draws it and tells the browser" : "Uno Platform draws it and tells AT-SPI"), ("Said", ""),
     };
 
     private readonly TelekinesisEyes _eyes;
-    private readonly Window _window;
+    private readonly Window? _window;
+    private readonly Panel? _host;
     private readonly CancellationTokenSource _stop = new();
     private readonly StackPanel _lines = new() { Spacing = 1 };
     private readonly ScrollViewer _scroll;
@@ -39,7 +40,8 @@ internal sealed class Hood : UserControl
     public string App { get; set; }
     public event Action? Closed;
 
-    public Hood(string app, TelekinesisEyes eyes)
+    /// <param name="host">In a browser: the page to lie on, as there is only one window.</param>
+    public Hood(string app, TelekinesisEyes eyes, Panel? host = null)
     {
         App = app; _eyes = eyes;
         var page = new Grid { Background = Back, Padding = new Thickness(18), RowSpacing = 14 };
@@ -70,18 +72,32 @@ internal sealed class Hood : UserControl
         Content = page;
         RequestedTheme = ElementTheme.Dark;
 
-        _window = new Window { Title = "Under the hood", Content = this };
+        if (host is not null)
+        {
+            _host = host;
+            OnePage.Lay(this, host);
+            HorizontalAlignment = HorizontalAlignment.Left; Width = 470; // over the list; the message and the assistant stay in view
+            Loaded += (_, _) => _ = KeepLooking();
+            return;
+        }
+        var window = _window = new Window { Title = "Under the hood", Content = this };
         var area = DesktopWindow.WorkArea();
         var size = new SizeInt32 { Width = 640, Height = Math.Min(1040, area.Height - 40) };
-        _window.AppWindow.Resize(size);
-        _window.AppWindow.Move(new PointInt32 { X = area.X + area.Width - size.Width, Y = area.Y });
-        _window.Closed += (_, _) => { _stop.Cancel(); Closed?.Invoke(); };
+        window.AppWindow.Resize(size);
+        window.AppWindow.Move(new PointInt32 { X = area.X + area.Width - size.Width, Y = area.Y });
+        window.Closed += (_, _) => { _stop.Cancel(); Closed?.Invoke(); };
         var before = DesktopWindow.Active();
         Loaded += (_, _) => { DesktopWindow.Activate(before); _ = KeepLooking(); };
-        _window.Activate();
+        window.Activate();
     }
 
-    public void Close() => _window.Close();
+    public void Close()
+    {
+        if (_window is not null) { _window.Close(); return; }
+        _stop.Cancel();
+        _host?.Children.Remove(this);
+        Closed?.Invoke();
+    }
 
     /// <summary>The first half of the way, as soon as the words are there.</summary>
     public void Heard(string phrase, Modality source, string service)

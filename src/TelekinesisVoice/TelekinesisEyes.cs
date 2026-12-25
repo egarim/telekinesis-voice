@@ -17,12 +17,22 @@ internal sealed class TelekinesisEyes : IDisposable
     /// <summary>What this app calls itself on the accessibility bus.</summary>
     public const string Self = "Telekinesis Voice";
 
+    /// <summary>In a browser: reads what Uno tells the browser. Null everywhere else, where Telekinesis looks from outside.</summary>
+    public static Func<string?>? InPage { get; set; }
+
     public async Task<XRayPicture?> LookAsync(string app, CancellationToken stop = default) =>
         await TreeAsync(app, stop) is { } tree ? await Task.Run(() => XRayPicture.Read(tree), stop) : null;
 
     /// <summary>The tree as Telekinesis gives it, or null when the application is not there.</summary>
     public async Task<string?> TreeAsync(string app, CancellationToken stop = default)
     {
+        if (InPage is { } read)
+        {
+            if (app != Self) return null;
+            // The first question makes Uno build it.
+            for (var i = 0; i < 60; i++) { if (read() is { } tree) return tree; await Task.Delay(100, stop); }
+            return null;
+        }
         await _one.WaitAsync(stop);
         try
         {

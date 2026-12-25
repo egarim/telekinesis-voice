@@ -241,6 +241,8 @@ public sealed class AzureVoice : IVoiceProvider
         using var res = await Http.SendAsync(req, cancel);
         if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Speech synthesis failed: HTTP {(int)res.StatusCode}");
         var wav = await res.Content.ReadAsByteArrayAsync(cancel);
+        // For subtitles: what is heard from here on, one line each.
+        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_CAPTIONS") is { Length: > 0 } captions) File.AppendAllText(captions, text.ReplaceLineEndings(" ") + "\n");
         await Player.RunAsync("aplay", "-q -", cancel, wav);
     }
 }
