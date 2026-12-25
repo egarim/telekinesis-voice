@@ -34,4 +34,6 @@ set up, only while you hold the keys. Phrases it did not understand are kept in 
 **This is a preview.** It has not been tested by people who are blind, on Wayland, on Windows or on macOS, and it is
 not a certified accessibility product.
 
+**Licence:** AGPL-3.0, or
+[commercial](https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md). Copyright (C) 2026 Jose Ojeda.
 Contains the Telekinesis engine (AGPL-3.0, or commercial: https://github.com/egarim/telekinesis) in `engine/`.

@@ -1,6 +1,10 @@
 # Licensing and contest compliance — decision record
 
-Status: proposed, not adopted; owner/legal review required.
+**Decided by the owner on December 25, 2026:** Telekinesis Voice is AGPL-3.0 or commercial, copyright Jose Ojeda. The example
+apps are Apache-2.0. See [LICENSE](../LICENSE) and [COMMERCIAL.md](../COMMERCIAL.md). The proposal below is kept as it was; where
+it says something else, the decision counts. Still open: a review by a lawyer, and whether the Azure plan allows commercial use.
+
+Status of the proposal: replaced by the decision above.
 
 Official rules permit private projects and existing open-source libraries, but require a genuinely new app begun after launch. Owner retains ownership; entry allows promotion of the submission. Do not submit existing Telekinesis as the new app. Record upstream version hashes and new-app start date, attribute all libraries and AI tools, and obtain organizer confirmation regarding our own pre-existing engine and SDK code.
 
@@ -20,4 +24,4 @@ Sources:
 - https://www.microsoft.com/licensing/terms/product/MicrosoftAzure/all
 - https://platform.uno/mcp/
 
-No source license granted by this planning draft. Do not publish under a license until the rights holder approves.
+This proposal granted no licence. The rights holder approved the licence above on December 25, 2026.

@@ -13,6 +13,9 @@
     <Description>A desktop assistant that uses apps the way you do: through what they say about themselves. Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.</Description>
     <PackageTags>uno-platform;accessibility;voice;assistant;at-spi;linux;agent</PackageTags>
     <RepositoryUrl>https://github.com/egarim/telekinesis-voice</RepositoryUrl>
+    <Copyright>Copyright (C) 2026 Jose Ojeda</Copyright>
+    <!-- AGPL-3.0 (this package) or commercial, see COMMERCIAL.md. -->
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Payload Condition="'$(Payload)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\tool\payload</Payload>
   </PropertyGroup>
