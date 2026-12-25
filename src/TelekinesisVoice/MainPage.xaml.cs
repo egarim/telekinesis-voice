@@ -63,6 +63,12 @@ public sealed partial class MainPage : Page
         _typing.Tick += (_, _) => { _typing.Stop(); FilterAsTyped(); };
         // A web page is no place for a key, and the rest of the setup is about this computer.
         if (OperatingSystem.IsBrowser()) SetupButton.Visibility = Visibility.Collapsed;
+        if (OperatingSystem.IsBrowser())
+        {
+            // A page that opens puts the cursor in its first box, after our own start. Here people begin in the command box.
+            void First(object s, RoutedEventArgs e) { SearchBox.GotFocus -= First; if (SearchBox.FocusState != FocusState.Pointer && _workspace.Log[^1] == _startup) DispatcherQueue.TryEnqueue(() => CommandBox.Focus(FocusState.Programmatic)); }
+            SearchBox.GotFocus += First;
+        }
         UseVoice((args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice());
         if (!args.Contains("--no-talk-keys"))
             _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)), k => DispatcherQueue.TryEnqueue(() => _setup?.Held(k)));
@@ -81,11 +87,14 @@ public sealed partial class MainPage : Page
         {
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
             _startup = _workspace.Log[^1];
-            if (OperatingSystem.IsBrowser()) _ = _eyes.TreeAsync(TelekinesisEyes.Self); // Uno describes a page only when asked; here it is on from the start
             // After the list has drawn its rows: an empty list cannot take the focus.
             if (args.Contains("--hood")) DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => SwitchHood(true, null));
             if (args.Contains("--setup") || (!File.Exists(_setupDone) && !args.Contains("--no-setup") && !OperatingSystem.IsBrowser())) { DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => OpenSetup(0)); return; }
-            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (FocusManager.GetFocusedElement(XamlRoot!) is TextBox { Text.Length: > 0 }) return; // somebody types already
+                (OperatingSystem.IsBrowser() ? CommandBox : MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic);
+            });
         };
         Unloaded += (_, _) => { _talkKeys?.Dispose(); _eyes.Dispose(); _model?.Dispose(); };
     }

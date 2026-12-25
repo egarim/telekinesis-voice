@@ -20,3 +20,16 @@ globalThis.telekinesisTree = needYes => {
   };
   return JSON.stringify({ NativeRole: 'frame', Name: document.title, States: 2, Bounds: { X: 0, Y: 0, Width: innerWidth, Height: innerHeight }, Children: [...root.children].map(read).filter(c => c) });
 };
+// Uno makes these elements again when a page changes. Somebody who was typing in one of them would lose the cursor:
+// when the element with the focus is taken away, its twin gets the focus back, unless the person went somewhere else.
+document.addEventListener('focusout', ({ target, relatedTarget }) => {
+  if (relatedTarget || !target.closest?.('#uno-semantics-root')) return;
+  const name = target.getAttribute('aria-label'), tag = target.tagName, until = performance.now() + 2000;
+  const look = () => {
+    if (target.isConnected || (document.activeElement && document.activeElement !== document.body)) return;
+    const twin = [...document.querySelectorAll(`#uno-semantics-root ${tag}`)].find(e => e.getAttribute('aria-label') === name);
+    if (twin) twin.focus({ preventScroll: true });
+    else if (performance.now() < until) setTimeout(look, 50);
+  };
+  if (name) setTimeout(look, 0);
+}, true);

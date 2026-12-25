@@ -127,11 +127,12 @@ internal sealed class XRay : UserControl
     public void Leave() { if (_leaving < 0) _leaving = _clock.Elapsed.TotalSeconds; }
 
     /// <summary>The X-ray's own words are not part of what it shows. In one page with the app it would read itself.</summary>
-    private static void Unread(UIElement part)
+    internal static void Unread(UIElement part)
     {
         AutomationProperties.SetAccessibilityView(part, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         if (part is Panel panel) foreach (var child in panel.Children) Unread(child);
         else if (part is Border { Child: { } only }) Unread(only);
+        else if (part is ScrollViewer { Content: UIElement inside }) Unread(inside);
     }
 
     private async Task KeepLooking()
