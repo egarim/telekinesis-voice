@@ -135,3 +135,10 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **Also here:** the agent is a ghost now, so nobody takes it for the assistant.
 - **Show:** `movie`, `contest`.
 - **New slogan:** "Apps you can use with your eyes closed." The film starts with "Close your eyes", so it had to end there.
+
+## 17. Online
+
+- **Facts:** the website is public, and the mail app runs in it. The first builds on Windows and on a Mac start and show the window.
+- **Joke:** the app that is made for people who cannot see the screen went online with an invisible inbox. "14 messages",
+  and none to see. On a slow connection the fade-in got lost. In a browser the words are now simply there.
+- **Lesson:** words must never wait for an animation.

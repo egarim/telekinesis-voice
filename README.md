@@ -2,7 +2,7 @@
 
 <h1 align="center">Telekinesis Voice</h1>
 <p align="center"><b>Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.</b></p>
-<p align="center"><a href="#try-it">Try it</a> · <a href="#three-keys">Three keys</a> · <a href="#how-the-parts-fit">How the parts fit</a> · <a href="#your-app">Your app</a> · <a href="#what-it-cannot-do-yet">What it cannot do yet</a></p>
+<p align="center"><a href="https://egarim.github.io/telekinesis-voice/app/"><b>Try it in your browser</b></a> · <a href="https://egarim.github.io/telekinesis-voice/">Website</a> · <a href="#try-it">Install</a> · <a href="#three-keys">Three keys</a> · <a href="#how-the-parts-fit">How the parts fit</a> · <a href="#your-app">Your app</a> · <a href="#what-it-cannot-do-yet">What it cannot do yet</a></p>
 
 **The problem.** Close your eyes. Your mom just wrote to you. Now, answer her. Many people who are blind use a screen
 reader, a program that reads the screen out loud. But it can only read what an app says about itself. This is what Orca,
