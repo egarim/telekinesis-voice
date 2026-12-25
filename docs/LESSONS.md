@@ -56,3 +56,12 @@ Kept while working, so the next person (or agent) does not repeat the same mista
 - An answer of "done" is not a result. Read the screen or the disk after every action.
 - Automation ids are not published on Linux (`AccessibleId` is empty), so names must be good and unique per view.
 - LibreOffice Writer can be written in and read back through the same tree with no work on its side. A Calc cell does not accept text that way.
+
+## 2026-12-25, packaging and filming
+
+- An Uno desktop app does not need to be a tool itself. A small starter is the .NET tool, and the published apps travel
+  beside it. Two Uno apps of the same version can share one folder, which halves the package.
+- A started app must be let go completely (`setsid`, its messages into a file), or closing the terminal closes it.
+- Do not look for `dotnet` on the PATH. The running .NET knows where it is.
+- Unknown words after `telekinesis` start the MCP server and wait, silently. A script then hangs. Fixed in the engine: they are refused now.
+- Resample speech with a real filter before recognition, and test each line against the recogniser before filming.

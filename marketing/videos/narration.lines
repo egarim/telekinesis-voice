@@ -1,0 +1,18 @@
+n1|Most apps are made for people who can see the screen and hold a mouse. Our moms deserve better. So we built an app once, with Uno, and asked one question. Can everyone use it? By sight, by voice, or by agent?
+n2|There is no secret door into that mail app. The assistant reads the accessibility tree: the same names and places that a screen reader gets. Ask what it sees, and it shows you. We call it the X-ray.
+n3|In Uno, that description is one line of markup. Give a button a name, and three things can find it. A screen reader, a voice, and an agent.
+n4|So here is an agent. No voice, no mouse, no private A P I. It finds Reply by its name, and writes the answer. But sending is marked as something only a person decides. So when the agent presses Confirm, the answer is no.
+n5|Then we tried it on somebody else's app. This is Uno Chefs, a beautiful open source sample. And like most apps, it had a problem nobody could see. To an agent, the recipes were pictures without a name. Only six of eleven controls had one.
+n6|So we built repair tools. A check for the running app. Build warnings that suggest the missing name. And a skill that teaches a coding agent how to fix it. Only the markup changed.
+n7|Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it.
+n8|It was not always this clever. Once, we asked for the Back button. It opened the Hasselback Potatoes. Because, well. Hassel, back. That is fixed now. We kept the recipe.
+n9|Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.
+n10|And because software is allowed to be fun, you can ask it to change its look.
+n11|This is an early preview, and we want to be honest about it. It runs on Linux. The mail is sample mail, and nothing is really sent. Testing with a real screen reader comes next. It installs like any dot net tool, with one command.
+n12|Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too.
+s2|This is a mail app. And this is the same app, the way a screen reader gets it. Every box is a real control, with a real name. If it has no name, nobody can ask for it.
+s3a|This is Uno Chefs, an open source sample app. It looks great. Now look at it like a screen reader does. Red means: no name. Six of eleven controls had one.
+s3b|So we repaired it. Same look, same app. Now it is thirty five of thirty five. And an agent can just ask for the potatoes.
+s6|We let an agent use our mail app. No private A P I. It only gets the names on the screen. It opens the message. It presses reply. It writes the answer. Then it tries to press confirm, and it gets told no. Sending needs a person.
+s7|We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it only matches whole words. And we are hungry.
+s8|You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.
