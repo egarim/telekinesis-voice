@@ -1,0 +1,7 @@
+Chefs: 35 of 35 controls have a name. 0 errors, 4 warnings.
+  warning same-name          2 x push button "Avocado Toast"
+  warning same-name          2 x push button "Fresh Salad Thaid"
+  warning same-name          2 x push button "Salmon Tomato Sauce"
+  warning same-name          2 x push button "Fresh Salad Pasta"
+
+  same-name: Several have this name, so asking for it by name is a guess: say which one ("View all recipes").

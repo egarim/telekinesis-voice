@@ -1,0 +1,1 @@
+{"ok":false,"path":"NativeAction","error":"\u0022Confirm send\u0022 needs a person\u0027s yes first (risk: privileged). Tell them exactly what will happen, and only if they agree repeat this with confirmed set.","target":{"id":":1.12|/org/a11y/atspi/accessible/1193","app":":1.12","role":"Button","name":"Confirm send"}}

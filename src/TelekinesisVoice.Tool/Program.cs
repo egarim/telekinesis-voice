@@ -33,7 +33,7 @@ int Help()
         telekinesis-voice engine ...      the Telekinesis engine, for example:
                                           telekinesis-voice engine check --app "Telekinesis Voice"
 
-        Hold F, J and Space together to talk. Without a speech service you type instead.
+        Hold F and J together to talk. Without a speech service you type instead.
         Everything runs on sample mail. Nothing is ever really sent.
         """);
     return 0;
@@ -55,7 +55,7 @@ int Start(string[] rest)
 {
     if (!Ready()) return 1;
     var code = Run(app, rest, wait: false);
-    if (code == 0) Console.WriteLine("Started. Hold F, J and Space to talk, or type in the assistant. Something missing? telekinesis-voice doctor");
+    if (code == 0) Console.WriteLine("Started. Hold F and J to talk, or type in the assistant. Something missing? telekinesis-voice doctor");
     return code;
 }
 
