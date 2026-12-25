@@ -4,6 +4,19 @@
 <p align="center"><b>Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.</b></p>
 <p align="center"><a href="#try-it">Try it</a> · <a href="#three-keys">Three keys</a> · <a href="#how-the-parts-fit">How the parts fit</a> · <a href="#your-app">Your app</a> · <a href="#what-it-cannot-do-yet">What it cannot do yet</a></p>
 
+**The problem.** Close your eyes. Your mom just wrote to you. Now, answer her. Many people who are blind use a screen
+reader, a program that reads the screen out loud. But it can only read what an app says about itself. This is what Orca,
+a real screen reader, says in the same small [shop](examples/README.md), before and after a repair of one line per button:
+
+| Buttons without a name | The same buttons with a name |
+| --- | --- |
+| “Push button.” | “Add Croissant, push button.” |
+| “Push button.” | “Search, push button.” |
+| “Push button.” | “Cart, push button.” |
+
+**The product.** Telekinesis Voice is an assistant for people who cannot see the screen well, or not at all, or who cannot
+use a mouse. It finds everything by those names, so you can just ask.
+
 A small assistant lives on your desktop. Hold two keys and say “Open the message from Mom.” It opens it and reads it to
 you. Say what to answer. It writes that, reads it back once, and asks before it sends.
 
@@ -135,7 +148,9 @@ For less usual phrases, start [Ollama](https://ollama.com) and run
 
 ## What it cannot do yet
 
-- It has not been tested with a screen reader, or by people with disabilities. It is not a certified accessibility product.
+- **People who are blind, or who have other disabilities, have not tested it yet.** It is not a certified accessibility product.
+- We went through it with the Orca screen reader ourselves, once. It says every control
+  by its name, but it reads a few texts twice when it enters the assistant's part.
 - The whole assistant runs on Linux with X11 only. The mail app, typed sentences and the X-ray also run in a browser.
   Windows and macOS have not been tried yet: [the plan](docs/PLATFORMS.md).
 - English only.

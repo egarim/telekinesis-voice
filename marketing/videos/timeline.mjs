@@ -25,6 +25,12 @@ for (const take of Object.keys(answers)) {
   const keys = marks.filter(m => m[1].startsWith('keys down')).map(m => [m[0], marks.find(u => u[0] > m[0] && u[1].startsWith('keys up'))[0]]);
   out.takes[take] = { film, sounds, keys };
 }
+// The screen reader's own log: what it really said, and when.
+for (const take of readdirSync(takes)) if (existsSync(join(takes, take, 'orca.txt'))) {
+  const dir = join(takes, take), film = length(join(dir, 'film.mp4')), zero = Number(readFileSync(join(dir, 'end'), 'utf8')) - film;
+  const sounds = readFileSync(join(dir, 'orca.txt'), 'utf8').trim().split('\n').map(l => { const i = l.indexOf(' '), text = l.slice(i + 1), file = `${take}/${text.toLowerCase().replaceAll(' ', '-').replace(/\.$/, '')}.wav`; return { t: Number(l.slice(0, i)) - zero, who: 'reader', file, len: length(join(takes, file)), text }; }).filter(x => x.t > 0 && x.t < film);
+  out.takes[take] = { film, sounds, keys: [] };
+}
 const lines = join(root, 'marketing/videos/narration.lines');
 if (existsSync(lines)) for (const l of readFileSync(lines, 'utf8').trim().split('\n')) {
   const [name, text] = l.split('|'), file = join(takes, 'narration', `${name}.wav`);

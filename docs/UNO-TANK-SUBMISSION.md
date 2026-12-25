@@ -28,7 +28,7 @@
 | Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
-| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.6 seconds) | Ready, needs a public link |
+| Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (87 seconds) | Ready, needs a public link |
 | Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
@@ -39,7 +39,8 @@ choose a licence, send the mails, and do the weekly check-ins.
 
 ## Short description
 
-> Telekinesis Voice is a mail app, a file explorer and a small animated assistant, all made with Uno Platform. You can
+> Telekinesis Voice is for people who cannot see the screen well, or not at all, or who cannot use a mouse. It is a mail
+> app, a file explorer and a small animated assistant, all made with Uno Platform. You can
 > click them. You can hold two keys and talk to them. Or an agent can use them. All three go through the same front door:
 > the accessibility tree that Uno publishes, the one screen readers use. There is no private route for the agent.
 >
@@ -52,7 +53,8 @@ choose a licence, send the mails, and do the weekly check-ins.
 >
 > The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. The
 > whole assistant runs on Linux with X11. The mail app and its X-ray also run in a browser, from the same code. It works
-> with sample mail. It has not been tested with screen reader users yet.
+> with sample mail. We tried it with the Orca screen reader ourselves; people who are
+> blind have not tested it yet.
 >
 > AI tools: see the list below.
 
@@ -162,4 +164,4 @@ The page does not say which step number the final mail should carry. Ask in the 
 - **Use of Uno Platform** is judged on cross-platform reach. We have Linux and, since December 25, the web. Windows and
   macOS are planned with dates in [PLATFORMS.md](PLATFORMS.md).
 - **Uno App MCP and Studio** are not used yet. They need the owner's sign-in.
-- **Nobody with a screen reader has tried it.** One honest session is worth more than any film here.
+- **Nobody who is blind has tried it.** We ran Orca ourselves, once, and repaired what we heard. One honest session is worth more than any film here.

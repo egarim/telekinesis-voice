@@ -79,20 +79,29 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-bottom:cl
 #install{background:var(--idle)}footer{background:var(--ink);color:#fff;padding-block:40px}footer p{margin:0 0 8px}
 @media(max-width:860px){.top,.kb,.hood,.path li,.theses article,#limits .in,.get{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three article{min-height:0}.three img{margin-top:20px}.ways{grid-template-columns:1fr 1fr}.top .me{width:150px;justify-self:end;margin-top:-30px}.lens img{height:62vw;min-height:330px;object-fit:cover;object-position:0 0}.pair{grid-template-columns:minmax(0,1fr)}.cast{justify-content:center}nav b{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.board .on{transform:none}}
-</style>
+.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.two-up .say{margin:0 0 10px}</style>
 </head>
 <body>
 <header><div class="in">
   <nav aria-label="Sections"><b>Telekinesis Voice</b><a href="#keys">Three keys</a><a href="#together">How it works</a><a href="#names">Your app</a><a href="#install">Install</a><a href="https://github.com/egarim/telekinesis-voice">GitHub</a></nav>
   <div class="top"><div>
     <h1>Build it once with Uno. Everyone can use it.</h1>
-    <p class="lead">By sight, by voice, or by agent. A small assistant lives on your desktop and uses your apps by the names on the screen, the same names a screen reader gets.</p>
+    <p class="lead">By sight, by voice, or by agent. Telekinesis Voice is an assistant for people who cannot see the screen well, or not at all. You say what you want, and it does it.</p>
     <div class="row"><a class="btn" href="app/">Try it in your browser</a><a class="btn two" href="#install">Install it on Linux</a></div>
   </div><img class="me" src="site/mood-happy.png" width="178" height="219" alt="The assistant: a small green character with a headset, both arms up"></div>
   <div class="lens"><img src="site/screen.webp" width="1358" height="880" alt="The mail app, showing a message from Mom: I am making your favourite soup. Will you come at one?"><img class="x" src="site/screen-xray.webp" width="1358" height="880" alt="The same window as an X-ray: every button, row and text box as an outline with its name"><span aria-hidden="true">↔</span><input id="lens" type="range" min="0" max="100" value="52" aria-label="How much of the window is X-ray" aria-valuetext="48 percent X-ray"></div>
   <p class="cap">Left: what you see. Right: what a screen reader or an agent gets. Drag it.</p>
 </div></header>
 
+<section id="why"><div class="in">
+  <h2>Close your eyes. Your mom just wrote to you. Now, answer her.</h2>
+  <p class="lead">Many people who are blind use a screen reader, a program that reads the screen out loud. But it can only read what an app says about itself. This is what Orca, a real screen reader, says in the same small shop.</p>
+  <div class="three two-up">
+    <article style="background:var(--sorry,#ffd9d6)"><h3>The buttons have no name</h3><p class="say">“Push button.”</p><p class="say">“Push button.”</p><p class="say">“Push button.”</p></article>
+    <article style="background:var(--happy,#d5f3d6)"><h3>One line for each button</h3><p class="say">“Add Croissant, push button.”</p><p class="say">“Search, push button.”</p><p class="say">“Cart, push button.”</p></article>
+  </div>
+  <p class="lead">Telekinesis Voice is an assistant for people who cannot see the screen well, or not at all, or who cannot use a mouse. It finds everything by those names. So you can just ask.</p>
+</div></section>
 <section><div class="in">
   <h2>One message to Mom, three ways to send it</h2>
   <div class="three">
@@ -151,7 +160,7 @@ nobody can ask for it by name</i>
 </div></section>
 
 <section id="limits"><div class="in"><div><h2>What it cannot do yet</h2><p class="lead">This is a preview. You should know this before you install it.</p><img src="site/mood-sorry.png" width="159" height="222" loading="lazy" alt=""></div>
-  <ul class="lead"><li>It has not been tested with a screen reader, or by people with disabilities. That test comes before any claim. It is not a certified accessibility product.</li><li>The whole assistant runs on Linux with an X11 desktop. In the browser you can type to it and see the X-ray, but it has no voice there, no file explorer, and it stays inside the page. Windows and macOS come next.</li><li>It speaks English only.</li><li>The mail is sample mail. Nothing is really sent.</li><li>The yes stops an agent that uses the engine as intended. It is no protection against a malicious program.</li></ul>
+  <ul class="lead"><li>People who are blind, or who have other disabilities, have not tested it yet. That test comes before any claim. It is not a certified accessibility product.</li><li>We went through it with the Orca screen reader ourselves, once. It says every control by its name, but it reads a few texts twice when it enters the assistant's part.</li><li>The whole assistant runs on Linux with an X11 desktop. In the browser you can type to it and see the X-ray, but it has no voice there, no file explorer, and it stays inside the page. Windows and macOS come next.</li><li>It speaks English only.</li><li>The mail is sample mail. Nothing is really sent.</li><li>The yes stops an agent that uses the engine as intended. It is no protection against a malicious program.</li></ul>
 </div></section>
 
 <section id="install"><div class="in get"><div><h2>Say hello to it</h2><p class="lead">You need Linux with X11 and the .NET 10 SDK. A setup shows you the keys, the voice and the looks. Without a speech key, you type.</p><p>No Linux? The mail app and the X-ray also <a href="app/">run in your browser</a>. The first visit loads about 20 MB.</p><p>The package is not on NuGet yet, so for now you build it from the code. It also needs <a href="https://github.com/egarim/telekinesis">Telekinesis</a> in a folder beside it.</p></div>

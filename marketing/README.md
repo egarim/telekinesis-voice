@@ -9,9 +9,11 @@ python3 voice.py lines/person en-US-BrianMultilingualNeural -6% < scenes/mail.li
 ./stage.sh scenes/mail.sh ../../artifacts/takes/mail                                  # also looks, agent, hood, setup
 BAKERY=<folder of a bakery build> ./stage.sh scenes/bakery-before.sh ../../artifacts/takes/bakery-before   # and -after
 CHEFS=<folder of a Chefs build> ./stage.sh scenes/chefs-after.sh ../../artifacts/takes/chefs-after
-cd ../videos && npm ci
+BAKERY=<folder> GAP=2.5 ./stage.sh scenes/orca.sh ../../artifacts/takes/orca-after    # the real screen reader; also -before, GAP=1.3
+./orca_voice.sh ../../artifacts/takes/orca-after
+cd ../videos && npm ci && node music.mjs ../../artifacts/takes
 python3 ../film/voice.py ../../artifacts/takes/narration en-US-AndrewMultilingualNeural < narration.lines
-./render.sh            # all films into artifacts/films, or name some: ./render.sh entry short-mom
+./render.sh            # all films into artifacts/films, or name some: ./render.sh movie short-mom
 node script.mjs        # script.md and the YouTube chapters
 ```
 
@@ -19,6 +21,7 @@ node script.mjs        # script.md and the YouTube chapters
   Nothing shows or sounds on the real desktop.
 - **What is real:** the app, the keys, speech recognition, the answers and their voice, the accessibility tree, every
   press. **What is not:** the person is a computer voice, played straight into the app instead of a microphone.
+- **Orca:** its words and times come from its own log. Its voice is made afterwards, so that filming stays silent.
 - **Cuts:** waiting time is cut out, nothing is sped up. The films say so; keep it that way.
 - **The potato bug** is replayed with today's version, which no longer has it. The short says so on screen; for the long film, say it in the description.
 - A new take changes the times in `videos/src/`. The app writes what it says into `captions` in the take, and `timeline.mjs`

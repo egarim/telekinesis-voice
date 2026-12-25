@@ -22,7 +22,7 @@ for the repair belong to the project.
 [QUOTE FROM THE AUTHOR]
 
 The preview runs on Linux with an X11 desktop and works with sample mail. No message really leaves the computer. It has
-not been tested with screen reader users yet and is not a certified accessibility product. It installs as a .NET tool.
+not been tested by people who are blind yet and is not a certified accessibility product. It installs as a .NET tool.
 
 Telekinesis Voice is an entry for UNO TANK 2027, the developer competition of Uno Platform. It uses Telekinesis, an
 existing automation engine by the same author. Uno Platform has not endorsed it.

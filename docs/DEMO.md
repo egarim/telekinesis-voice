@@ -20,7 +20,7 @@ Practise with a clock: the assistant's answers take about 25 of the 120 seconds.
 1. `telekinesis-voice doctor`: everything `ok`, also the speech service.
 2. Say one sentence into the real microphone in the real room.
 3. Start the app new, so the mail is unread. Start Chefs, signed in, behind it.
-4. Have `artifacts/films/entry.mp4` open and paused, for when the network goes.
+4. Have `artifacts/films/contest.mp4` open and paused, for when the network goes.
 5. If the network goes: type the same sentences. Everything except speech works without it.
 
 ## Questions people will ask

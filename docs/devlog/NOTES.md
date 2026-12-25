@@ -121,3 +121,16 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
   sentence. When that happens the twin of the lost element now gets the focus back.
 - **Not there:** a voice (a key does not belong in a web page), the file explorer, the floating assistant.
 - **Also here:** publishing to NuGet without a stored key, and [a plan for Windows and macOS](../PLATFORMS.md).
+
+## 16. "Push button"
+
+- **Joke:** our own check refused to build the bad example. It said that nobody could ask for the cart.
+- **The question was:** where do we say what the problem is? Nowhere, in 19 films. So now there is one to start with.
+- **Facts:** we put the real Orca screen reader into the film studio. In a shop without names it says "push button", "push
+  button", "push button". With one line for each button: "Add Croissant", "Search", "Cart". Orca, an Uno app, and the Linux
+  part of Uno that we contributed, together for the first time in our hands.
+- **Found and repaired:** in our own mail app Orca said the right names, but read out every message at once on entering the
+  inbox. We had given the pane a name, and Orca reads all loose text in a pane with a name. More names are not always
+  better. It still repeats a few texts in the assistant's part.
+- **Also here:** the agent is a ghost now, so nobody takes it for the assistant.
+- **Show:** `movie`, `contest`.

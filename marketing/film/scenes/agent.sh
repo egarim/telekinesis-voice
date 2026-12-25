@@ -1,5 +1,5 @@
 # The same job three ways: a mouse, then an agent that reads the names on the screen. Sending needs a person.
-voice --no-talk-keys; sleep 5; 
+voice --no-talk-keys --mascot=ghost; sleep 5; 
 ffmpeg -loglevel error -y -f x11grab -draw_mouse 1 -framerate 30 -video_size 1920x1080 -i $DISPLAY -c:v libx264 -preset ultrafast -crf 12 $take/film.mp4 </dev/null & FILM=$!; sleep 1.5
 glide(){ local x y i; eval $(xdotool getmouselocation --shell); for i in $(seq 24); do x=$((X+($1-X)*i/24)); y=$((Y+($2-Y)*i/24)); xdotool mousemove $x $y; sleep .025; done; sleep .25; }
 xdotool mousemove 900 700; mark "sight open"; glide 180 310; xdotool click 1; sleep 1.2; glide 474 308; xdotool click 1; sleep 1.4; mark "sight reply"; glide 446 310; xdotool click 1; sleep 1.8; shot sight
