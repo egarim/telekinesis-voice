@@ -21,3 +21,5 @@ Until the package is on NuGet, make it with `scripts/pack-access-check.sh` in a 
 [telekinesis](https://github.com/egarim/telekinesis) beside this repository; `bakery/nuget.config` points there.
 
 The bread pictures are drawn with [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google.
+
+Licence of the examples: [Apache-2.0](LICENSE). Copy from them freely.

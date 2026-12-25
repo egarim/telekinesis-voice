@@ -184,5 +184,6 @@ Made for [UNO TANK 2027](docs/UNO-TANK-SUBMISSION.md) by Joche Ojeda, with AI to
 [all listed](docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used). Uno Platform has not endorsed it. Bread pictures: Noto Emoji
 by Google.
 
-No licence has been chosen for this repository yet, so for now all rights are reserved; see
-[LICENSING.md](docs/LICENSING.md). The Telekinesis engine is AGPL-3.0 or commercial.
+Copyright (C) 2026 Jose Ojeda. Free and open source under [AGPL-3.0](LICENSE), also for commercial use, as long as you share
+your source as it asks. For a closed product there is a [commercial licence](COMMERCIAL.md). The [example apps](examples/)
+are under [Apache-2.0](examples/LICENSE). The Telekinesis engine is AGPL-3.0 or commercial, too.
