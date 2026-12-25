@@ -75,6 +75,7 @@ internal sealed class Hood : UserControl
         if (host is not null)
         {
             _host = host;
+            XRay.Unread(this); XRay.Unread(page); // one page with the app: it would read its own lines, again and again
             OnePage.Lay(this, host);
             HorizontalAlignment = HorizontalAlignment.Left; Width = 470; // over the list; the message and the assistant stay in view
             Loaded += (_, _) => _ = KeepLooking();
@@ -146,12 +147,13 @@ internal sealed class Hood : UserControl
         var (added, gone) = next.Since(_tree is { } t && t.App == next.App ? t : null);
         if (added.Count + gone > 0) { _added += added.Count; _gone += gone; Put(3, $"{_added} new lines in the tree, {_gone} gone"); }
         _tree = next;
-        _count.Text = $"Telekinesis reads “{next.App}” over AT-SPI: {next.Lines.Count} lines, {next.LeftOut} silent parts left out";
+        _count.Text = $"{(_host is null ? $"Telekinesis reads “{next.App}” over AT-SPI" : "What Uno tells the browser")}: {next.Lines.Count} lines, {next.LeftOut} silent parts left out";
         _lines.Children.Clear();
         FrameworkElement? first = null;
         for (var i = 0; i < next.Lines.Count; i++)
         {
             var row = Line(next.Lines[i], added.Contains(i));
+            if (_host is not null) XRay.Unread(row);
             _lines.Children.Add(row);
             if (first is null && added.Contains(i)) first = row;
         }
