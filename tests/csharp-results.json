@@ -1,11 +1,11 @@
 {
   "scope": "C# core: structured actions and deterministic phrases. Not tested here: Uno UI, audio, speech services, AT-SPI/Orca, humans, real mail.",
   "runtime": ".NET 10.0.3 on Ubuntu 24.04.4 LTS",
-  "passed": 48,
-  "total": 48,
+  "passed": 49,
+  "total": 49,
   "resolverLatencyMs": {
-    "p50": 0.0027,
-    "p95": 0.0079,
+    "p50": 0.0028,
+    "p95": 0.009,
     "runs": 2000
   },
   "results": [
@@ -300,6 +300,13 @@
       "id": "T02",
       "name": "No keeps the text and voids the send; a Yes after it sends nothing",
       "kind": "keys",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "T03",
+      "name": "A text is read out once; unheard or changed, it is read out again before sending",
+      "kind": "voice",
       "result": "PASS",
       "problems": []
     },

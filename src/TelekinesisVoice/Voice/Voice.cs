@@ -168,7 +168,8 @@ internal static class Player
         using var p = Process.Start(new ProcessStartInfo(exe, args) { UseShellExecute = false, RedirectStandardInput = stdin is not null })!;
         if (stdin is not null) { await p.StandardInput.BaseStream.WriteAsync(stdin, cancel); p.StandardInput.Close(); }
         try { await p.WaitForExitAsync(cancel); }
-        catch (OperationCanceledException) { try { p.Kill(); p.WaitForExit(1000); } catch { } }
+        catch (OperationCanceledException) { try { p.Kill(); p.WaitForExit(1000); } catch { } return; }
+        if (p.ExitCode != 0) throw new InvalidOperationException($"{exe} stopped with {p.ExitCode}");
     }
 }
 
