@@ -8,6 +8,9 @@ internal static class Motion
 {
     public static readonly bool On = !Environment.GetCommandLineArgs().Contains("--calm") && Wanted();
 
+    /// <summary>In a browser things are simply there. The end of a fade can get lost, and then words stay invisible.</summary>
+    private static readonly bool Still = OperatingSystem.IsBrowser();
+
     private static bool Wanted()
     {
         try { return new Windows.UI.ViewManagement.UISettings().AnimationsEnabled; }
@@ -35,7 +38,7 @@ internal static class Motion
     /// <summary>Fades in while moving the last few pixels to its place.</summary>
     public static void Arrive(FrameworkElement e, double fromX = 0, double fromY = 14, int delay = 0, double? growTo = null)
     {
-        if (!On) return;
+        if (!On || Still) return;
         var move = new TranslateTransform { X = fromX, Y = fromY };
         e.Opacity = 0;
         var s = new Storyboard { BeginTime = TimeSpan.FromMilliseconds(delay) };
@@ -50,7 +53,7 @@ internal static class Motion
     /// <summary>Slides out and closes the gap, then calls <paramref name="gone"/>.</summary>
     public static void Leave(FrameworkElement e, int delay, Action gone)
     {
-        if (!On || e.ActualHeight < 1) { gone(); return; }
+        if (!On || Still || e.ActualHeight < 1) { gone(); return; }
         var move = new TranslateTransform();
         e.MinHeight = 0;
         var s = new Storyboard { BeginTime = TimeSpan.FromMilliseconds(delay) };
