@@ -66,16 +66,16 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 >
 > 0:00 Who is your app for?  
 > 0:14 Answering Mom  
-> 0:57 The X-ray  
-> 1:11 One line in Uno  
-> 1:21 By agent  
-> 1:38 Somebody else’s app  
-> 1:55 The repair  
-> 2:06 Same app, same look  
-> 2:15 The potato incident  
-> 2:26 From one app to another  
-> 2:54 Allowed to be fun  
-> 3:25 Try it
+> 0:53 The X-ray  
+> 1:06 One line in Uno  
+> 1:17 By agent  
+> 1:34 Somebody else’s app  
+> 1:51 The repair  
+> 2:03 Same app, same look  
+> 2:11 The potato incident  
+> 2:23 From one app to another  
+> 2:50 Allowed to be fun  
+> 3:22 Try it
 >
 > The preview runs on Linux with X11 and uses sample mail. Nothing is really sent. Not yet tested with a screen reader.
 > Computer voices. Waiting time is cut, nothing is sped up. The potato bug is replayed for the camera; it is fixed.

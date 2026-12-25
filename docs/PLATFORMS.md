@@ -7,11 +7,11 @@ part around it: the keys, the microphone, the floating window, and the program t
 
 | | Linux (X11) | Web | Windows | macOS |
 | --- | --- | --- | --- | --- |
-| Mail app, by mouse and keyboard | Works | Runs in Chrome on our computer | Not tried | Not tried |
+| Mail app, by mouse and keyboard | Works | Runs in Chrome on our computer: open, answer, yes, sent | Not tried | Not tried |
 | Typed sentences, the mascot, own rules | Works | Runs | Not tried | Not tried |
 | X-ray and under the hood | Through Telekinesis, from outside | Runs. Reads the page elements that Uno makes for screen readers | Telekinesis reads Windows apps already | Telekinesis has the code, not tested live |
 | Voice | Works, with your Azure key | No: a key does not belong in a web page | To do: microphone and sound | To do: microphone and sound |
-| Three keys, from anywhere | Works | Inside the page only, to do | To do | To do, needs a permission from the person |
+| Three keys, from anywhere | Works | No: nothing to talk to without a voice | To do | To do, needs a permission from the person |
 | Floating assistant | Works | No: it stays in the page | To do: see-through window | To do: see-through window |
 | File explorer, "show it to me" | Works | No: it says so | To try | To try |
 
@@ -49,12 +49,15 @@ The core and the model part know no platform. What differs sits in five files of
 | `TelekinesisEyes.cs` | starts Telekinesis | the same program on Windows and macOS. Web: `WebTree.cs` |
 | `Explorer.cs` | opens Pathfinder | the same on Windows and macOS |
 
+In the browser the hood lies on the page it reads, so its own words are hidden from screen readers there; on a desktop it
+is a window like any other.
+
 Where a part is missing the app says so, and typing always works.
 
 ## Try the web version
 
 ```bash
 dotnet workload install wasm-tools
-dotnet publish src/TelekinesisVoice -p:Web=true -f net10.0-browserwasm -c Release -o artifacts/web
-python3 -m http.server -d artifacts/web/wwwroot 8080
+tools/pages.sh artifacts/pages                 # the landing page, and the app under app/
+python3 -m http.server -d artifacts/pages 8080 # then open http://localhost:8080/app/
 ```
