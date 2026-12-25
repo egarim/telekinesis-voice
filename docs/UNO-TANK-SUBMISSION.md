@@ -69,7 +69,7 @@ choose a licence, send the mails, and do the weekly check-ins.
 | Microsoft.Extensions.AI and OllamaSharp | In the app, optional: the code that talks to the local model |
 | Ollama with a local model | In the app, optional: less usual phrases. Compared: Granite 4 3B, Qwen 2.5 3B, Qwen 3.5 2B and 4B, Llama 3.2 3B |
 
-Not AI: Remotion and FFmpeg for the films. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
+Not AI: Remotion and FFmpeg for the films, eSpeak NG for the voice of the screen reader. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
 For the comparison only: Qwen 2.5 3B has a research licence, so the app does not come with it or suggest it.
 
 ## Mails, ready to send
