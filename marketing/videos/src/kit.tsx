@@ -1,6 +1,6 @@
 // Shared parts: the look, real footage with its own sound, subtitles, keys, code panels.
 import type { CSSProperties, ReactNode } from 'react';
-import { AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Freeze, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import timeline from './timeline.json';
 
 export const FPS = 30;
@@ -34,11 +34,14 @@ const Piece = ({ shot, w, h, view }: { shot: Shot; w: number; h: number; view?: 
   </div>;
 };
 
+/** Runs until a frame, and then stands still on it. */
+const Still = ({ at, children }: { at: number; children: ReactNode }) => <Freeze frame={at} active={f => f > at}>{children}</Freeze>;
+
 /** The shots one after another in a box, with their real sound. A fixed `view` follows one place, silently. */
-export const Film = ({ shots, w, h, view, style }: { shots: Shot[]; w: number; h: number; view?: View; style?: CSSProperties }) => {
-  let at = 0;
+export const Film = ({ shots, w, h, view, style, fill = 0 }: { shots: Shot[]; w: number; h: number; view?: View; style?: CSSProperties; /** Seconds to fill: the last picture stands still until then. */ fill?: number }) => {
+  let at = 0; const rest = Math.max(0, fill - seconds(shots));
   return <div style={{ position: 'relative', width: w, height: h, overflow: 'hidden', borderRadius: 18, background: '#0b1026', ...style }}>
-    {shots.map((s, i) => { const from = frames(at); at += s.b - s.a; return <Sequence key={i} from={from} durationInFrames={frames(at) - from} layout="none"><Piece shot={s} w={w} h={h} view={view} /></Sequence>; })}
+    {shots.map((s, i) => { const from = frames(at); at += s.b - s.a; const len = frames(at) - from, more = i === shots.length - 1 ? frames(rest) : 0, piece = <Piece shot={s} w={w} h={h} view={view} />; return <Sequence key={i} from={from} durationInFrames={len + more} layout="none">{more ? <Still at={len - 1}>{piece}</Still> : piece}</Sequence>; })}
     {view ? null : heard(shots).map((x, i) => <Sequence key={`s${i}`} from={frames(x.at)} durationInFrames={Math.max(1, frames(x.len))} layout="none"><Audio src={staticFile(x.file)} /></Sequence>)}
   </div>;
 };

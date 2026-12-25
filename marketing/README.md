@@ -6,7 +6,8 @@ Marketing only; nothing here ships with the app. Takes and films are too big for
 ```bash
 cd marketing/film
 python3 voice.py lines/person en-US-BrianMultilingualNeural -6% < scenes/mail.lines   # once per .lines file
-./stage.sh scenes/mail.sh ../../artifacts/takes/mail                                  # also looks, agent
+./stage.sh scenes/mail.sh ../../artifacts/takes/mail                                  # also looks, agent, hood, setup
+BAKERY=<folder of a bakery build> ./stage.sh scenes/bakery-before.sh ../../artifacts/takes/bakery-before   # and -after
 CHEFS=<folder of a Chefs build> ./stage.sh scenes/chefs-after.sh ../../artifacts/takes/chefs-after
 cd ../videos && npm ci
 python3 ../film/voice.py ../../artifacts/takes/narration en-US-AndrewMultilingualNeural < narration.lines
@@ -20,9 +21,12 @@ node script.mjs        # script.md and the YouTube chapters
   press. **What is not:** the person is a computer voice, played straight into the app instead of a microphone.
 - **Cuts:** waiting time is cut out, nothing is sped up. The films say so; keep it that way.
 - **The potato bug** is replayed with today's version, which no longer has it. The short says so on screen; for the long film, say it in the description.
-- A new take changes the times in `videos/src/Films.tsx`; `timeline.mjs` reads the sounds and stops if the count of
-  answers is not what it expects.
-- `collage.html` makes `docs/media/collage.png` from stills of the takes in a folder `collage/`.
+- A new take changes the times in `videos/src/`. The app writes what it says into `captions` in the take, and `timeline.mjs`
+  puts words and sounds together. The mail take is cut by its sounds, so it can be filmed again without new times.
+- **Keys and settings:** the studio sees only the file with the speech key, never the rest of your settings.
+- The bakery before its repair: build it without the `AutomationProperties.Name` attributes and without
+  `WarningsAsErrors`.
+- `collage.html` makes `docs/media/collage.png` from stills of the takes in `artifacts/collage/`.
 
 The space for a camera in `long-camera.mp4`: left 1216, top 689, 624x351. Say [these words](videos/script.md), or your own.
 
