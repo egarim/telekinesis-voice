@@ -28,6 +28,7 @@ const E = { mom: mom(ALL), reply: reply(ALL), send: send(ALL), xray: xray(ALL), 
 const entry: Shot[] = Object.values(E).flat();
 export const entrySeconds = seconds(entry);
 const starts = (() => { let at = 0; return Object.fromEntries(Object.entries(E).map(([k, s]) => { const v = [at, seconds(s)] as const; at += v[1]; return [k, v]; })) as Record<keyof typeof E, readonly [number, number]>; })();
+const SAID: [Name, number][] = [['e1', 0.5], ['e2', 8.0]]; // nobody else speaks while the agent works
 export const Entry = () => {
   const note = (k: keyof typeof E, words: ReactNode, after = 0, len?: number) => <Sequence from={frames(starts[k][0] + after)} durationInFrames={frames(len ?? starts[k][1] - after)} layout="none"><div style={{ position: 'absolute', right: 26, top: 44, width: 506, textAlign: 'center' }}><Pill size={33}>{words}</Pill></div></Sequence>;
   return <Back><Film shots={entry} w={1920} h={1080} style={{ borderRadius: 0 }} />
@@ -38,6 +39,8 @@ export const Entry = () => {
     {note('agent', <>An agent does the same, by the names on the screen</>, 0, 9)}{note('agent', <>It may not press “Confirm”. That needs a person.</>, 9)}
     {note('cat', 'It can be a cat, too')}{note('photo', 'From the mail to the file explorer')}{note('end', <>Build it once with Uno.<br />Everyone can use it.<br />By sight, by voice,<br />or by agent.</>)}
     <Sequence from={frames(starts.end[0])} layout="none"><Chime /></Sequence>
+    <Narrated list={SAID.map(([k, after]) => [k, starts.agent[0] + after])} />
+    {SAID.map(([k, after]) => <Sequence key={k} from={frames(starts.agent[0] + after)} durationInFrames={frames(spoken(k))} layout="none"><Words name={k} size={36} style={{ position: 'absolute', left: 36, bottom: 22, maxWidth: 1230, padding: '14px 26px', borderRadius: 18, background: '#0d1530' }} /></Sequence>)}
     <div style={{ position: 'absolute', right: 14, top: 8, fontSize: 18, color: C.grey }}>Sample mail · computer voices · waits cut, nothing sped up</div>
   </Back>;
 };
@@ -77,7 +80,7 @@ export const Words = ({ name, size, style }: { name: Name; size: number; style?:
 /** Three notes and a chord; the chord comes with the second line. */
 const Chime = ({ soft }: { soft?: boolean }) => <Audio src={staticFile('chime.wav')} volume={soft ? 0.45 : 0.8} />;
 export const EndCard = ({ tall, soft }: { tall?: boolean; soft?: boolean }) => { const p = usePop(), q = usePop(17); return <Back><Chime soft={soft} /><AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: tall ? 70 : 120 }}>
-  <Film shots={[{ take: 'looks', a: 31.6, b: 37, view: MASCOT, mute: true }]} view={MASCOT} w={tall ? 360 : 300} h={tall ? 360 : 300} style={{ borderRadius: '50%', border: `6px solid ${C.blue}`, transform: `scale(${p})` }} />
+  <Film shots={[{ take: 'looks', a: 31.6, b: 37, view: MASCOT, mute: true }]} fill={20} view={MASCOT} w={tall ? 360 : 300} h={tall ? 360 : 300} style={{ borderRadius: '50%', border: `6px solid ${C.blue}`, transform: `scale(${p})` }} />
   <div style={{ fontSize: tall ? 78 : 76, fontWeight: 800, lineHeight: 1.12, marginTop: 50, opacity: p, textWrap: 'balance' }}>{TAGLINE[0]}</div><div style={{ fontSize: tall ? 50 : 46, fontWeight: 600, color: C.blue, marginTop: 26, opacity: q }}>{TAGLINE[1]}</div>
   <div style={{ fontFamily: MONO, fontSize: tall ? 33 : 32, color: C.grey, marginTop: 50, opacity: q }}>github.com/egarim/telekinesis-voice</div></AbsoluteFill></Back>; };
 export const Upright = ({ name }: { name: ShortName }) => { const s = shorts[name] as Short, body = frames(shortSeconds(name) - END), t = useCurrentFrame(); return <Back>
