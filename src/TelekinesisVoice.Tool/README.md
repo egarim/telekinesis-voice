@@ -11,6 +11,18 @@ telekinesis-voice doctor
 telekinesis-voice
 ```
 
+The first start opens a setup: a voice, the three keys, the microphone, and who the assistant should be.
+
+| Keys | Mean |
+| --- | --- |
+| F + J | Talk, while you hold them |
+| Space + J | Yes |
+| Space + F | No, stop, back |
+| All three | Where am I? |
+
+`telekinesis-voice hood` shows what the assistant hears, decides and reads on the screen.
+`telekinesis-voice mascot add pizza pizza.png` makes a mascot from your own picture.
+
 Try: "open the message from Carlos", "save the photo and show it to me", "x-ray", "be the cat".
 
 **Needs:** Linux with an X11 desktop and .NET 10 (with ASP.NET Core, as in the SDK). For speech, your own Azure

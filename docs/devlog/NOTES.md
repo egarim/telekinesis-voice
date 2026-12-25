@@ -110,3 +110,14 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **Facts:** each section has the colour of one of the assistant's moods. Half of the first picture is what you see, half is
   what a screen reader gets, and you can drag the line. The three keys work on the page.
 - **Show:** `docs/index.html`, `docs/media/landing.png`.
+
+## 15. The same app, in a browser
+
+- **Joke:** the X-ray looked at itself, found itself very interesting, and read itself again. 104 texts, then 244.
+- **Facts:** one more target in the project file, and the mail app runs as WebAssembly: about 22 MB to load. In a browser
+  Uno builds real page elements for screen readers, with roles, names and places. The X-ray reads those with the same code
+  that reads the Linux tree. A typed story works from "open the message from Mom" to "sent" without one click.
+- **What broke:** Uno makes those elements again when a page changes, and the text box lost the cursor in the middle of a
+  sentence. When that happens the twin of the lost element now gets the focus back.
+- **Not there:** a voice (a key does not belong in a web page), the file explorer, the floating assistant.
+- **Also here:** publishing to NuGet without a stored key, and [a plan for Windows and macOS](../PLATFORMS.md).

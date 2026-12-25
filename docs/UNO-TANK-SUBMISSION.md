@@ -50,8 +50,9 @@ choose a licence, send the mails, and do the weekly check-ins.
 >
 > On Linux, Uno publishes that tree through a backend we contributed to Uno Platform earlier (pull request 24381).
 >
-> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. It runs
-> on Linux with X11 and works with sample mail. It has not been tested with screen reader users yet.
+> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. The
+> whole assistant runs on Linux with X11. The mail app and its X-ray also run in a browser, from the same code. It works
+> with sample mail. It has not been tested with screen reader users yet.
 >
 > AI tools: see the list below.
 
@@ -158,7 +159,7 @@ The page does not say which step number the final mail should carry. Ask in the 
 
 ## Where we are weak, and what would help most
 
-- **Use of Uno Platform** is judged on cross-platform reach, and we show Linux only. One more platform, even just the
-  explorer and the mail app without the assistant, would count.
+- **Use of Uno Platform** is judged on cross-platform reach. We have Linux and, since December 25, the web. Windows and
+  macOS are planned with dates in [PLATFORMS.md](PLATFORMS.md).
 - **Uno App MCP and Studio** are not used yet. They need the owner's sign-in.
 - **Nobody with a screen reader has tried it.** One honest session is worth more than any film here.

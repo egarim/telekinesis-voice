@@ -116,6 +116,9 @@ you type. `telekinesis-voice doctor` says what works on your computer. Then try:
 - “Save the photo and show it to me.”
 - “Show me what you see.”
 
+**In a browser**, the same mail app runs from the same code, with typed sentences, the X-ray and the hood. There Uno
+describes the page to the browser instead of to Linux, and the X-ray reads that. [How to build it](docs/PLATFORMS.md#try-the-web-version).
+
 For less usual phrases, start [Ollama](https://ollama.com) and run
 `TELEKINESIS_VOICE_MODEL=granite4:3b telekinesis-voice`.
 
@@ -133,7 +136,8 @@ For less usual phrases, start [Ollama](https://ollama.com) and run
 ## What it cannot do yet
 
 - It has not been tested with a screen reader, or by people with disabilities. It is not a certified accessibility product.
-- Linux with X11 only. Uno runs on Windows, macOS, phones and the web too; this assistant has not been tried there.
+- The whole assistant runs on Linux with X11 only. The mail app, typed sentences and the X-ray also run in a browser.
+  Windows and macOS have not been tried yet: [the plan](docs/PLATFORMS.md).
 - English only.
 - The mail is sample mail. Nothing is really sent.
 - The confirmation stops an agent that uses the engine as intended. It is no protection against a malicious program.
