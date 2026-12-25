@@ -212,6 +212,19 @@ foreach (var c in scenarios)
     if (w.Draft?.Body != "Hello.") problems.Add("the text was lost");
     if (w.Execute(new("confirm"), Modality.Keys).Status != Status.NoConfirmation || w.Sent.Count != 0) problems.Add("a late Yes sent it");
     Record("T02", "No keeps the text and voids the send; a Yes after it sends nothing", problems, "keys");
+
+    w = new Workspace(); problems = new();
+    w.Execute(new("openInbox")); w.Execute(new("select", "m1")); w.Execute(new("open")); w.Execute(new("reply"));
+    var told = w.Execute(new("setBody", "Hello."), Modality.Voice).Speech;
+    bool Full() => w.Execute(new("requestSend"), Modality.Voice).Speech.Contains("Hello");
+    if (!Full()) problems.Add("not heard yet, and it did not say the text");
+    w.WasHeard("Something else."); if (!Full()) problems.Add("another sentence counted as the text");
+    w.WasHeard(told); if (Full()) problems.Add("heard already, and said again");
+    if (w.Pending is null || w.Sent.Count != 0) problems.Add("the short question did not wait for a yes");
+    told = w.Execute(new("setBody", "Hello again."), Modality.Voice).Speech;
+    if (!Full()) problems.Add("the text changed, and it did not say the new one");
+    w.WasHeard(told); w.Execute(new("setRecipient", "Mom")); if (!Full()) problems.Add("the recipient changed, and it did not say so");
+    Record("T03", "A text is read out once; unheard or changed, it is read out again before sending", problems, "voice");
 }
 
 // 5e. The microphone check says what it measured.

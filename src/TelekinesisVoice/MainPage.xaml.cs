@@ -291,7 +291,7 @@ public sealed partial class MainPage : Page
         if (cts.IsCancellationRequested) return;
         Mascot.Speaking = true;
         Reflect();
-        try { await _voice.SpeakAsync(text, cts.Token); }
+        try { await _voice.SpeakAsync(text, cts.Token); if (_voice.CanSpeak && !cts.IsCancellationRequested) _workspace.WasHeard(text); }
         catch (OperationCanceledException) { }
         catch (Exception e) { if (_speaking == cts) SaidText.Text = $"{text}  (speech failed: {e.Message})"; }
         if (_speaking == cts) StopSpeaking();
