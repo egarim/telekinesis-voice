@@ -10,6 +10,7 @@ done
 dotnet publish "$engine/src/Telekinesis.Cli/Telekinesis.Cli.csproj" -c Release -f net10.0 -o "$out/payload/engine" -v q --nologo
 cp "$engine/LICENSE" "$engine/COMMERCIAL.md" "$out/payload/engine/"
 git -C "$engine" rev-parse HEAD > "$out/payload/engine/SOURCE-COMMIT.txt"
+python3 "$root/tools/notices.py" "$out/payload" "$out/payload/THIRD-PARTY-NOTICES.txt"
 find "$out/payload" -name '*.pdb' -delete
 rm -rf "$out"/payload/app/runtimes/{osx,win-x64,win-arm64,linux-arm} # Linux preview
 dotnet pack "$root/src/TelekinesisVoice.Tool" -c Release -o "$out" -v q --nologo
