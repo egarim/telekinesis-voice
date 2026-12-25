@@ -28,7 +28,7 @@
 | Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
-| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.7 seconds) | Ready, needs a public link |
+| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.6 seconds) | Ready, needs a public link |
 | Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
@@ -48,6 +48,8 @@ choose a licence, send the mails, and do the weekly check-ins.
 > 35 do. Sending a message always needs a yes from a person, and an agent that tries to press the button itself is
 > refused.
 >
+> On Linux, Uno publishes that tree through a backend we contributed to Uno Platform earlier (pull request 24381).
+>
 > The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. It runs
 > on Linux with X11 and works with sample mail. It has not been tested with screen reader users yet.
 >
@@ -61,6 +63,7 @@ choose a licence, send the mails, and do the weekly check-ins.
 | ChatGPT | The first concept, documents and mock-up |
 | Uno Platform docs MCP | Rules and documentation of Uno, while building |
 | Azure AI Speech | In the app: speech to text, and the assistant's voice. In the films: the person and the narrator |
+| Microsoft.Extensions.AI and OllamaSharp | In the app, optional: the code that talks to the local model |
 | Ollama with a local model | In the app, optional: less usual phrases. Compared: Granite 4 3B, Qwen 2.5 3B, Qwen 3.5 2B and 4B, Llama 3.2 3B |
 
 Not AI: Remotion and FFmpeg for the films. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
@@ -112,7 +115,8 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 > Every screen so far:
 > https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
 >
-> New since Step 1: the assistant that floats on the desktop, the X-ray, the file explorer, and an install as a .NET tool.
+> New since Step 1: the assistant that floats on the desktop, the setup, the X-ray, the window that shows what happens
+> under the hood, the file explorer, and an install as a .NET tool.
 >
 > Thank you, Joche Ojeda
 
