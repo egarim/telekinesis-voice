@@ -29,7 +29,7 @@
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
 | Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (89 seconds) | Ready, needs a public link |
-| Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
+| Public build | [In the browser](https://egarim.github.io/telekinesis-voice/app/), this repository, and the `TelekinesisVoice` package | Online, except the package: it needs a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
 | More films, articles, posts | [press/](press/), `artifacts/films/` | Ready, not posted |
@@ -139,6 +139,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 
 > **Subject:** [UNO TANK] Final submission – YOUR_UNO_ACCOUNT_EMAIL
 >
+> Try it in a browser: https://egarim.github.io/telekinesis-voice/app/
 > Build: https://github.com/egarim/telekinesis-voice
 > All screens: https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
 > Film, 89 seconds: FILM_LINK

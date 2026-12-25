@@ -7,7 +7,7 @@ part around it: the keys, the microphone, the floating window, and the program t
 
 | | Linux (X11) | Web | Windows | macOS |
 | --- | --- | --- | --- | --- |
-| Mail app, by mouse and keyboard | Works | Runs in Chrome on our computer: open, answer, yes, sent | Not tried | Not tried |
+| Mail app, by mouse and keyboard | Works | [Online](https://egarim.github.io/telekinesis-voice/app/). In Chrome: open, answer, yes, sent | Builds, starts and shows its window, on a GitHub computer | The same |
 | Typed sentences, the mascot, own rules | Works | Runs | Not tried | Not tried |
 | X-ray and under the hood | Through Telekinesis, from outside | Runs. Reads the page elements that Uno makes for screen readers | Telekinesis reads Windows apps already | Telekinesis has the code, not tested live |
 | Voice | Works, with your Azure key | No: a key does not belong in a web page | To do: microphone and sound | To do: microphone and sound |
