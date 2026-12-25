@@ -50,7 +50,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > It is a preview for Linux, with sample mail, and we still have to test it with screen reader users. If you are one and
 > would like to tell us what is wrong with it, please write.
 >
-> Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.
+> Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.
 
 ## r/dotnet
 
@@ -86,7 +86,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 
 ## YouTube, the long film
 
-> **One app, everyone can use it: Uno, voice and agents through the accessibility tree**
+> **Apps you can use with your eyes closed: Uno, voice and agents through the accessibility tree**
 >
 > We built a mail app once with Uno Platform and asked: can everyone use it? By sight, by voice, or by agent.
 >

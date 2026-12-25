@@ -9,7 +9,7 @@ n8|It was not always this clever. Once, we asked for the Back button. It opened 
 n9|Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.
 n10|And because software is allowed to be fun, you can ask it to change its look.
 n11|This is an early preview, and we want to be honest about it. It runs on Linux, and a part of it in your browser. The mail is sample mail, and nothing is really sent. People who are blind have not tested it yet. That comes next. It installs like any dot net tool, with one command.
-n12|Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too.
+n12|Apps you can use with your eyes closed. And if your mom can use it by voice, an agent can use it too.
 s2|This is a mail app. And this is the same app, the way a screen reader gets it. Every box is a real control, with a real name. If it has no name, nobody can ask for it.
 s3a|This is Uno Chefs, an open source sample app. It looks great. Now look at it like a screen reader does. Red means: no name. Six of eleven controls had one.
 s3b|So we repaired it. Same look, same app. Now it is thirty five of thirty five. And an agent can just ask for the potatoes.
@@ -26,7 +26,7 @@ g7|And now an agent can go shopping. It asks for Add Croissant, by name. Then Ad
 g8|But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings.
 g9|You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear.
 g10|Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same.
-g11|New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it.
+g11|New app or old app, the words cost you one line each. Apps you can use with your eyes closed.
 k1|Telekinesis Voice is for people who cannot see the screen well, or not at all. So how do you use a computer without looking at it? Start with your fingers. Put them on the keyboard. Do you feel two small bumps? That is F, and J. Almost every keyboard has them.
 k2|Your thumb is already on the space bar. And that is the whole remote control. Three keys, and nothing to look for.
 k3|F and J together: talk. Hold them while you speak, then let go. Space and J, the right hand: yes. Space and F, the left hand: no. It also means stop, and go back. And all three, at any time: where am I, and what can I say?
@@ -34,7 +34,7 @@ k4|The first time you start it, the assistant takes you through it. First, its v
 k5|Then you try the keys, until your fingers know them. Nothing can go wrong here.
 k6|Then the microphone. Say something, and it tells you what it heard.
 k7|And then the most important question. Who should I be? There are five of them. But you can also bring your own. Make a folder, and put one picture in it. We made an avocado. The assistant brings its own face.
-k8|Three keys, one voice, and maybe an avocado. Build it once with Uno. Everyone can use it.
+k8|Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed.
 h1|Telekinesis Voice is an assistant for people who cannot see the screen well. You talk, and it uses your apps for you. How does it work? Most of the parts already existed. So let us look under the hood.
 h2|You talk, and Azure Speech turns it into text. Then comes a surprise. For simple sentences, no language model is needed. Plain C sharp rules know what to do, and they answer at once.
 h3|Everything else goes to a small language model on this computer. We call it through Microsoft Extensions A I. No Semantic Kernel, and no agent framework, because this model gets no tools. It only fills in a small form. What do you want, who is it about, and what should be written.
@@ -45,7 +45,7 @@ h7|Now the name you give a button in the markup travels. From Uno, to the access
 h8|We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours.
 h9|And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots.
 h10|The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person.
-h11|So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Build it once with Uno. Everyone can use it.
+h11|So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Apps you can use with your eyes closed.
 s9|This button has a picture, but no name. A screen reader just says: button. So we made a check for your build. One command. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.
 s10|This is the whole remote control. Three keys. You find F and J by the small bumps. Both together: talk. Space and J: yes. Space and F: no. And all three: where am I? No looking needed.
 s11|The assistant can be a cat. It can be a toast. But what if you want an avocado? Make a folder. Put one picture in it. The assistant brings its own face. And there it is.
@@ -66,10 +66,12 @@ m11|How does it find its way? This is all it gets. Names and places, no picture.
 m12|And here is a surprise. What helps your mom also helps an A I agent. It reads the same names, and writes the answer. But it may not press Confirm. That needs a person.
 m13|And in apps that we did not write? This is Uno Chefs. Six of eleven controls had a name. We repaired the markup. Now it is thirty five of thirty five, and it looks the same.
 m14|This is an early preview. It runs on Linux, and a part of it in your browser. We tested it ourselves. People who are blind have not tested it yet. That is the next step, and it matters more than any film.
-m15|You closed your eyes, and you answered your mom. Build it once with Uno. Everyone can use it.
+m15|You can open your eyes now. Not everyone can. So, let’s build apps for them, too.
+m16|Apps you can use with your eyes closed.
 c1|Close your eyes. Your mom just wrote to you. Now, answer her.
 c2|Many apps do not help you. This is a real screen reader, in a shop where the buttons have no names.
 c3|So this is Telekinesis Voice, made with Uno. Here everything has a name. So you can just ask.
 c4|It gets names and places, no picture. The same as a screen reader.
 c5|An A I agent can use those names, too. But it may not press Confirm. That needs a person.
-c6|Eyes closed, and you answered your mom.
+c6|You can open your eyes now. Not everyone can. So, let’s build apps for them, too.
+c7|Apps you can use with your eyes closed.

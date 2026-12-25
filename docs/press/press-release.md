@@ -4,7 +4,7 @@
 
 **One app, three ways in: Telekinesis Voice lets people and AI agents use the same Uno app through the same front door**
 
-*Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.*
+*Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.*
 
 [CITY, DATE] Telekinesis Voice, a new open project made with Uno Platform, shows that the work that makes an app usable
 for people with disabilities also makes it usable for AI agents, with no separate interface for either.

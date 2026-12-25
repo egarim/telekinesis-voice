@@ -1,6 +1,6 @@
 # One app, more places: Windows, macOS and the web
 
-"Everyone can use it" should not mean "everyone with Linux". Uno already runs in these places. What has to move is the
+"Apps you can use with your eyes closed" should not mean "only on Linux". Uno already runs in these places. What has to move is the
 part around it: the keys, the microphone, the floating window, and the program that reads the screen.
 
 ## Where it stands, December 25, 2026

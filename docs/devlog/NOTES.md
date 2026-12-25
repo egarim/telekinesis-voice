@@ -134,3 +134,4 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
   better. It still repeats a few texts in the assistant's part.
 - **Also here:** the agent is a ghost now, so nobody takes it for the assistant.
 - **Show:** `movie`, `contest`.
+- **New slogan:** "Apps you can use with your eyes closed." The film starts with "Close your eyes", so it had to end there.

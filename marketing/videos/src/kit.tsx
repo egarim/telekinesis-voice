@@ -6,7 +6,7 @@ import timeline from './timeline.json';
 export const FPS = 30;
 export const C = { bg: '#0d1530', panel: '#141f42', line: '#2b3a6b', text: '#f3f6ff', grey: '#a9b5da', blue: '#7fa4ff', green: '#a5e3a8', red: '#ff8d86', amber: '#ffc861', purple: '#c9b3ff' };
 export const SANS = 'Inter, "Noto Sans", sans-serif', MONO = '"Ubuntu Sans Mono", "DejaVu Sans Mono", monospace';
-export const TAGLINE = ['Build it once with Uno. Everyone can use it.', 'By sight, by voice, or by agent.'] as const;
+export const TAGLINE = ['Apps you can use with your eyes closed.', 'Made with Uno. By sight, by voice, or by agent.'] as const;
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 export const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
 export const usePop = (delay = 0) => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return spring({ frame: f - delay, fps, config: { damping: 16, stiffness: 160 } }); };
