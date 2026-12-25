@@ -35,7 +35,7 @@
 | More films, articles, posts | [press/](press/), `artifacts/films/` | Ready, not posted |
 
 **Only the owner can do these:** say yes to publishing, put the films at a public address, sign in with the Uno account,
-choose a licence, send the mails, and do the weekly check-ins.
+send the mails, and do the weekly check-ins.
 
 ## Short description
 
