@@ -13,7 +13,7 @@ XDG_RUNTIME_DIR="$BOX/run" GIO_USE_VFS=local timeout 120 dbus-run-session -- bas
 Xvfb :79 -screen 0 1920x1080x24 >/dev/null 2>&1 & x=$!
 export DISPLAY=:79 HOME="$BOX/home"; unset XAUTHORITY; sleep 1
 busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true
-cd "$APP" && { dotnet TelekinesisVoice.dll --no-azure --no-talk-keys --no-companion --theme=light >"$BOX/app.log" 2>&1 & a=$!; }
+cd "$APP" && { dotnet TelekinesisVoice.dll --no-setup --no-azure --no-talk-keys --no-companion --theme=light >"$BOX/app.log" 2>&1 & a=$!; }
 trap "kill $a $x 2>/dev/null" EXIT
 fails=0
 tk(){ $TELEKINESIS "$@" --app "Telekinesis Voice" --enable-actions 2>/dev/null; }

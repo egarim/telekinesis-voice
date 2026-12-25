@@ -1,6 +1,7 @@
 # From 6 of 11 to 35 of 35: making an existing app usable by everyone
 
-*Practical article. About 700 words. Pictures: `docs/media/chefs-before.png`, `docs/media/chefs-after.png`.*
+*Practical article. About 900 words. Pictures: `docs/media/chefs-before.png`, `docs/media/chefs-after.png`,
+`docs/media/names.webp`.*
 
 Our own app was easy to make accessible. We wrote it days ago. The interesting question is what to do with the app you
 already have, with five hundred controls and no time.
@@ -81,6 +82,26 @@ search this way. The home page looks the same as before.
 Four recipes appear twice on the home page with the same name, so asking for one is a guess. One recipe picture still has
 no name. And we did not go through it with the Tab key or with a real screen reader yet. "35 of 35" says that everything
 has a name. Whether they are good names is a question for people.
+
+## If the app is new, start with the check
+
+An old app needs a repair. A new one needs a rule. We made a small bakery app the usual way: a search icon, a cart icon,
+and a "+" on every bread. Then we added the check, as a package:
+
+```bash
+dotnet add package Telekinesis.AccessCheck --prerelease   # once it is on NuGet; until then see examples/README.md
+dotnet build
+```
+
+Three warnings. On the running page that was 8 buttons, and 8 without a name, because the "+" repeats. With one attribute
+each, an agent can order a croissant by name. Then we turned the warning into an error, so the next button without a name
+stops the build:
+
+```xml
+<WarningsAsErrors>$(WarningsAsErrors);ACCESS001;ACCESS002</WarningsAsErrors>
+```
+
+The bakery is in [`examples`](../../examples/README.md).
 
 ## Do it to your app
 

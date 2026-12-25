@@ -14,6 +14,7 @@ internal static class Explorer
     /// <summary>Null when the file is on screen; otherwise what went wrong, in words.</summary>
     public static async Task<string?> ShowAsync(string path, bool dark, CancellationToken stop = default)
     {
+        if (OperatingSystem.IsBrowser()) return $"{Path.GetFileName(path)} is saved, but a web page cannot open the file explorer. On a computer I would show it to you there.";
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
         limit.CancelAfter(TimeSpan.FromSeconds(40));
         var typed = PathTarget.Short(path, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));

@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "TelekinesisVoice",
+  "display": "standalone",
+  "name": "TelekinesisVoice",
+  "short_name": "TelekinesisVoice",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

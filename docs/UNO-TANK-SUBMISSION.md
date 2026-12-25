@@ -1,6 +1,6 @@
 # UNO TANK 2027: everything to send
 
-**Entry:** Telekinesis Voice. *Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.*
+**Entry:** Telekinesis Voice. *Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.*
 **Entrant:** Joche Ojeda. Team: one person so far (up to four are allowed, each on one team only).
 **State:** nothing has been sent. **Rules read again on December 25, 2026** at the
 [official page](https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/).
@@ -28,7 +28,7 @@
 | Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
-| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.7 seconds) | Ready, needs a public link |
+| Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (89 seconds) | Ready, needs a public link |
 | Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
@@ -39,7 +39,8 @@ choose a licence, send the mails, and do the weekly check-ins.
 
 ## Short description
 
-> Telekinesis Voice is a mail app, a file explorer and a small animated assistant, all made with Uno Platform. You can
+> Telekinesis Voice is for people who cannot see the screen well, or not at all, or who cannot use a mouse. It is a mail
+> app, a file explorer and a small animated assistant, all made with Uno Platform. You can
 > click them. You can hold two keys and talk to them. Or an agent can use them. All three go through the same front door:
 > the accessibility tree that Uno publishes, the one screen readers use. There is no private route for the agent.
 >
@@ -48,8 +49,12 @@ choose a licence, send the mails, and do the weekly check-ins.
 > 35 do. Sending a message always needs a yes from a person, and an agent that tries to press the button itself is
 > refused.
 >
-> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. It runs
-> on Linux with X11 and works with sample mail. It has not been tested with screen reader users yet.
+> On Linux, Uno publishes that tree through a backend we contributed to Uno Platform earlier (pull request 24381).
+>
+> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. The
+> whole assistant runs on Linux with X11. The mail app and its X-ray also run in a browser, from the same code. It works
+> with sample mail. We tried it with the Orca screen reader ourselves; people who are
+> blind have not tested it yet.
 >
 > AI tools: see the list below.
 
@@ -61,9 +66,10 @@ choose a licence, send the mails, and do the weekly check-ins.
 | ChatGPT | The first concept, documents and mock-up |
 | Uno Platform docs MCP | Rules and documentation of Uno, while building |
 | Azure AI Speech | In the app: speech to text, and the assistant's voice. In the films: the person and the narrator |
+| Microsoft.Extensions.AI and OllamaSharp | In the app, optional: the code that talks to the local model |
 | Ollama with a local model | In the app, optional: less usual phrases. Compared: Granite 4 3B, Qwen 2.5 3B, Qwen 3.5 2B and 4B, Llama 3.2 3B |
 
-Not AI: Remotion and FFmpeg for the films. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
+Not AI: Remotion and FFmpeg for the films, eSpeak NG for the voice of the screen reader. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
 For the comparison only: Qwen 2.5 3B has a research licence, so the app does not come with it or suggest it.
 
 ## Mails, ready to send
@@ -112,7 +118,8 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 > Every screen so far:
 > https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
 >
-> New since Step 1: the assistant that floats on the desktop, the X-ray, the file explorer, and an install as a .NET tool.
+> New since Step 1: the assistant that floats on the desktop, the setup, the X-ray, the window that shows what happens
+> under the hood, the file explorer, an install as a .NET tool, and the mail app with its X-ray in a browser.
 >
 > Thank you, Joche Ojeda
 
@@ -120,7 +127,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 
 > **Subject:** [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL
 >
-> The app in 87 seconds: FILM_LINK
+> The app in 89 seconds: FILM_LINK
 > Build and install: https://github.com/egarim/telekinesis-voice
 >
 > The voices in the film are computer voices, the waiting time is cut, and nothing is sped up.
@@ -134,7 +141,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 >
 > Build: https://github.com/egarim/telekinesis-voice
 > All screens: https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
-> Film, 87 seconds: FILM_LINK
+> Film, 89 seconds: FILM_LINK
 >
 > SHORT DESCRIPTION AND THE LIST OF AI TOOLS, FROM ABOVE
 >
@@ -154,7 +161,7 @@ The page does not say which step number the final mail should carry. Ask in the 
 
 ## Where we are weak, and what would help most
 
-- **Use of Uno Platform** is judged on cross-platform reach, and we show Linux only. One more platform, even just the
-  explorer and the mail app without the assistant, would count.
+- **Use of Uno Platform** is judged on cross-platform reach. We have Linux and, since December 25, the web. Windows and
+  macOS are planned with dates in [PLATFORMS.md](PLATFORMS.md).
 - **Uno App MCP and Studio** are not used yet. They need the owner's sign-in.
-- **Nobody with a screen reader has tried it.** One honest session is worth more than any film here.
+- **Nobody who is blind has tried it.** We ran Orca ourselves, once, and repaired what we heard. One honest session is worth more than any film here.

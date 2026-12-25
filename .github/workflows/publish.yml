@@ -1,0 +1,77 @@
+# Publish the `telekinesis-voice` tool to nuget.org. Started by hand only: Actions, "Publish to NuGet", Run workflow.
+#
+# No API key is stored anywhere. nuget.org trusts this file (Trusted Publishing). Once, on nuget.org, under your name,
+# Trusted Publishing: owner egarim, repository telekinesis-voice, workflow publish.yml, environment nuget. Then, in this
+# repository's settings, a variable NUGET_USER with your nuget.org user name.
+#
+# A version that is on nuget.org already is skipped, so raise <Version> in src/TelekinesisVoice.Tool first.
+name: Publish to NuGet
+
+on:
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Publish for real (off = only build and test the package)
+        type: boolean
+        default: false
+      engine:
+        description: Branch, tag or commit of egarim/telekinesis to put inside
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: telekinesis-voice
+      - uses: actions/checkout@v4
+        with:
+          repository: egarim/telekinesis
+          ref: ${{ inputs.engine }}
+          path: telekinesis
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project src/TelekinesisVoice.Conformance -- .
+        working-directory: telekinesis-voice
+      - run: tools/pack-tool.sh
+        working-directory: telekinesis-voice
+      - name: Install it in an empty place and start it
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' telekinesis-voice/src/TelekinesisVoice.Tool/TelekinesisVoice.Tool.csproj)
+          dotnet tool install TelekinesisVoice --version "$version" --source "$PWD/telekinesis-voice/artifacts/tool" --tool-path "$RUNNER_TEMP/tool"
+          said=$("$RUNNER_TEMP/tool/telekinesis-voice" --version); echo "$said"; [[ "$said" == *"$version"* ]]
+          "$RUNNER_TEMP/tool/telekinesis-voice" engine --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: telekinesis-voice/artifacts/tool/*.nupkg
+          if-no-files-found: error
+
+  push:
+    needs: pack
+    if: inputs.push && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "*.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

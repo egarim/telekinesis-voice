@@ -7,7 +7,8 @@ public enum KeyGesture { None, TalkStart, TalkStop, TalkCancel, Yes, No, Where }
 /// <summary>
 /// The only physical controls: three keys a hand finds without looking. F and J have bumps, the thumb rests on Space.
 /// Always two or more, held together with nothing else down, for a moment: typing never triggers one, and each key
-/// alone keeps its normal job. F+J talks, Space with the right hand is yes, with the left is no, all three is "where am I".
+/// alone keeps its normal job. F+J talks, Space with the right hand is yes, with the left is no. All three is always
+/// "where am I", also in the middle of talking: then what was being said is thrown away.
 /// </summary>
 public sealed class KeyGestures
 {
@@ -24,7 +25,7 @@ public sealed class KeyGestures
     {
         if (Talking)
         {
-            if (down.HasFlag(TalkKey.Space)) { End(); return KeyGesture.TalkCancel; }
+            if (down.HasFlag(TalkKey.Space)) { End(); return KeyGesture.Where; }
             if (down != (TalkKey.F | TalkKey.J) || now - _since >= Longest) { End(); return KeyGesture.TalkStop; }
             return KeyGesture.None;
         }

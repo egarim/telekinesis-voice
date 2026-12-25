@@ -15,12 +15,12 @@ public sealed partial class MascotSheet : Page
         var grid = new Grid { Padding = new Thickness(24), ColumnSpacing = 16, RowSpacing = 16 };
         var all = Environment.GetCommandLineArgs().Contains("--all");
         var cards = all
-            ? new[] { AssistantMood.Idle, AssistantMood.Happy }.SelectMany(m => Enum.GetValues<MascotKind>().Select(k => (Mood: m, Kind: k, Name: k.ToString()))).ToList()
-            : Enum.GetValues<AssistantMood>().Select(m => (Mood: m, Kind: MascotKind.Caret, Name: m.ToString())).ToList();
+            ? new[] { AssistantMood.Idle, AssistantMood.Happy }.SelectMany(m => MascotLook.BuiltIn.Select(k => (Mood: m, Look: k, k.Name))).ToList()
+            : Enum.GetValues<AssistantMood>().Select(m => (Mood: m, Look: MascotLook.BuiltIn[0], Name: m.ToString())).ToList();
         var across = all ? 5 : 4;
         for (var c = 0; c < across; c++) grid.ColumnDefinitions.Add(new ColumnDefinition());
         for (var r = 0; r < 2; r++) grid.RowDefinitions.Add(new RowDefinition());
-        foreach (var ((mood, kind, name), i) in cards.Select((c, i) => (c, i)))
+        foreach (var ((mood, look, name), i) in cards.Select((c, i) => (c, i)))
         {
             var card = new Border
             {
@@ -30,7 +30,7 @@ public sealed partial class MascotSheet : Page
                     Spacing = 14, VerticalAlignment = VerticalAlignment.Center,
                     Children =
                     {
-                        new Mascot { Mood = mood, Kind = kind, Height = 240 },
+                        new Mascot { Mood = mood, Look = look, Height = 240 },
                         new TextBlock { Text = name, FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center, Foreground = (Brush)stages["StageInkBrush"] },
                     },
                 },

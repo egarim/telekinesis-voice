@@ -87,7 +87,8 @@
     </VisualStateManager.VisualStateGroups>
 
     <!-- The message list: always there, so the person never loses their place. -->
-    <Border x:Name="InboxPanel" Style="{StaticResource Pane}" Padding="16,18" AutomationProperties.Name="Inbox">
+    <!-- No name for the pane: a screen reader reads every loose text in a pane with a name. The list in it has one. -->
+    <Border x:Name="InboxPanel" Style="{StaticResource Pane}" Padding="16,18">
       <Grid RowSpacing="14">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
@@ -107,10 +108,16 @@
               <Button x:Name="ShowAllButton" Content="Show all" Click="OnShowAll" Style="{StaticResource TextButtonStyle}" Padding="6,0" Margin="0,-6" Height="28" MinHeight="0" MinWidth="0" FontSize="13" AutomationProperties.AutomationId="ShowAllButton" AutomationProperties.Name="Show all messages" />
             </StackPanel>
           </StackPanel>
-          <Button x:Name="ThemeButton" Grid.Column="1" Click="OnTheme" Style="{StaticResource IconButtonStyle}" VerticalAlignment="Top"
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+          <Button x:Name="SetupButton" Click="OnSetup" Style="{StaticResource IconButtonStyle}"
+                  AutomationProperties.AutomationId="SetupButton" AutomationProperties.Name="Setup: voice, keys and look">
+            <FontIcon Glyph="&#xE713;" FontSize="18" />
+          </Button>
+          <Button x:Name="ThemeButton" Click="OnTheme" Style="{StaticResource IconButtonStyle}"
                   AutomationProperties.AutomationId="ThemeButton" AutomationProperties.Name="Switch between light and dark">
             <FontIcon x:Name="ThemeIcon" Glyph="&#xE708;" FontSize="18" />
           </Button>
+          </StackPanel>
         </Grid>
         <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="Search sender or subject" KeyDown="OnSearchKey" TextChanged="OnSearchTyped"
                  AutomationProperties.AutomationId="SearchBox" AutomationProperties.Name="Search messages" TabIndex="1" />
@@ -275,6 +282,7 @@
                 <TextBlock Text="Activity" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.HeadingLevel="Level3" />
                 <ItemsControl x:Name="LogList" ItemTemplate="{StaticResource ActivityRow}" AutomationProperties.AutomationId="ActionLog" AutomationProperties.Name="Action log" />
               </StackPanel>
+              <Button x:Name="HoodButton" Content="Look under the hood" Click="OnHood" Style="{StaticResource TextButtonStyle}" Padding="0" AutomationProperties.AutomationId="HoodButton" />
               <TextBlock x:Name="ProviderText" Style="{StaticResource Quiet}" FontSize="12" TextWrapping="Wrap" AutomationProperties.AutomationId="ProviderText" />
             </StackPanel>
           </ScrollViewer>

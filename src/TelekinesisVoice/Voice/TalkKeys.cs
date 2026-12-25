@@ -16,18 +16,20 @@ internal sealed class TalkKeys : IDisposable
 {
     private const int KeyF = 41, KeyJ = 44, KeySpace = 65, KeyEscape = 9; // X11 key codes: evdev position + 8
     private readonly Action<KeyGesture> _gesture;
+    private readonly Action<TalkKey> _held;
     private volatile bool _quit;
 
-    private TalkKeys(Action<KeyGesture> gesture) => _gesture = gesture;
+    private TalkKeys(Action<KeyGesture> gesture, Action<TalkKey> held) { _gesture = gesture; _held = held; }
 
     /// <summary>Null where there is no X display; Ctrl+Space and the buttons still work there. Calls back on its own thread.</summary>
-    public static TalkKeys? Watch(Action<KeyGesture> gesture)
+    /// <param name="held">Which of the three are down, whenever that changes; the setup lights them up.</param>
+    public static TalkKeys? Watch(Action<KeyGesture> gesture, Action<TalkKey> held)
     {
         if (!OperatingSystem.IsLinux() || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DISPLAY"))) return null;
         IntPtr display;
         try { display = XOpenDisplay(null); } catch (DllNotFoundException) { return null; }
         if (display == IntPtr.Zero) return null;
-        var keys = new TalkKeys(gesture);
+        var keys = new TalkKeys(gesture, held);
         new Thread(() => keys.Loop(display)) { IsBackground = true, Name = "talk keys" }.Start();
         return keys;
     }
@@ -41,12 +43,14 @@ internal sealed class TalkKeys : IDisposable
         var map = new byte[32];
         var clock = Stopwatch.StartNew();
         var grabbed = false;
+        var before = TalkKey.None;
         while (!_quit)
         {
             Thread.Sleep(20);
             XQueryKeymap(display, map);
             if (grabbed) XSync(display, 1); // drop the key events the grab sent here, unread
             var down = (Down(map, KeyF) ? TalkKey.F : 0) | (Down(map, KeyJ) ? TalkKey.J : 0) | (Down(map, KeySpace) ? TalkKey.Space : 0);
+            if (down != before) _held(before = down);
             var count = 0;
             foreach (var b in map) count += BitOperations.PopCount(b);
             var gesture = gestures.Update(down, count == BitOperations.PopCount((uint)down), clock.Elapsed);

@@ -7,15 +7,25 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 
 | Day | Film | Where | Words |
 | --- | --- | --- | --- |
+| 1 | `movie` | YouTube, LinkedIn, the top of the repository | Close your eyes. Your mom just wrote to you. Now, answer her. |
 | 1 | `short-mom` | all | Answer Mom. No mouse needed. "Tell her I will be there at one, and I will bring the dessert." |
 | 2 | `long` + article 1 | YouTube, blog, LinkedIn | If your mom can use it by voice, an agent can use it too. |
 | 3 | `short-xray` | all | This is what your app looks like without the picture. If it has no name, nobody can ask for it. |
 | 5 | `short-chefs` + article 3 | all, LinkedIn | We X-rayed a beautiful app. 6 of 11, then 35 of 35. Same look, only markup changed. |
 | 7 | `short-no` + article 2 | all, r/dotnet | We let an agent use our mail. It got told no. |
 | 8 | `short-potatoes` | all | We asked for "Back". We got potatoes. A true bug, replayed for the camera. |
-| 10 | `short-photo` | all | "Save the photo and show it to me." Two apps, no shared code, one sentence. |
-| 11 | `short-looks` | all | Be the cat. (It did.) |
-| 12 | `short-install` | all | One command to try it. |
+| 9 | `short-names` | all | This button has no name. So nobody can ask for it. |
+| 10 | `names` | YouTube, r/dotnet | Names, please: a check for a new Uno app, and for one you already have. |
+| 11 | `short-photo` | all | "Save the photo and show it to me." Two apps, no shared code, one sentence. |
+| 12 | `short-keys` | all | Three keys. No looking. |
+| 13 | `keys` | YouTube | From install to "hello": the keys, the voice, and your own mascot. |
+| 14 | `short-looks` | all | Be the cat. (It did.) |
+| 15 | `short-own` | all | What if you want an avocado? |
+| 17 | `short-hood` | all, r/dotnet | What happens between "tell her" and the button. |
+| 18 | `built` + article 2 | YouTube, LinkedIn | How it is built: Uno, our pull request, Telekinesis, Microsoft.Extensions.AI. |
+| 20 | `short-install` | all | One command to try it. |
+
+`long-camera` has an empty space for a camera. `long-own-voice` has no narrator, to speak over.
 
 ## Launch post, X / Bluesky / Mastodon
 
@@ -40,7 +50,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > It is a preview for Linux, with sample mail, and we still have to test it with screen reader users. If you are one and
 > would like to tell us what is wrong with it, please write.
 >
-> Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.
+> Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.
 
 ## r/dotnet
 
@@ -49,17 +59,42 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > Write-up of what worked and what broke: collapsed panels whose buttons still work, a list that says "done" and does
 > nothing, and a "Back" that opened Hasselback Potatoes. Includes a checker you can run on your own desktop app on Linux.
 
+## YouTube, the movie
+
+> **Close your eyes and answer your mom: apps for people who cannot see the screen**
+>
+> At least 2.2 billion people live with a vision impairment (World Health Organization). Many people who are blind use a
+> screen reader, and in many apps it can only say: "push button". This film shows the problem, a repair of one line, and
+> Telekinesis Voice, an assistant made with Uno Platform that you can just ask.
+>
+> 0:00 Close your eyes  
+> 0:16 What a screen reader says  
+> 0:42 The repair  
+> 1:06 Telekinesis Voice  
+> 1:29 Answering Mom  
+> 2:18 How it finds its way  
+> 2:25 By agent  
+> 2:37 Somebody else’s app  
+> 2:49 What comes next
+>
+> The words of the screen reader are the real words of Orca in our example app; the voice is eSpeak NG. The other voices are
+> computer voices too. Waiting time is cut, nothing is sped up. Sample mail, nothing is really sent. An early preview for
+> Linux, not yet tested by people who are blind. Uno Chefs is a sample by Uno Platform (Apache 2.0). This project is not
+> endorsed by Uno Platform.
+>
+> Code: https://github.com/egarim/telekinesis-voice
+
 ## YouTube, the long film
 
-> **One app, everyone can use it: Uno, voice and agents through the accessibility tree**
+> **Apps you can use with your eyes closed: Uno, voice and agents through the accessibility tree**
 >
 > We built a mail app once with Uno Platform and asked: can everyone use it? By sight, by voice, or by agent.
 >
 > 0:00 Who is your app for?  
-> 0:14 Answering Mom  
-> 0:57 The X-ray  
+> 0:18 Answering Mom  
+> 0:58 The X-ray  
 > 1:11 One line in Uno  
-> 1:21 By agent  
+> 1:22 By agent  
 > 1:38 Somebody else’s app  
 > 1:55 The repair  
 > 2:06 Same app, same look  
@@ -68,7 +103,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > 2:54 Allowed to be fun  
 > 3:25 Try it
 >
-> The preview runs on Linux with X11 and uses sample mail. Nothing is really sent. Not yet tested with a screen reader.
+> The preview runs on Linux with X11 and uses sample mail. Nothing is really sent. Not yet tested by people who are blind.
 > Computer voices. Waiting time is cut, nothing is sped up. The potato bug is replayed for the camera; it is fixed.
 > Uno Chefs is an open source sample by Uno Platform (Apache 2.0). This project is not endorsed by Uno Platform.
 >
@@ -81,3 +116,8 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 - **X-ray:** the same window, dark. Every button, box and row is an outline with its name in it.
 - **Chefs before:** a recipe page seen by the X-ray. Most outlines are red and say "no name".
 - **Chefs after:** the same page. All outlines are blue, and each has the name of a recipe, a category or a person.
+- **Bakery:** a small shop with six breads. In the X-ray before the repair, all eight buttons are red and say "no name".
+  After it they are blue and say Search, Cart, Add Croissant and so on.
+- **Setup:** a keyboard row with F, J and Space in yellow, and a list of what each pair means.
+- **Under the hood:** a dark window beside the mail. At the top, five lines from "Heard" to "Said". Below, the
+  accessibility tree as text, with new lines marked in green.
