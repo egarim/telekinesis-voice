@@ -1,128 +1,160 @@
-# UNO TANK 2027 — Submission dossier
+# UNO TANK 2027: everything to send
 
-**Entry:** Telekinesis Voice — One application. Three ways to interact.  
-**Entrant:** Jose Manuel Ojeda (Joche Ojeda); team members: TBD (maximum four people, each on only one team).  
-**Uno account email:** supply privately at submission time; do not commit it.  
-**Repository:** https://github.com/egarim/telekinesis-voice  
-**Status:** design + reference simulation; no official entry yet. No emails sent.  
-**New work date:** December 22, 2026. Existing Telekinesis/Medium/bridge must be versioned, credited and eligibility confirmed.  
-**Official source:** https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/ (checked Dec 22, 2026).
+**Entry:** Telekinesis Voice. *Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.*
+**Entrant:** Joche Ojeda. Team: one person so far (up to four are allowed, each on one team only).
+**State:** nothing has been sent. **Rules read again on December 25, 2026** at the
+[official page](https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/).
 
-## Minimum credible demo (P0 — release gate)
+## The rules, short
 
-UNO does not prescribe a feature count or production readiness. It evaluates working execution/design alongside the idea, Uno usage and momentum. Aim for a small integrated vertical slice, not a framework suite.
+- A **new** app, started after the launch, built with Uno Platform, using Uno Platform Studio **or** Uno Platform MCPs.
+  Open source libraries are allowed.
+- Mail to `info@platform.uno`, subject `[UNO TANK] Step 1 – your@email.com` (change the number). **Links only, no
+  attachments.** Each step takes them up to two business days.
+- Ladder: Step 1 qualify, Step 2 collage of every screen, Step 3 a film of the app only, up to 90 seconds, voice-over
+  allowed. After Step 3 a weekly check-in, by call or a short film.
+- With your own agent and the Uno MCPs: a screenshot of the first screen extends the free MCP trial through February
+  2027, and "jump into the ladder at Step 2".
+- **January 15**: last sensible day to join. **January 20, 11:59 pm ET**: final. **January 22**: five finalists.
+  **January 27**: two minutes live at UNOCONF, and the audience votes.
+- Judged equally on: use of Uno Platform, the idea, execution and design, momentum over the weekly check-ins.
+- What you build stays yours.
 
-**One actual Uno app, three screens:** Inbox, message detail, reply draft, plus an accessible overlay/assistant panel. Synthetic local inbox; no live account, SMTP, backend or database server. One script:
-1. Press configured shortcut; audible and visible listening indicator. Voice: "Open the latest message from Javier."
-2. Assistant uses current semantic context, reads message and announces content. Show UI updating.
-3. Voice: "Reply that I will attend." App prepares draft, announces recipient/content. Confirm or say "Save as draft" instead.
-4. Verify persist/readback of the draft and no simulated send; show bounded action log. Demonstrate equivalent visual control and a structured agent action reaching the same command handler.
+## What is ready
 
-A real Uno screen and working audio/navigation/readback are required for our internal minimum. A simulator, concept HTML or a screenshot alone does not demonstrate end-to-end execution. If real Linux AT-SPI is not ready, use verified in-app semantic model and separately demonstrate standard screen-reader behavior on a supported target; explicitly disclose limits and do not call it full Linux accessibility. No need to ship an installer or six platform builds for the competition; polished running Linux build, plus an optional verified second target, is enough for our demo strategy. No real email sent. Use actual STT and TTS, optional deterministic command parsing for guided navigation; LLM planner is preferred for one bounded request, not a prerequisite to basic voice navigation. Only claim agent integration demonstrated if verified.
+| Needed | Where | State |
+| --- | --- | --- |
+| First screen | `docs/media/first-screen.png` | Ready |
+| Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
+| Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
+| Collage of every screen | `docs/media/collage.png` | Ready |
+| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.7 seconds) | Ready, needs a public link |
+| Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
+| Short description with every AI tool | Below | Ready |
+| Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
+| More films, articles, posts | [press/](press/), `artifacts/films/` | Ready, not posted |
 
-**Stretch only:** Calendar event, Documents, existing external Linux app, Outlook Web, separate SDK packaging, cross-platform assistant automation, local providers, prerecorded voice packs and full accessibility audit. Do not delay the working video for any stretch feature.
+**Only the owner can do these:** say yes to publishing, put the films at a public address, sign in with the Uno account,
+choose a licence, send the mails, and do the weekly check-ins.
 
-## Ladder tracker
+## Short description
 
-| Stage | Official requirement (summary) | Target | Status |
-|---|---|---|---|
-| Initial eligibility | New app using Uno Studio or Uno MCPs; confirm existing-library reuse | Dec 22–24 | Clarification draft ready; no reply |
-| Step 1 / own-agent route | Link a public working build/repo or link to real screenshot plus Uno code proof; own-agent MCP route: first actual screen screenshot (trial extension through Feb 2027) | Dec 24–27 | BLOCKED: actual Uno screen + account email |
-| Step 2 | Collage comprising screens built to date | Dec 30–Jan 3 | BLOCKED: native screens |
-| Step 3 | App-only recording up to 90 seconds, optional voiceover | Jan 6–10 | BLOCKED: actual demo |
-| Weekly | Short call or async video check-ins for progress and eligible credit top-ups | Weekly after Step 3 | Not started |
-| Final | Current public build link, updated complete screen collage, ≤90s app video, short app description including every AI tool used | Jan 19 internal | Draft only |
-| Finalist | Tech check, optional backup recording, two-minute live pitch | Jan 22–27 | Conditional on selection |
+> Telekinesis Voice is a mail app, a file explorer and a small animated assistant, all made with Uno Platform. You can
+> click them. You can hold two keys and talk to them. Or an agent can use them. All three go through the same front door:
+> the accessibility tree that Uno publishes, the one screen readers use. There is no private route for the agent.
+>
+> Say "show me what you see" and an X-ray shows that tree on top of the app, with everything that has no name in red. We
+> used it on Uno Chefs too: 6 of 11 controls on its home page had a name, and after a repair in the markup alone, 35 of
+> 35 do. Sending a message always needs a yes from a person, and an agent that tries to press the button itself is
+> refused.
+>
+> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. It runs
+> on Linux with X11 and works with sample mail. It has not been tested with screen reader users yet.
+>
+> AI tools: see the list below.
 
-Official deadline Jan 20, 2027 11:59 PM ET; Jan 15 suggested latest entry start because stages take at least five days. Send links only to info@platform.uno, not attachments. Subject format: [UNO TANK] Step N – YOUR_UNO_ACCOUNT_EMAIL. Allow roughly two business days for responses, holiday delays possible. Credit limits and trial eligibility depend on organizer policy; not claimed as received.
+## Every AI tool used
 
-## Evidence inventory (fill with actual URLs before sending)
+| Tool | For what |
+| --- | --- |
+| Claude Code, with Claude Opus models | Code, tests, texts, editing of the films |
+| ChatGPT | The first concept, documents and mock-up |
+| Uno Platform docs MCP | Rules and documentation of Uno, while building |
+| Azure AI Speech | In the app: speech to text, and the assistant's voice. In the films: the person and the narrator |
+| Ollama with a local model | In the app, optional: less usual phrases. Compared: Granite 4 3B, Qwen 2.5 3B, Qwen 3.5 2B and 4B, Llama 3.2 3B |
 
-| Item | Link/evidence | Readiness |
-|---|---|---|
-| Repository | https://github.com/egarim/telekinesis-voice | Product design, not yet working Uno build |
-| First actual Uno screen | TBD | Missing |
-| Uno.Sdk project/XAML evidence at pinned commit | TBD | Missing |
-| Uno MCP usage proof (sanitized logs/screen, date/commit) | TBD | Missing |
-| Native desktop build instructions/version/optional release | TBD | Missing |
-| Screen collage (all current native screens) | TBD | Missing |
-| App-only demo video (≤90s, captions) | TBD | Missing |
-| Test record and limitations | tests/experiment-results.json (synthetic baseline only); live run TBD | Partial |
-| AI-tool ledger | ChatGPT used for initial product design, mock interface and simulator; list actual later tools and models below | Partial |
-| Eligibility reply and license audit | TBD (no contact or approval yet) | Missing |
-| Short description | Draft below; revise to factual shipped features | Draft |
+Not AI: Remotion and FFmpeg for the films. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
+For the comparison only: Qwen 2.5 3B has a research licence, so the app does not come with it or suggest it.
 
-Do not put credentials, user accounts, API keys, private mail, or raw voice recordings in public files. Keep the Uno account email private. Before submission verify links are reachable by judges and videos play; record actual duration. Review promotion permissions and team eligibility. User approves sending; no auto-submission.
+## Mails, ready to send
 
-## Short entry description (draft v0.1; revise after live verification)
+Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 
-Telekinesis Voice explores an accessibility-first desktop assistant and semantic application model with Uno Platform. It describes views, objects, navigation, actions and permissions once, so visual controls, spoken contextual menus and AI agents can interact with the same application commands. Our intended first demo is a voice-driven synthetic email workflow using a standard keyboard, speech feedback and verified draft creation. It complements screen readers rather than replacing them. The independent semantic core is designed to support deterministic commands and optional AI reasoning. We will disclose the existing Telekinesis accessibility engine and any other reused code and report verified platform support and limitations.
+### 0. A question about the rules
 
-AI tools used so far: ChatGPT (concept, research, documentation, HTML mockup and reference simulation). Planned but not yet used: Uno Platform MCPs and a coding agent selected for implementation; Azure Speech for the product, and optional local/cloud LLM; update actual names/versions and roles before final submission.
+> **Subject:** [UNO TANK] Question about a library, Telekinesis Voice
+>
+> Hello Uno team,
+>
+> I am building Telekinesis Voice for UNO TANK: a mail app, a file explorer and a voice assistant, all new and made with
+> Uno Platform since December 22, 2026, with my own AI agent and the Uno MCPs.
+>
+> The assistant uses Telekinesis, an open source engine I wrote earlier (AGPL-3.0 or commercial), as a separate library.
+> Is that fine under "you can use open-source libraries"? And may the apps and the assistant be one entry?
+>
+> I also repaired accessibility names in a copy of your Uno Chefs sample to show the tools. I would be happy to offer
+> that as a pull request, if you want it.
+>
+> Code: https://github.com/egarim/telekinesis-voice
+>
+> Thank you, Joche Ojeda
 
-## Email drafts — not sent
+### 1. Step 1
 
-### Eligibility query (can send before Step 1)
-To: info@platform.uno
-Subject: [UNO TANK] Eligibility question — Telekinesis Voice
+> **Subject:** [UNO TANK] Step 1 – YOUR_UNO_ACCOUNT_EMAIL
+>
+> Hello Uno team,
+>
+> This is the first screen of Telekinesis Voice, built with Uno Platform MCPs and my own agent, Claude Code:
+> https://github.com/egarim/telekinesis-voice/blob/main/docs/media/first-screen.png
+>
+> The project file: https://github.com/egarim/telekinesis-voice/blob/main/src/TelekinesisVoice/TelekinesisVoice.csproj
+> The calls to the Uno docs MCP: https://github.com/egarim/telekinesis-voice/blob/main/docs/proof/uno-docs-mcp-calls.jsonl
+>
+> My Uno Platform account is YOUR_UNO_ACCOUNT_EMAIL. Could you extend the MCP trial? I will continue with Step 2.
+>
+> Thank you, Joche Ojeda
 
-Hello Uno team,
+### 2. Step 2
 
-I am developing Telekinesis Voice, a new Uno application and semantic voice navigation framework started December 22, 2026. It will use Uno MCPs and may use my pre-existing open-source/dual-licensed Telekinesis engine and accessibility bridge as separately versioned dependencies. The assistant, semantic application model, and reference application are new.
+> **Subject:** [UNO TANK] Step 2 – YOUR_UNO_ACCOUNT_EMAIL
+>
+> Every screen so far:
+> https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
+>
+> New since Step 1: the assistant that floats on the desktop, the X-ray, the file explorer, and an install as a .NET tool.
+>
+> Thank you, Joche Ojeda
 
-Could you confirm whether this reuse and one integrated app submission align with the rules? We plan to disclose all dependencies and AI tools.
+### 3. Step 3
 
-Repository: https://github.com/egarim/telekinesis-voice
+> **Subject:** [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL
+>
+> The app in 87 seconds: FILM_LINK
+> Build and install: https://github.com/egarim/telekinesis-voice
+>
+> The voices in the film are computer voices, the waiting time is cut, and nothing is sped up.
+> I would like to enter, and to send a short film every week.
+>
+> Thank you, Joche Ojeda
 
-Thank you,
-Joche Ojeda
+### 4. Final, by January 19
 
-### Step 1 (after actual first screen)
-Subject: [UNO TANK] Step 1 – YOUR_UNO_ACCOUNT_EMAIL
-To: info@platform.uno
+> **Subject:** [UNO TANK] Final submission – YOUR_UNO_ACCOUNT_EMAIL
+>
+> Build: https://github.com/egarim/telekinesis-voice
+> All screens: https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
+> Film, 87 seconds: FILM_LINK
+>
+> SHORT DESCRIPTION AND THE LIST OF AI TOOLS, FROM ABOVE
+>
+> Thank you, Joche Ojeda
 
-Hello Uno team,
-Here is the first actual Uno screen of Telekinesis Voice, built using Uno MCPs: [SCREEN LINK]. Uno project proof: [PINNED PROJECT LINK]. Repository/build: [WORKING BUILD LINK]. My Uno account email is [EMAIL]. I am using my own AI coding agent with Uno MCPs; please confirm the trial extension and next step. Thank you, Joche Ojeda.
+The page does not say which step number the final mail should carry. Ask in the weekly check-in.
 
-### Step 2
-Subject: [UNO TANK] Step 2 – YOUR_UNO_ACCOUNT_EMAIL
-To: info@platform.uno
+## Plan
 
-Here is our current native screen collage: [COLLAGE LINK]. Progress since Step 1: [VERIFIED CHANGES]. Current build: [LINK]. Thank you, Joche Ojeda.
+| When | What |
+| --- | --- |
+| Dec 25 to 27 | Owner looks at everything. Push, publish the package, send 0 and 1 |
+| Dec 28 to Jan 2 | Step 2, then Step 3. Post the first films |
+| Each week in January | Check-in with one new thing: screen reader test, Windows, a real microphone film |
+| By Jan 19 | New collage and film if the app changed, final mail |
+| Jan 22 to 27 | If chosen: tech check, backup film, pitch |
 
-### Step 3
-Subject: [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL
-To: info@platform.uno
+## Where we are weak, and what would help most
 
-Here is our app-only video ([ACTUAL DURATION] seconds): [VIDEO LINK]. Current native screen collage: [LINK]. Build: [LINK]. We would like to enter UNO TANK and provide weekly progress updates. Thank you, Joche Ojeda.
-
-### Final submission
-Subject: [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL — Final submission
-To: info@platform.uno
-
-Final entry: Telekinesis Voice. Current build: [LINK]. Complete screen collage: [LINK]. App-only video, [ACTUAL DURATION ≤90s]: [LINK]. [FINAL FACTUAL DESCRIPTION AND EVERY AI TOOL USED]. [KNOWN LIMITATIONS]. Thank you, Joche Ojeda.
-
-## 90-second video — minimum story
-
-- 00–10: Real Uno inbox and user problem; no concept mockup passed off as actual app.
-- 10–30: Activate microphone; request Javier's latest message; UI navigates and speaks it.
-- 30–55: Ask to reply; show actual draft, read recipient/body, save without sending.
-- 55–72: Show same action as visual user and semantic agent; verified persisted draft and zero sends.
-- 72–90: Show concise menu/permissions and closing line, "One application. Three ways to interact." If second target works, insert its brief actual view; otherwise omit.
-
-App only, optional voiceover, captions recommended. Do not squeeze unstable features in. Record with synthetic data and a fallback recording if selected.
-
-## Judging plan
-
-| Criterion | Evidence we will aim to show |
-|---|---|
-| Uno use | Real Uno app, development MCP evidence, accessibility peers, optionally second platform |
-| Idea | Semantic model, voice menu and same action across human and agent modes |
-| Execution/design | Single clean, repeatable workflow; correct readback, clear audio and visual feedback |
-| Momentum | Dated commits, screenshots, weekly progress, measured results and candid limitations |
-
-## Decision log
-
-- Dec 22: design-first research package and 30/30 deterministic reference-scenario pass. This is not an app test.
-- Dec 22: owner approved public repository content. License and submission approvals remain separate.
-- Dec 22: prioritize one working Mail workflow over broad ecosystem; stretch features may be added after video is secured.
+- **Use of Uno Platform** is judged on cross-platform reach, and we show Linux only. One more platform, even just the
+  explorer and the mail app without the assistant, would count.
+- **Uno App MCP and Studio** are not used yet. They need the owner's sign-in.
+- **Nobody with a screen reader has tried it.** One honest session is worth more than any film here.

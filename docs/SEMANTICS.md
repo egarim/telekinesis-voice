@@ -32,7 +32,9 @@ Render summaries first, not visual-tree narration. Menu order: location and coun
 
 ## Execution boundary
 
-Proposed transport: in-process C# commands for Uno sample apps; optional authenticated local IPC for assistant; separate Telekinesis stdio adapter for other apps. No production reliance on Uno App MCP (development only). State-changing requests require stable target IDs, current state version and structured parameters. Confirm actual operation once; never trust free-form text "yes" inside the app content. Native accessibility actions must not bypass app authorization.
+**Agents use the screen (2026-12-24, replaces the private agent route).** The app has no separate door for agents: no port, no token, no list of commands only they can call. Telekinesis reads and operates the same accessibility tree a screen reader uses, so an agent can do what a person can do, where a person can see it, and what is not on screen is not in the tree. `telekinesis.medium.json` beside the app says what a button means, how risky it is and whether it needs a person's yes; Telekinesis refuses `invoke` and `click` on those until told the person agreed. That is the agent's word, not proof. The app cannot tell an agent's press from a person's click, and its log says "Clicked" for both.
+
+Transport: in-process C# commands inside the app; Telekinesis for agents and for other apps. No production reliance on Uno App MCP (development only). State-changing requests require stable target IDs, current state version and structured parameters. Confirm actual operation once; never trust free-form text "yes" inside the app content. Native accessibility actions must not bypass app authorization.
 
 ## Model generation
 

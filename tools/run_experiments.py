@@ -74,6 +74,7 @@ class World:
             if a=='saveDraft':
                 s['drafts'].append(deepcopy(s['draft']));s['pending']=None;s['draft']=None
                 s['view'],s['selected'],s['filter']=s['history'].pop();return 'verified'
+            if a=='saveAttachment': return 'notFound' # the spec's sample mail carries no files
             if a=='archive':
                 s['archived'].append(s['selected']);s['view'],s['selected'],s['filter']=s['history'].pop();s['selected']=None;return 'verified'
             if a in ('createEvent','appointment'):

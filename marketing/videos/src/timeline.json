@@ -1,0 +1,474 @@
+{
+ "takes": {
+  "mail": {
+   "film": 147.666667,
+   "sounds": [
+    {
+     "t": 3.2996671199798584,
+     "who": "person",
+     "file": "mail/lines/mom.wav",
+     "len": 2.061625,
+     "text": "Open the message from Mom."
+    },
+    {
+     "t": 11.448667049407959,
+     "who": "assistant",
+     "file": "mail/answer-1798165893.106.wav",
+     "len": 7.45,
+     "text": "From Mom. Lunch on Sunday. I am making your favourite soup. Will you come at one?"
+    },
+    {
+     "t": 21.453667163848877,
+     "who": "person",
+     "file": "mail/lines/reply.wav",
+     "len": 4.561625,
+     "text": "Tell her that I will be there at one, and I will bring the dessert."
+    },
+    {
+     "t": 29.15666699409485,
+     "who": "assistant",
+     "file": "mail/answer-1798165910.814.wav",
+     "len": 6.725,
+     "text": "To Mom: I will be there at 1 and I will bring the dessert. Say save as draft, or send."
+    },
+    {
+     "t": 38.44366717338562,
+     "who": "person",
+     "file": "mail/lines/send.wav",
+     "len": 1.82,
+     "text": "Send it."
+    },
+    {
+     "t": 43.95466709136963,
+     "who": "assistant",
+     "file": "mail/answer-1798165925.612.wav",
+     "len": 7.35,
+     "text": "Send to Mom: I will be there at 1 and I will bring the dessert. Say confirm to send, or cancel."
+    },
+    {
+     "t": 53.49766707420349,
+     "who": "person",
+     "file": "mail/lines/yes.wav",
+     "len": 0.7185,
+     "text": "Yes."
+    },
+    {
+     "t": 56.09266710281372,
+     "who": "assistant",
+     "file": "mail/answer-1798165937.750.wav",
+     "len": 2.525,
+     "text": "Sent, in this sample only."
+    },
+    {
+     "t": 61.40666699409485,
+     "who": "person",
+     "file": "mail/lines/xray.wav",
+     "len": 1.82,
+     "text": "Show me what you see."
+    },
+    {
+     "t": 72.36566710472107,
+     "who": "assistant",
+     "file": "mail/answer-1798165954.023.wav",
+     "len": 6,
+     "text": "This is what I see: names and places, no picture. A screen reader gets the same."
+    },
+    {
+     "t": 84.45266699790955,
+     "who": "person",
+     "file": "mail/lines/normal.wav",
+     "len": 1.82,
+     "text": "Stop the X-ray."
+    },
+    {
+     "t": 88.46566700935364,
+     "who": "assistant",
+     "file": "mail/answer-1798165970.123.wav",
+     "len": 1.82,
+     "text": "Back to the normal screen."
+    },
+    {
+     "t": 92.71466708183289,
+     "who": "person",
+     "file": "mail/lines/carlos.wav",
+     "len": 2.287688,
+     "text": "Open the message from Carlos."
+    },
+    {
+     "t": 98.16866707801819,
+     "who": "assistant",
+     "file": "mail/answer-1798165979.826.wav",
+     "len": 11.55,
+     "text": "From Carlos. Photos from the trip. I put all the photos in one album. This one from the beach is the best. A file came with it: Beach.png."
+    },
+    {
+     "t": 112.5856671333313,
+     "who": "person",
+     "file": "mail/lines/save.wav",
+     "len": 2.44725,
+     "text": "Save the photo, and show it to me."
+    },
+    {
+     "t": 117.3376669883728,
+     "who": "assistant",
+     "file": "mail/answer-1798165998.995.wav",
+     "len": 3.6625,
+     "text": "One moment. I will show you Beach.png."
+    },
+    {
+     "t": 129.2016670703888,
+     "who": "assistant",
+     "file": "mail/answer-1798166010.859.wav",
+     "len": 3.6125,
+     "text": "Here it is: Beach.png, in Downloads."
+    },
+    {
+     "t": 137.12866711616516,
+     "who": "person",
+     "file": "mail/lines/ghost.wav",
+     "len": 1.82,
+     "text": "Be the ghost."
+    },
+    {
+     "t": 141.0616672039032,
+     "who": "assistant",
+     "file": "mail/answer-1798166022.719.wav",
+     "len": 2.875,
+     "text": "Boo! Only me. How can I help?"
+    }
+   ],
+   "keys": [
+    [
+     2.143667221069336,
+     5.832667112350464
+    ],
+    [
+     20.291666984558105,
+     26.480667114257812
+    ],
+    [
+     37.29666709899902,
+     40.749667167663574
+    ],
+    [
+     52.35866713523865,
+     54.71566700935364
+    ],
+    [
+     60.22966718673706,
+     63.72166705131531
+    ],
+    [
+     83.27966713905334,
+     86.83166718482971
+    ],
+    [
+     91.52866721153259,
+     95.49466705322266
+    ],
+    [
+     111.40266704559326,
+     115.51966714859009
+    ],
+    [
+     135.92166709899902,
+     139.43966698646545
+    ]
+   ]
+  },
+  "looks": {
+   "film": 53.7,
+   "sounds": [
+    {
+     "t": 3.2960000038146973,
+     "who": "person",
+     "file": "looks/lines/cat.wav",
+     "len": 1.82,
+     "text": "Be the cat."
+    },
+    {
+     "t": 8.233000040054321,
+     "who": "assistant",
+     "file": "looks/answer-1798166243.046.wav",
+     "len": 2.475,
+     "text": "Meow. I mean, how can I help?"
+    },
+    {
+     "t": 13.947999954223633,
+     "who": "person",
+     "file": "looks/lines/folder.wav",
+     "len": 1.82,
+     "text": "Be the folder."
+    },
+    {
+     "t": 18.087000131607056,
+     "who": "assistant",
+     "file": "looks/answer-1798166252.900.wav",
+     "len": 2.85,
+     "text": "Everything in its place. How can I help?"
+    },
+    {
+     "t": 24.2020001411438,
+     "who": "person",
+     "file": "looks/lines/toast.wav",
+     "len": 1.82,
+     "text": "Be the toast."
+    },
+    {
+     "t": 28.312000036239624,
+     "who": "assistant",
+     "file": "looks/answer-1798166263.125.wav",
+     "len": 2.85,
+     "text": "Fresh and warm. How can I help?"
+    },
+    {
+     "t": 34.29100012779236,
+     "who": "person",
+     "file": "looks/lines/ghost.wav",
+     "len": 1.82,
+     "text": "Be the ghost."
+    },
+    {
+     "t": 38.62700009346008,
+     "who": "assistant",
+     "file": "looks/answer-1798166273.440.wav",
+     "len": 2.875,
+     "text": "Boo! Only me. How can I help?"
+    },
+    {
+     "t": 44.72099995613098,
+     "who": "person",
+     "file": "looks/lines/caret.wav",
+     "len": 1.82,
+     "text": "Be the cursor."
+    },
+    {
+     "t": 49.0220000743866,
+     "who": "assistant",
+     "file": "looks/answer-1798166283.835.wav",
+     "len": 2.5375,
+     "text": "It is me again. How can I help?"
+    }
+   ],
+   "keys": [
+    [
+     2.1560001373291016,
+     5.605999946594238
+    ],
+    [
+     12.78600001335144,
+     16.23200011253357
+    ],
+    [
+     23.03500008583069,
+     26.48099994659424
+    ],
+    [
+     33.140000104904175,
+     36.585999965667725
+    ],
+    [
+     43.5550000667572,
+     47.00999999046326
+    ]
+   ]
+  },
+  "chefs-before": {
+   "film": 24.033333,
+   "sounds": [
+    {
+     "t": 3.302332878112793,
+     "who": "person",
+     "file": "chefs-before/lines/xchefs.wav",
+     "len": 1.82,
+     "text": "X-ray of Chefs."
+    },
+    {
+     "t": 11.535332918167114,
+     "who": "assistant",
+     "file": "chefs-before/answer-1798166101.879.wav",
+     "len": 6,
+     "text": "This is what I see: names and places, no picture. A screen reader gets the same."
+    }
+   ],
+   "keys": [
+    [
+     2.0903329849243164,
+     5.6163330078125
+    ]
+   ]
+  },
+  "chefs-after": {
+   "film": 49.166667,
+   "sounds": [
+    {
+     "t": 3.316667079925537,
+     "who": "person",
+     "file": "chefs-after/lines/xchefs.wav",
+     "len": 1.82,
+     "text": "X-ray of Chefs."
+    },
+    {
+     "t": 10.714667081832886,
+     "who": "assistant",
+     "file": "chefs-after/answer-1798166162.006.wav",
+     "len": 6,
+     "text": "This is what I see: names and places, no picture. A screen reader gets the same."
+    },
+    {
+     "t": 23.779667139053345,
+     "who": "person",
+     "file": "chefs-after/lines/normal.wav",
+     "len": 1.82,
+     "text": "Stop the X-ray."
+    },
+    {
+     "t": 27.352667093276978,
+     "who": "assistant",
+     "file": "chefs-after/answer-1798166178.644.wav",
+     "len": 1.82,
+     "text": "Back to the normal screen."
+    }
+   ],
+   "keys": [
+    [
+     2.143666982650757,
+     5.6036670207977295
+    ],
+    [
+     22.62866711616516,
+     26.082667112350464
+    ]
+   ]
+  },
+  "agent": {
+   "film": 44.433333,
+   "sounds": [
+    {
+     "t": 6.757332801818848,
+     "who": "assistant",
+     "file": "agent/answer-1798166755.964.wav",
+     "len": 2.4625,
+     "text": "Opened Mom, Lunch on Sunday."
+    },
+    {
+     "t": 9.144332885742188,
+     "who": "assistant",
+     "file": "agent/answer-1798166758.351.wav",
+     "len": 2.5625,
+     "text": "Reply to Mom. What should it say?"
+    },
+    {
+     "t": 13.072332859039307,
+     "who": "assistant",
+     "file": "agent/answer-1798166762.279.wav",
+     "len": 2.4,
+     "text": "Cancelled. Nothing was sent."
+    },
+    {
+     "t": 16.494332790374756,
+     "who": "assistant",
+     "file": "agent/answer-1798166765.701.wav",
+     "len": 1.82,
+     "text": "Back in Inbox."
+    },
+    {
+     "t": 23.69433283805847,
+     "who": "assistant",
+     "file": "agent/answer-1798166772.901.wav",
+     "len": 2.525,
+     "text": "Opened Javier, Friday meeting."
+    },
+    {
+     "t": 27.81233286857605,
+     "who": "assistant",
+     "file": "agent/answer-1798166777.019.wav",
+     "len": 3.25,
+     "text": "Reply to Javier. What should it say?"
+    },
+    {
+     "t": 38.37733292579651,
+     "who": "assistant",
+     "file": "agent/answer-1798166787.584.wav",
+     "len": 6.275,
+     "text": "Send to Javier: Yes, Friday at ten is fine. Say confirm to send, or cancel."
+    }
+   ],
+   "keys": []
+  }
+ },
+ "narration": {
+  "n1": {
+   "text": "Most apps are made for people who can see the screen and hold a mouse. Our moms deserve better. So we built an app once, with Uno, and asked one question. Can everyone use it? By sight, by voice, or by agent?",
+   "len": 13.7625
+  },
+  "n2": {
+   "text": "There is no secret door into that mail app. The assistant reads the accessibility tree: the same names and places that a screen reader gets. Ask what it sees, and it shows you. We call it the X-ray.",
+   "len": 12.6875
+  },
+  "n3": {
+   "text": "In Uno, that description is one line of markup. Give a button a name, and three things can find it. A screen reader, a voice, and an agent.",
+   "len": 10.1
+  },
+  "n4": {
+   "text": "So here is an agent. No voice, no mouse, no private A P I. It finds Reply by its name, and writes the answer. But sending is marked as something only a person decides. So when the agent presses Confirm, the answer is no.",
+   "len": 15.7375
+  },
+  "n5": {
+   "text": "Then we tried it on somebody else's app. This is Uno Chefs, a beautiful open source sample. And like most apps, it had a problem nobody could see. To an agent, the recipes were pictures without a name. Only six of eleven controls had one.",
+   "len": 15.4125
+  },
+  "n6": {
+   "text": "So we built repair tools. A check for the running app. Build warnings that suggest the missing name. And a skill that teaches a coding agent how to fix it. Only the markup changed.",
+   "len": 10.6875
+  },
+  "n7": {
+   "text": "Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it.",
+   "len": 7.9375
+  },
+  "n8": {
+   "text": "It was not always this clever. Once, we asked for the Back button. It opened the Hasselback Potatoes. Because, well. Hassel, back. That is fixed now. We kept the recipe.",
+   "len": 10.4875
+  },
+  "n9": {
+   "text": "Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.",
+   "len": 11.15
+  },
+  "n10": {
+   "text": "And because software is allowed to be fun, you can ask it to change its look.",
+   "len": 4.5125
+  },
+  "n11": {
+   "text": "This is an early preview, and we want to be honest about it. It runs on Linux. The mail is sample mail, and nothing is really sent. Testing with a real screen reader comes next. It installs like any dot net tool, with one command.",
+   "len": 15.325
+  },
+  "n12": {
+   "text": "Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too.",
+   "len": 6.475
+  },
+  "s2": {
+   "text": "This is a mail app. And this is the same app, the way a screen reader gets it. Every box is a real control, with a real name. If it has no name, nobody can ask for it.",
+   "len": 10.6875
+  },
+  "s3a": {
+   "text": "This is Uno Chefs, an open source sample app. It looks great. Now look at it like a screen reader does. Red means: no name. Six of eleven controls had one.",
+   "len": 10.6
+  },
+  "s3b": {
+   "text": "So we repaired it. Same look, same app. Now it is thirty five of thirty five. And an agent can just ask for the potatoes.",
+   "len": 8.2875
+  },
+  "s6": {
+   "text": "We let an agent use our mail app. No private A P I. It only gets the names on the screen. It opens the message. It presses reply. It writes the answer. Then it tries to press confirm, and it gets told no. Sending needs a person.",
+   "len": 14.525
+  },
+  "s7": {
+   "text": "We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it never matches the middle of a word. And we are hungry.",
+   "len": 11.3375
+  },
+  "s8": {
+   "text": "You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.",
+   "len": 10.1625
+  }
+ }
+}

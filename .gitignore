@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+# raw footage and pictures for the devlog: too big, and may show a desktop
+artifacts/
+/evidence/
+node_modules/
+marketing/videos/.films.mjs
+marketing/film/lines/
+__pycache__/

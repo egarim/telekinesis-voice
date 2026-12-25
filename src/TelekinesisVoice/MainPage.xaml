@@ -1,0 +1,285 @@
+<Page x:Class="TelekinesisVoice.MainPage" KeyboardAcceleratorPlacementMode="Hidden"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:TelekinesisVoice"
+      xmlns:controls="using:TelekinesisVoice.Controls"
+      Background="{ThemeResource BackgroundBrush}">
+  <Page.KeyboardAccelerators>
+    <!-- The talk shortcut works anywhere in the window; Escape stops listening or speaking (issue #4). -->
+    <KeyboardAccelerator Key="Space" Modifiers="Control" Invoked="OnTalkShortcut" />
+    <KeyboardAccelerator Key="Escape" Invoked="OnEscape" />
+  </Page.KeyboardAccelerators>
+
+  <Page.Resources>
+    <Style x:Key="Quiet" TargetType="TextBlock" BasedOn="{StaticResource BodyMedium}">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
+    </Style>
+    <Style x:Key="Pane" TargetType="Border">
+      <Setter Property="Background" Value="{ThemeResource SurfaceBrush}" />
+      <Setter Property="CornerRadius" Value="20" />
+    </Style>
+
+    <DataTemplate x:Key="MessageRow" x:DataType="local:MessageRow">
+      <Grid ColumnSpacing="12" Padding="10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="40" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Width="40" Height="40" CornerRadius="20" VerticalAlignment="Top" Background="{x:Bind Tint}">
+          <TextBlock Text="{x:Bind Initial}" Foreground="#141B2D" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" Spacing="1">
+          <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Bind Sender}" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="1" Text="{x:Bind When}" Style="{StaticResource Quiet}" FontSize="12" VerticalAlignment="Center" />
+            <Ellipse Grid.Column="2" Width="8" Height="8" Fill="{ThemeResource PrimaryBrush}" Visibility="{x:Bind Dot}" VerticalAlignment="Center" />
+          </Grid>
+          <TextBlock Text="{x:Bind Subject}" FontWeight="{x:Bind Weight}" FontSize="14" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Text="{x:Bind Preview}" Style="{StaticResource Quiet}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ActivityRow" x:DataType="local:ActivityRow">
+      <Grid ColumnSpacing="8" Padding="0,5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{x:Bind What}" FontSize="13" Foreground="{ThemeResource OnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="1" Text="{x:Bind Result}" Style="{StaticResource Quiet}" />
+      </Grid>
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid x:Name="Root" Padding="16" ColumnSpacing="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition x:Name="ListColumn" Width="330" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition x:Name="AssistantColumn" Width="370" />
+    </Grid.ColumnDefinitions>
+
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup x:Name="WidthStates">
+        <VisualState x:Name="Wide">
+          <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="1180" /></VisualState.StateTriggers>
+        </VisualState>
+        <VisualState x:Name="Narrow">
+          <VisualState.StateTriggers><AdaptiveTrigger MinWindowWidth="0" /></VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="ListColumn.Width" Value="250" />
+            <Setter Target="AssistantColumn.Width" Value="310" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+      <!-- Named after AssistantMood; the page switches them together with the mascot. -->
+      <VisualStateGroup x:Name="StageStates">
+        <VisualState x:Name="Idle" />
+        <VisualState x:Name="Checking"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageCheckingBrush}" /></VisualState.Setters></VisualState>
+        <VisualState x:Name="Listening"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageListeningBrush}" /></VisualState.Setters></VisualState>
+        <VisualState x:Name="Thinking"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageThinkingBrush}" /></VisualState.Setters></VisualState>
+        <VisualState x:Name="Asking"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageAskingBrush}" /></VisualState.Setters></VisualState>
+        <VisualState x:Name="Happy"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageHappyBrush}" /></VisualState.Setters></VisualState>
+        <VisualState x:Name="Sorry"><VisualState.Setters><Setter Target="Stage.Background" Value="{ThemeResource StageSorryBrush}" /></VisualState.Setters></VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <!-- The message list: always there, so the person never loses their place. -->
+    <Border x:Name="InboxPanel" Style="{StaticResource Pane}" Padding="16,18" AutomationProperties.Name="Inbox">
+      <Grid RowSpacing="14">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Padding="4,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Mail" FontSize="28" FontWeight="Bold" Foreground="{ThemeResource OnSurfaceBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock x:Name="CountText" Style="{StaticResource Quiet}" AutomationProperties.AutomationId="CountText" />
+              <Button x:Name="ShowAllButton" Content="Show all" Click="OnShowAll" Style="{StaticResource TextButtonStyle}" Padding="6,0" Margin="0,-6" Height="28" MinHeight="0" MinWidth="0" FontSize="13" AutomationProperties.AutomationId="ShowAllButton" AutomationProperties.Name="Show all messages" />
+            </StackPanel>
+          </StackPanel>
+          <Button x:Name="ThemeButton" Grid.Column="1" Click="OnTheme" Style="{StaticResource IconButtonStyle}" VerticalAlignment="Top"
+                  AutomationProperties.AutomationId="ThemeButton" AutomationProperties.Name="Switch between light and dark">
+            <FontIcon x:Name="ThemeIcon" Glyph="&#xE708;" FontSize="18" />
+          </Button>
+        </Grid>
+        <TextBox x:Name="SearchBox" Grid.Row="1" PlaceholderText="Search sender or subject" KeyDown="OnSearchKey" TextChanged="OnSearchTyped"
+                 AutomationProperties.AutomationId="SearchBox" AutomationProperties.Name="Search messages" TabIndex="1" />
+        <ListView x:Name="MessageList" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnMessageSelected"
+                  DoubleTapped="OnMessageOpen" KeyDown="OnListKey" TabIndex="2"
+                  AutomationProperties.AutomationId="MessageList" AutomationProperties.Name="Messages" />
+        <Button x:Name="ComposeButton" Grid.Row="3" Content="New message" Click="OnCompose" TabIndex="4" HorizontalAlignment="Stretch"
+                Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.AutomationId="ComposeButton" />
+      </Grid>
+    </Border>
+
+    <!-- Reading and writing: one of preview, message or compose, as the semantic model's current view says. -->
+    <Border Grid.Column="1" Style="{StaticResource Pane}" Padding="36,24,36,28">
+      <Grid RowSpacing="18">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="ViewTitle" Text="Inbox" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource PrimaryBrush}"
+                   AutomationProperties.AutomationId="ViewTitle" AutomationProperties.HeadingLevel="Level1" />
+
+        <StackPanel x:Name="EmptyPanel" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="340" Spacing="8">
+          <TextBlock Text="Pick a message, or just ask" FontSize="24" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}" />
+          <TextBlock Text="Click, use the keyboard, type or talk. They all do the same thing." Style="{StaticResource Quiet}" FontSize="15" TextAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Message: a preview while it is only selected, with its actions once it is open. -->
+        <ScrollViewer x:Name="MessagePanel" Grid.Row="1" Visibility="Collapsed" AutomationProperties.Name="Message">
+          <StackPanel Spacing="26">
+          <StackPanel Spacing="18">
+            <TextBlock x:Name="MessageSubject" FontSize="32" FontWeight="Bold" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}"
+                       AutomationProperties.AutomationId="MessageSubject" AutomationProperties.HeadingLevel="Level2" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Border x:Name="MessageAvatar" Width="40" Height="40" CornerRadius="20">
+                <TextBlock x:Name="MessageInitial" Foreground="#141B2D" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock x:Name="MessageFrom" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AutomationId="MessageFrom" />
+            </StackPanel>
+          </StackPanel>
+            <TextBlock x:Name="MessageBody" FontSize="19" LineHeight="30" TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left" Foreground="{ThemeResource OnSurfaceBrush}"
+                       AutomationProperties.AutomationId="MessageBody" IsTextSelectionEnabled="True" />
+          <Button x:Name="OpenButton" Content="Open message" Click="OnOpen" TabIndex="3" Style="{StaticResource FilledButtonStyle}"
+                  AutomationProperties.AutomationId="OpenButton" />
+          <Border x:Name="FileCard" Padding="14,10" CornerRadius="16" MaxWidth="460" HorizontalAlignment="Left" Background="{ThemeResource SurfaceVariantBrush}">
+            <StackPanel Orientation="Horizontal" Spacing="14">
+              <FontIcon x:Name="FileIcon" Glyph="&#xE723;" FontSize="20" VerticalAlignment="Center" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
+              <StackPanel VerticalAlignment="Center" MinWidth="150">
+                <TextBlock x:Name="FileName" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" />
+                <TextBlock x:Name="FileFacts" Style="{StaticResource Quiet}" />
+              </StackPanel>
+              <Button x:Name="SaveFileButton" Content="Save" Click="OnSaveFile" Style="{StaticResource FilledTonalButtonStyle}" VerticalAlignment="Center" AutomationProperties.AutomationId="SaveFileButton" AutomationProperties.Name="Save attachment" />
+              <Button x:Name="ShowFileButton" Content="Show" Click="OnShowFile" Style="{StaticResource FilledTonalButtonStyle}" VerticalAlignment="Center" AutomationProperties.AutomationId="ShowFileButton" AutomationProperties.Name="Show in the file explorer" />
+            </StackPanel>
+          </Border>
+          <StackPanel x:Name="MessageActions" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="ReplyButton" Content="Reply" Click="OnReply" Style="{StaticResource FilledButtonStyle}" AutomationProperties.AutomationId="ReplyButton" />
+            <Button x:Name="ReadButton" Content="Read aloud" Click="OnRead" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.AutomationId="ReadButton" />
+            <Button x:Name="ArchiveButton" Content="Archive" Click="OnArchive" Style="{StaticResource TextButtonStyle}" AutomationProperties.AutomationId="ArchiveButton" />
+            <Button x:Name="BackButton" Content="Back" Click="OnBack" Style="{StaticResource TextButtonStyle}" AutomationProperties.AutomationId="BackButton" AutomationProperties.Name="Back to inbox" />
+          </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- Compose -->
+        <Grid x:Name="ComposePanel" Grid.Row="1" RowSpacing="16" VerticalAlignment="Top" MaxWidth="680" Visibility="Collapsed" AutomationProperties.Name="Compose">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock x:Name="ComposeTitle" FontSize="32" FontWeight="Bold" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.HeadingLevel="Level2" />
+          <TextBox x:Name="ToBox" Grid.Row="1" PlaceholderText="To" LostFocus="OnRecipientCommit" AutomationProperties.AutomationId="ToBox" AutomationProperties.Name="To" />
+          <TextBox x:Name="BodyBox" Grid.Row="2" PlaceholderText="Message" AcceptsReturn="True" TextWrapping="Wrap" Height="190"
+                   LostFocus="OnBodyCommit" AutomationProperties.AutomationId="BodyBox" AutomationProperties.Name="Message text" />
+          <Border x:Name="ConfirmStrip" Grid.Row="3" Visibility="Collapsed" Padding="18,16" CornerRadius="16" Background="{ThemeResource ConfirmBrush}">
+            <StackPanel Spacing="12">
+              <TextBlock x:Name="ConfirmText" FontSize="15" TextWrapping="Wrap" Foreground="{ThemeResource StageInkBrush}" AutomationProperties.LiveSetting="Assertive" AutomationProperties.AutomationId="ConfirmText" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="ConfirmButton" Content="Confirm send" Click="OnConfirm" Style="{StaticResource FilledButtonStyle}" AutomationProperties.AutomationId="ConfirmButton" />
+                <Button Content="Discard draft" Click="OnCancel" Style="{StaticResource TextButtonStyle}" AutomationProperties.AutomationId="ConfirmCancelButton" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <StackPanel x:Name="ComposeActions" Grid.Row="4" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="SaveDraftButton" Content="Save as draft" Click="OnSaveDraft" Style="{StaticResource FilledButtonStyle}" AutomationProperties.AutomationId="SaveDraftButton" />
+            <Button x:Name="SendButton" Content="Send…" Click="OnSend" Style="{StaticResource FilledTonalButtonStyle}" AutomationProperties.AutomationId="SendButton" />
+            <Button Content="Discard draft" Click="OnCancel" Style="{StaticResource TextButtonStyle}" AutomationProperties.AutomationId="CancelButton" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- The assistant: its state, what was heard, what it said, what can be said, the mailbox read from disk, the log. -->
+    <Grid Grid.Column="2" RowSpacing="12" AutomationProperties.Name="Assistant">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Border x:Name="Stage" CornerRadius="20" Padding="18" Background="{ThemeResource StageIdleBrush}">
+        <StackPanel Spacing="12">
+          <Grid Height="28">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse x:Name="MicDot" Width="10" Height="10" Fill="{ThemeResource StageInkBrush}" Opacity="0.45" VerticalAlignment="Center" />
+            <TextBlock x:Name="MicText" Text="Microphone off" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource StageInkBrush}"
+                       AutomationProperties.AutomationId="MicState" AutomationProperties.LiveSetting="Assertive" />
+          </StackPanel>
+            <Button x:Name="XRayButton" Click="OnXRay" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Margin="0,-8,32,-8"
+                    AutomationProperties.AutomationId="XRayButton" AutomationProperties.Name="X-ray: show what an agent sees">
+              <FontIcon Glyph="&#xE890;" FontSize="16" />
+            </Button>
+            <Button x:Name="SpeakButton" Click="OnSpeakToggle" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Margin="0,-8,-8,-8"
+                    AutomationProperties.AutomationId="SpeakButton">
+              <FontIcon x:Name="SpeakIcon" FontSize="16" />
+            </Button>
+          </Grid>
+          <StackPanel>
+            <Border CornerRadius="16" Padding="16,12" MinHeight="88" Background="{ThemeResource BubbleBrush}">
+              <ScrollViewer MaxHeight="120">
+                <StackPanel Spacing="4">
+                  <TextBlock x:Name="HeardText" Style="{StaticResource Quiet}" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.AutomationId="HeardText" />
+                  <TextBlock x:Name="SaidText" Text="Say “open the latest message from Javier”." FontSize="17" TextWrapping="Wrap" Foreground="{ThemeResource StageInkBrush}"
+                             AutomationProperties.AutomationId="SaidText" AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+              </ScrollViewer>
+            </Border>
+            <Polygon Points="0,0 26,0 13,13" Fill="{ThemeResource BubbleBrush}" HorizontalAlignment="Center" />
+          </StackPanel>
+          <controls:LevelMeter x:Name="Meter" HorizontalAlignment="Center" Visibility="Collapsed" />
+          <controls:Mascot x:Name="Mascot" Height="176" />
+          <Button x:Name="TalkButton" Content="Hold F + J to talk" Click="OnTalk" HorizontalAlignment="Stretch" Style="{StaticResource FilledButtonStyle}"
+                  AutomationProperties.AutomationId="TalkButton" AutomationProperties.Name="Talk. Hold F and J, or press Control plus Space" />
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Row="1" Style="{StaticResource Pane}" Padding="18">
+        <Grid RowSpacing="12">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid ColumnSpacing="6">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <TextBox x:Name="CommandBox" PlaceholderText="Type a command" KeyDown="OnCommandKey"
+                     AutomationProperties.AutomationId="CommandBox" AutomationProperties.Name="Type a command" />
+            <!-- For everyone who has no Enter key at hand: a switch, a screen reader, an agent. -->
+            <Button x:Name="RunButton" Grid.Column="1" Click="OnRunCommand" Style="{StaticResource IconButtonStyle}" VerticalAlignment="Center"
+                    AutomationProperties.AutomationId="RunButton" AutomationProperties.Name="Do it">
+              <FontIcon Glyph="&#xE72A;" FontSize="16" />
+            </Button>
+          </Grid>
+          <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="16">
+              <StackPanel x:Name="Suggestions" Spacing="4" AutomationProperties.Name="Things you can say" />
+              <StackPanel Spacing="2">
+                <TextBlock x:Name="MailboxText" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AutomationId="MailboxText" />
+                <TextBlock x:Name="LastDraftText" Style="{StaticResource Quiet}" TextWrapping="Wrap" AutomationProperties.AutomationId="LastDraftText" />
+              </StackPanel>
+              <StackPanel Spacing="2">
+                <TextBlock Text="Activity" FontSize="14" FontWeight="SemiBold" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.HeadingLevel="Level3" />
+                <ItemsControl x:Name="LogList" ItemTemplate="{StaticResource ActivityRow}" AutomationProperties.AutomationId="ActionLog" AutomationProperties.Name="Action log" />
+              </StackPanel>
+              <TextBlock x:Name="ProviderText" Style="{StaticResource Quiet}" FontSize="12" TextWrapping="Wrap" AutomationProperties.AutomationId="ProviderText" />
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Page>

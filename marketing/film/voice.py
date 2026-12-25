@@ -1,0 +1,27 @@
+"""Speak lines with a natural voice into WAV files: voice.py <folder> <voice> [rate] < lines ("name|text").
+
+Uses the speech account the app itself uses, read at run time and never shown. A file that exists is kept.
+"""
+import http.client, pathlib, sys, time, urllib.request
+from xml.sax.saxutils import escape
+
+out, voice, rate = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "0%"
+conf = pathlib.Path.home() / ".config/telekinesis-voice/azure-speech.env"
+env = dict(l.strip().split("=", 1) for l in conf.read_text().splitlines() if "=" in l and not l.startswith("#"))
+key, region = (env[k].strip("\"'") for k in ("AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"))
+out.mkdir(parents=True, exist_ok=True)
+for line in sys.stdin:
+    if "|" not in line: continue
+    name, text = line.rstrip("\n").split("|", 1)
+    file = out / f"{name}.wav"
+    if file.exists(): continue
+    ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{voice}'><prosody rate='{rate}'>{escape(text)}</prosody></voice></speak>"
+    req = urllib.request.Request(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", ssml.encode(),
+        {"Ocp-Apim-Subscription-Key": key, "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm", "Content-Type": "application/ssml+xml", "User-Agent": "film"})
+    for attempt in range(6): # a cut-off answer raises: only whole sentences are kept
+        try: sound = urllib.request.urlopen(req, timeout=60).read(); break
+        except (OSError, http.client.HTTPException) as problem:
+            if attempt == 5: raise
+            print("again:", type(problem).__name__); time.sleep(2)
+    file.write_bytes(sound)
+    print(name, round(file.stat().st_size / 48000, 1), "s")

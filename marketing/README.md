@@ -1,0 +1,30 @@
+# How the films are made
+
+Marketing only; nothing here ships with the app. Takes and films are too big for git, so they live in `artifacts/`,
+**on one computer only: back it up**. Everything can be filmed and rendered again with the scripts here.
+
+```bash
+cd marketing/film
+python3 voice.py lines/person en-US-BrianMultilingualNeural -6% < scenes/mail.lines   # once per .lines file
+./stage.sh scenes/mail.sh ../../artifacts/takes/mail                                  # also looks, agent
+CHEFS=<folder of a Chefs build> ./stage.sh scenes/chefs-after.sh ../../artifacts/takes/chefs-after
+cd ../videos && npm ci
+python3 ../film/voice.py ../../artifacts/takes/narration en-US-AndrewMultilingualNeural < narration.lines
+./render.sh            # all films into artifacts/films, or name some: ./render.sh entry short-mom
+node script.mjs        # script.md and the YouTube chapters
+```
+
+- **The studio** (`film/stage.sh`) is a hidden screen with its own session, home folder, microphone and speakers.
+  Nothing shows or sounds on the real desktop.
+- **What is real:** the app, the keys, speech recognition, the answers and their voice, the accessibility tree, every
+  press. **What is not:** the person is a computer voice, played straight into the app instead of a microphone.
+- **Cuts:** waiting time is cut out, nothing is sped up. The films say so; keep it that way.
+- **The potato bug** is replayed with today's version, which no longer has it. The short says so on screen; for the long film, say it in the description.
+- A new take changes the times in `videos/src/Films.tsx`; `timeline.mjs` reads the sounds and stops if the count of
+  answers is not what it expects.
+- `collage.html` makes `docs/media/collage.png` from stills of the takes in a folder `collage/`.
+
+The space for a camera in `long-camera.mp4`: left 1216, top 689, 624x351. Say [these words](videos/script.md), or your own.
+
+Remotion is free for people and companies of up to three; larger companies need a licence.
+Azure voices: check that the speech plan allows the use before posting (see `docs/LICENSING.md`).
