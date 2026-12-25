@@ -1,6 +1,6 @@
 # UNO TANK 2027: everything to send
 
-**Entry:** Telekinesis Voice. *Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.*
+**Entry:** Telekinesis Voice. *Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.*
 **Entrant:** Joche Ojeda. Team: one person so far (up to four are allowed, each on one team only).
 **State:** nothing has been sent. **Rules read again on December 25, 2026** at the
 [official page](https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/).
@@ -28,7 +28,7 @@
 | Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
-| Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (87 seconds) | Ready, needs a public link |
+| Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (89 seconds) | Ready, needs a public link |
 | Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
@@ -127,7 +127,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 
 > **Subject:** [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL
 >
-> The app in 87 seconds: FILM_LINK
+> The app in 89 seconds: FILM_LINK
 > Build and install: https://github.com/egarim/telekinesis-voice
 >
 > The voices in the film are computer voices, the waiting time is cut, and nothing is sped up.
@@ -141,7 +141,7 @@ Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
 >
 > Build: https://github.com/egarim/telekinesis-voice
 > All screens: https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
-> Film, 87 seconds: FILM_LINK
+> Film, 89 seconds: FILM_LINK
 >
 > SHORT DESCRIPTION AND THE LIST OF AI TOOLS, FROM ABOVE
 >

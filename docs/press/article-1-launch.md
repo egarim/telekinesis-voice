@@ -70,7 +70,7 @@ telekinesis-voice
 Say "open the message from Carlos". Then "save the photo and show it to me". Then "be the cat", because software is
 allowed to be fun.
 
-**Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.**
+**Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.**
 
 *Telekinesis Voice is our entry for UNO TANK 2027. It was written with the help of AI tools, all listed in the
 repository: https://github.com/egarim/telekinesis-voice*

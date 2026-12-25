@@ -1,6 +1,6 @@
 # Telekinesis Voice
 
-Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.
+Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.
 
 A small animated assistant floats on your desktop. Hold **F and J** together and talk, or type.
 It uses apps through the same description a screen reader reads, with no private door into them.

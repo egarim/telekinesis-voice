@@ -69,10 +69,14 @@ const movie: Scene[] = [
   { say: 'm12', len: L('m12', 1.4), node: <Ghost len={12} no={7.9} /> },
   { say: 'm13', len: L('m13', 0.9), node: <Chefs /> },
   { say: 'm14', len: L('m14', 0.9), node: <Honest /> },
-  { say: 'm15', after: 0.9, len: L('m15', 3.6), node: <EndCard soft /> },
+  { say: 'm15', after: 0.4, big: true, len: L('m15', 0.9), node: <Fill style={{ background: '#000' }} /> },
+  { say: 'm16', after: 1.0, len: L('m16', 3.4), node: <EndCard soft /> },
 ];
 
-const show = photo(ALL, ALL).filter((_, i) => i !== 1); // without “One moment”: 90 seconds are short
+/** The contest film has 90 seconds: the person starts to talk 0.7 seconds after a cut. */
+const brisk = (shots: Shot[]): Shot[] => shots.map(x => { const lead = timeline.takes.mail.sounds.find(y => y.who === 'person' && y.t > x.a && y.t < x.b); return lead ? { ...x, a: Math.max(x.a, lead.t - 0.7) } : x; });
+const quick = brisk(talk);
+const show = brisk(photo(ALL, ALL).filter((_, i) => i !== 1)); // without “One moment”: 90 seconds are short
 const xray: Shot[] = [{ take: 'mail', a: S[9]! - 0.6, b: S[9]! + 4.6, view: ALL, mute: true }];
 const contestReader: Shot[] = [{ take: 'orca-before', a: 4.2, b: 8.4, view: SHOP }];
 const contest: Scene[] = [
@@ -80,11 +84,12 @@ const contest: Scene[] = [
   { say: 'c2', len: L('c2', 0.1), node: <Full shots={[{ take: 'orca-before', a: 0, b: 4.2, view: SHOP, mute: true }]} len={7} /> },
   { len: seconds(contestReader), node: <Shop shots={contestReader} color={C.red} /> },
   { say: 'c3', len: L('c3', 0.2), node: <Fill><Full shots={[{ take: 'mail', a: 0, b: 1.7, view: ALL, mute: true }]} len={7} /><div style={{ position: 'absolute', right: 30, top: 120, width: 520, textAlign: 'center' }}><Pill size={50}>Telekinesis Voice, made with Uno</Pill></div></Fill> },
-  { len: seconds(talk), node: <Eyes open={heard(talk)[1]!.at + 1.2} size={42} /> },
+  { len: seconds(quick), node: <Eyes shots={quick} open={heard(quick)[1]!.at + 1.2} size={42} /> },
   { say: 'c4', len: L('c4', 0.2), node: <Full shots={xray} len={6} /> },
   { say: 'c5', len: L('c5', 0.3), node: <Ghost len={6} no={2.6} shots={agent(ALL).slice(4)} /> },
   { len: seconds(show), node: <Fill><Full shots={show} /><Keys shots={show} size={92} style={{ position: 'absolute', left: 1390, top: 580 }} /><Subtitles shots={show} size={40} style={{ position: 'absolute', left: 36, bottom: 22, maxWidth: 1230 }} /></Fill> },
-  { say: 'c6', after: 0.8, len: 5.2, node: <EndCard soft /> },
+  { say: 'c6', after: 0.4, big: true, len: L('c6', 0.9), node: <Fill style={{ background: '#000' }} /> },
+  { say: 'c7', after: 1.0, len: L('c7', 2.0), node: <EndCard soft /> },
 ];
 
 export const films = { movie, contest };
@@ -94,7 +99,7 @@ export const movieSeconds = (n: MovieName) => films[n].reduce((s, x) => s + x.le
 const Music = ({ name }: { name: MovieName }) => { const scenes = films[name], turn = scenes.slice(0, name === 'movie' ? 5 : 3).reduce((s, x) => s + x.len, 0), total = movieSeconds(name); let t = 0; const quiet = scenes.flatMap(x => { const v = [t, t + x.len] as const; t += x.len; return x.say ? [] : [v]; });
   const low = (s: number) => quiet.some(([a, b]) => s > a - 0.3 && s < b) ? 0.45 : 1, edge = (s: number, len: number) => Math.min(1, s / 2, Math.max(0, (len - s) / 2.5));
   return <><Sequence durationInFrames={frames(turn + 1)} layout="none"><Audio src={staticFile('music-dark.wav')} volume={f => 0.15 * edge(f / FPS, turn + 1) * low(f / FPS)} /></Sequence><Sequence from={frames(turn)} layout="none"><Audio src={staticFile('music-warm.wav')} volume={f => 0.11 * edge(f / FPS, total - turn) * low(f / FPS + turn)} /></Sequence></>; };
-export const Movie = ({ name }: { name: MovieName }) => { let t = 0; return <Back>{films[name].map((s, i) => { const from = frames(t); t += s.len; const card = s.say === 'm15' || s.say === 'c6';
+export const Movie = ({ name }: { name: MovieName }) => { let t = 0; return <Back>{films[name].map((s, i) => { const from = frames(t); t += s.len; const card = s.say === 'm16' || s.say === 'c7';
   return <Sequence key={i} from={from} durationInFrames={frames(t) - from}>{s.node}{s.say ? <><Narrated list={[[s.say, s.after ?? 0]]} />{card ? null : <Sequence from={frames(s.after ?? 0)} layout="none">
     {s.big ? <Fill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}><Words name={s.say} size={104} style={{ fontWeight: 800, maxWidth: 1500 }} /></Fill> : <div style={{ position: 'absolute', left: 0, right: 0, bottom: 40, display: 'flex', justifyContent: 'center' }}><Words name={s.say} size={46} style={{ maxWidth: 1560, textAlign: 'center', padding: '16px 34px', borderRadius: 20, background: 'rgba(8, 12, 28, .88)' }} /></div>}</Sequence>}</> : null}</Sequence>; })}
   <Music name={name} />{name === 'contest' ? <div style={{ position: 'absolute', right: 14, top: 8, fontSize: 18, color: '#b9c4e6' }}>Sample mail · computer voices · waits cut, nothing sped up</div> : null}</Back>; };

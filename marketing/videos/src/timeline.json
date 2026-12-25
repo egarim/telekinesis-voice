@@ -830,8 +830,8 @@
    "len": 17.2625
   },
   "n12": {
-   "text": "Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too.",
-   "len": 6.475
+   "text": "Apps you can use with your eyes closed. And if your mom can use it by voice, an agent can use it too.",
+   "len": 6.05
   },
   "s2": {
    "text": "This is a mail app. And this is the same app, the way a screen reader gets it. Every box is a real control, with a real name. If it has no name, nobody can ask for it.",
@@ -898,8 +898,8 @@
    "len": 11.025
   },
   "g11": {
-   "text": "New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it.",
-   "len": 6.3
+   "text": "New app or old app, the words cost you one line each. Apps you can use with your eyes closed.",
+   "len": 5.6875
   },
   "k1": {
    "text": "Telekinesis Voice is for people who cannot see the screen well, or not at all. So how do you use a computer without looking at it? Start with your fingers. Put them on the keyboard. Do you feel two small bumps? That is F, and J. Almost every keyboard has them.",
@@ -930,8 +930,8 @@
    "len": 12.825
   },
   "k8": {
-   "text": "Three keys, one voice, and maybe an avocado. Build it once with Uno. Everyone can use it.",
-   "len": 6.45
+   "text": "Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed.",
+   "len": 5.825
   },
   "h1": {
    "text": "Telekinesis Voice is an assistant for people who cannot see the screen well. You talk, and it uses your apps for you. How does it work? Most of the parts already existed. So let us look under the hood.",
@@ -974,8 +974,8 @@
    "len": 9.8625
   },
   "h11": {
-   "text": "So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Build it once with Uno. Everyone can use it.",
-   "len": 12.45
+   "text": "So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Apps you can use with your eyes closed.",
+   "len": 11.2375
   },
   "s9": {
    "text": "This button has a picture, but no name. A screen reader just says: button. So we made a check for your build. One command. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.",
@@ -1058,8 +1058,12 @@
    "len": 12.7125
   },
   "m15": {
-   "text": "You closed your eyes, and you answered your mom. Build it once with Uno. Everyone can use it.",
-   "len": 5.3375
+   "text": "You can open your eyes now. Not everyone can. So, let’s build apps for them, too.",
+   "len": 4.6625
+  },
+  "m16": {
+   "text": "Apps you can use with your eyes closed.",
+   "len": 2.125
   },
   "c1": {
    "text": "Close your eyes. Your mom just wrote to you. Now, answer her.",
@@ -1082,8 +1086,12 @@
    "len": 5.1625
   },
   "c6": {
-   "text": "Eyes closed, and you answered your mom.",
-   "len": 2.2
+   "text": "You can open your eyes now. Not everyone can. So, let’s build apps for them, too.",
+   "len": 4.6625
+  },
+  "c7": {
+   "text": "Apps you can use with your eyes closed.",
+   "len": 2.125
   }
  }
 }

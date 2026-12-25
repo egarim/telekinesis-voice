@@ -24,7 +24,8 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 2:25 | And here is a surprise. What helps your mom also helps an A I agent. It reads the same names, and writes the answer. But it may not press Confirm. That needs a person. |
 | 2:37 | And in apps that we did not write? This is Uno Chefs. Six of eleven controls had a name. We repaired the markup. Now it is thirty five of thirty five, and it looks the same. |
 | 2:49 | This is an early preview. It runs on Linux, and a part of it in your browser. We tested it ourselves. People who are blind have not tested it yet. That is the next step, and it matters more than any film. |
-| 3:03 | You closed your eyes, and you answered your mom. Build it once with Uno. Everyone can use it. |
+| 3:03 | You can open your eyes now. Not everyone can. So, let’s build apps for them, too. |
+| 3:08 | Apps you can use with your eyes closed. |
 
 ## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:53
 
@@ -44,7 +45,7 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 2:54 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
 | 3:00 | Allowed to be fun | *(let the film talk)* |
 | 3:25 | Try it | This is an early preview, and we want to be honest about it. It runs on Linux, and a part of it in your browser. The mail is sample mail, and nothing is really sent. People who are blind have not tested it yet. That comes next. It installs like any .NET tool, with one command. |
-| 3:43 | The end | Build it once with Uno. Everyone can use it. And if your mom can use it by voice, an agent can use it too. |
+| 3:43 | The end | Apps you can use with your eyes closed. And if your mom can use it by voice, an agent can use it too. |
 
 ## Names, please (names.mp4), 1:51
 
@@ -60,9 +61,9 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:07 | An app that exists already | But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings. |
 | 1:16 | A skill does the typing | You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear. |
 | 1:30 | Same app, same look | Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same. |
-| 1:41 | The end | New app or old app, the words cost you one line each. Build it once with Uno. Everyone can use it. |
+| 1:41 | The end | New app or old app, the words cost you one line each. Apps you can use with your eyes closed. |
 
-## Three keys (keys.mp4), 2:02
+## Three keys (keys.mp4), 2:01
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -76,9 +77,9 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:21 | The setup: the microphone | *(let the film talk)* |
 | 1:30 | Who should I be? | And then the most important question. Who should I be? There are five of them. But you can also bring your own. Make a folder, and put one picture in it. We made an avocado. The assistant brings its own face. |
 | 1:44 | Who should I be? | *(let the film talk)* |
-| 1:52 | The end | Three keys, one voice, and maybe an avocado. Build it once with Uno. Everyone can use it. |
+| 1:52 | The end | Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed. |
 
-## Under the hood (built.mp4), 2:31
+## Under the hood (built.mp4), 2:30
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -93,4 +94,4 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:43 | Telekinesis listens | We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours. |
 | 1:57 | The tree, live | And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots. |
 | 2:05 | Medium says what is dangerous | The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person. |
-| 2:16 | The end | So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Build it once with Uno. Everyone can use it. |
+| 2:16 | The end | So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Apps you can use with your eyes closed. |
