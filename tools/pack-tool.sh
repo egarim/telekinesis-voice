@@ -8,6 +8,7 @@ for p in TelekinesisVoice Pathfinder; do # same Uno, same files: one folder hold
   dotnet publish "$root/src/$p/$p.csproj" -c Release -f net10.0-desktop -o "$out/payload/app" -v q --nologo
 done
 dotnet publish "$engine/src/Telekinesis.Cli/Telekinesis.Cli.csproj" -c Release -f net10.0 -o "$out/payload/engine" -v q --nologo
+cp "$root/LICENSE" "$root/COMMERCIAL.md" "$out/payload/"
 cp "$engine/LICENSE" "$engine/COMMERCIAL.md" "$out/payload/engine/"
 git -C "$engine" rev-parse HEAD > "$out/payload/engine/SOURCE-COMMIT.txt"
 python3 "$root/tools/notices.py" "$out/payload" "$out/payload/THIRD-PARTY-NOTICES.txt"
