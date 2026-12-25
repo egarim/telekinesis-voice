@@ -1,63 +1,91 @@
 # Telekinesis Voice
 
-**One application. Three ways to interact.**
+**Build it once with Uno. Everyone can use it. By sight, by voice, or by agent.**
 
-Visual interfaces for sighted users. Structured voice menus for people who prefer or need audio. Semantic capabilities for AI agents.
+![The mail app, the X-ray, the file explorer and the assistant](docs/media/collage.png)
 
-Telekinesis Voice is a proposed accessibility-first desktop assistant and application SDK, built around Uno Platform and the Telekinesis ecosystem. It is a new application for UNO TANK 2027, not a renamed submission of our existing automation engine.
+A small animated assistant floats on your desktop. Hold **F and J** and talk, or type. It opens a message, writes the
+answer, saves the photo and shows it to you. It uses apps through the same description a screen reader gets, with no
+private door into them. An agent can do the same.
 
-[Product vision](docs/PRODUCT.md) · [Explore the concept](concept/index.html) · [Semantic contract](docs/SEMANTICS.md) · [Development roadmap](docs/ROADMAP.md) · [UNO TANK submission](docs/UNO-TANK-SUBMISSION.md) · [Acceptance experiments](docs/VALIDATION.md)
+If your mom can use it by voice, an agent can use it too.
 
-> **Status — design and research prototype.** The concept is interactive but does not use a microphone or execute real desktop operations. The native Uno implementation has not yet been built. Test results from the specification simulator are distinct from runtime, accessibility and user-study evidence.
+## Try it
 
-## Why now?
-
-A person who needs to interact without looking at a screen should not have to reconstruct a complicated interface from hundreds of narrated controls. An agent should not need to guess which pixels constitute an action. Developers already know the intent, navigation and available operations of their applications. That meaning can be explicitly described once.
-
-| For people | For developers | For agents |
-|---|---|---|
-| Navigate through contextual spoken menus and natural-language requests | Declare views, actions, objects and rules once | Discover structured capabilities, context and outcomes |
-| Use ordinary keyboards and optional accessibility switches | Keep existing Uno visual UI and accessibility peers | Execute bounded operations with confirmation and verification |
-| Retain control over microphone, speech and autonomy | Validate the design before designing screens | Avoid screenshots where semantic control is sufficient |
-
-## The product
-
-- **Voice:** installable Linux-first Uno assistant, animated ghost, speech input/output, keyboard activation, action review and cancellation.
-- **Medium:** framework-neutral Semantic Application Model, deterministic navigation, voice menu projection and agent contracts.
-- **Uno adapter:** projects semantic metadata onto accessible Uno UI and binds authorized semantic actions to the application's commands.
-- **Reference applications:** Mail (minimum entry, one reliable voice workflow); Calendar and Documents are stretch demonstrations.
-- **Telekinesis adapter:** uses existing native accessibility automation for applications that do not adopt Medium.
-
-```mermaid
-flowchart TD
- A[Application semantic model] --> B[Visual Uno interface]
- A --> C[Contextual voice menus]
- A --> D[Structured agent tools]
- B --> E[Common command and authorization boundary]
- C --> E
- D --> E
- E --> F[Application state and outcome evidence]
- G[Existing apps] --> H[Telekinesis native accessibility adapter]
- H --> E
+```bash
+dotnet tool install -g TelekinesisVoice --prerelease
+telekinesis-voice doctor     # what works on this computer
+telekinesis-voice
 ```
 
-The native accessibility tree is the baseline, not replaced. App metadata enriches it with business intent; voice commands must never bypass app authorization.
+> The package is not on NuGet yet. Until then: `tools/pack-tool.sh`, then
+> `dotnet tool install -g TelekinesisVoice --prerelease --source artifacts/tool`.
 
-## Start here
+You need Linux with an X11 desktop and the .NET 10 SDK. Speech needs your own Azure Speech key; `doctor` says where it
+goes. Without one, you type. Then say, or type:
 
-1. Open `concept/index.html` locally in a browser for the interactive product walkthrough.
-2. Read [PRODUCT.md](docs/PRODUCT.md) and [SEMANTICS.md](docs/SEMANTICS.md) before implementation.
-3. Run the offline, standard-library-only specification simulator: `python3 tools/run_experiments.py`.
-4. Follow [ROADMAP.md](docs/ROADMAP.md), development instructions in [AGENTS.md](AGENTS.md), and [HANDOFF.md](HANDOFF.md).
+- "Open the message from Mom." "Tell her I will be there at one." "Send it."
+- "Save the photo and show it to me."
+- "Show me what you see." That is the X-ray.
+- "Be the cat."
 
-## Competition
+A small local model can help with less usual phrases: `TELEKINESIS_VOICE_MODEL=granite4:3b telekinesis-voice`, with
+[Ollama](https://ollama.com) running.
 
-New application work starts after December 18, 2026. The minimum entry is one actual Uno Mail workflow, not all proposed apps. See the [submission dossier](docs/UNO-TANK-SUBMISSION.md) for the release gate and the required materials. Target submission January 19, 2027; official deadline January 20 (11:59 PM ET). Finalist selection January 22; finals January 27. Use Uno Studio or Uno MCPs from the first screen. The competition accepts private projects, but requires the application to be new. Confirm reuse of our existing libraries and license boundaries with organizers before submission.
+## The keys
 
-[Official competition announcement](https://platform.uno/blog/uno-tank-5000-usd-in-prizes-and-topped-up-ai-credits-to-build-your-dream-app/)
+| Hold | It means |
+| --- | --- |
+| F + J | Talk. Let go when you are done. |
+| Space + J | Yes |
+| Space + F | No |
+| F + J + Space | Where am I? |
 
-## Licensing proposal — not adopted yet
+F and J have the bumps you can feel. The keys work while another window is in front.
 
-New independent semantic core and Uno SDK: Apache-2.0 proposed. Existing Telekinesis retains its AGPL-3.0/commercial dual license. Assistant licensing and distribution arrangement require owner approval and dependency review. No new license grant is made by this planning repository. See [LICENSING.md](docs/LICENSING.md).
+## What is in here
 
-Research and concept by Jose Manuel Ojeda (Joche Ojeda), with AI-assisted drafting. No endorsement by Uno Platform or contest sponsors is implied.
+| | |
+| --- | --- |
+| `src/TelekinesisVoice` | The mail app and the assistant, made with Uno Platform |
+| `src/Pathfinder` | A file explorer made with Uno, with a path you can paste into |
+| `src/TelekinesisVoice.Core` | What can be done and what is allowed, in plain C# |
+| `src/TelekinesisVoice.Tool` | The `telekinesis-voice` command |
+| [Telekinesis](https://github.com/egarim/telekinesis) | The engine that reads and uses the screen. A separate, older project |
+| `marketing/` | How the films are made, so that anyone can make them again |
+
+How it works, and what went wrong: [One front door](docs/press/article-2-how-it-works.md).
+Make your own app usable this way: [From 6 of 11 to 35 of 35](docs/press/article-3-repair-an-app.md).
+
+## Rules it keeps
+
+- **It never sends without a yes from a person.** An agent that presses "Confirm send" by itself is refused.
+- **It only writes what you said.** A model may choose a meaning from a list. It may not make up words.
+- **It checks.** "Saved" means that the file was read back.
+- **It listens only while you hold the keys.** The sound goes to the speech service you set up, and nowhere else.
+- The mail is sample mail. Nothing leaves the computer.
+
+## What it cannot do yet
+
+- It has not been tested with a screen reader, or by people who use one. It is not a certified accessibility product.
+- Linux with X11 only. Uno runs on Windows, macOS, phones and the web too; this assistant has not been tried there.
+- English only.
+- The confirmation stops an agent that uses the engine as intended. It is no protection against a malicious program.
+
+## Tests
+
+```bash
+dotnet run --project src/TelekinesisVoice.Conformance -- .   # 48 checks of the core
+python3 tools/run_experiments.py                             # the reference model of the rules
+tools/demo_check_linux.sh                                    # the real app, through the accessibility tree
+```
+
+They were run by the authors, and by nobody else so far.
+
+## Credits and licence
+
+Made for [UNO TANK 2027](docs/UNO-TANK-SUBMISSION.md) by Joche Ojeda, with AI tools that are
+[all listed](docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used). Uno Platform has not endorsed it.
+
+No licence has been chosen for this repository yet, so for now all rights are reserved; see
+[LICENSING.md](docs/LICENSING.md). The Telekinesis engine is AGPL-3.0 or commercial.

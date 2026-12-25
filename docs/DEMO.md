@@ -1,40 +1,42 @@
-# Launch narrative and UNO TANK entry
+# The pitch and the demo
 
-## Press release draft — hold until verified
+## Two minutes, live
 
-**Telekinesis Voice explores an accessibility-first way to build agent-ready software with Uno Platform.**
+| Time | On screen | Say |
+| --- | --- | --- |
+| 0:00 | The mail app, the assistant waves | "My test for an app is simple. Could our moms answer an email with it, without looking for the button?" |
+| 0:12 | Hold F and J: "Open the message from Mom." | (let it answer) |
+| 0:25 | "Tell her that I will be there at one, and I will bring the dessert." "Send it." "Yes." | "It asks before it sends. Always." |
+| 0:50 | "Show me what you see." | "There is no trick. No secret API. This is the accessibility tree that Uno publishes, the one screen readers use. The assistant gets this and nothing else." |
+| 1:05 | The agent opens Javier's message, answers, tries Confirm send | "So an agent can use it too. And this is where it gets told no. Sending needs a person." |
+| 1:22 | Uno Chefs, red X-ray, then blue | "Your own Uno Chefs. Six of eleven had a name. We changed only markup. Thirty-five of thirty-five." |
+| 1:40 | "Be the cat." | "And software is allowed to be fun." |
+| 1:48 | Tagline | "Build it once with Uno. Everyone can use it. By sight, by voice, or by agent. And if your mom can use it by voice, an agent can use it too." |
 
-A conventional application exposes a visual interface. Our proposed semantic application model also describes its purpose: what views exist, what users can do, and how outcomes can be verified. Telekinesis Voice turns those declarations into contextual voice menus and structured agent capabilities, with Uno as the first visual platform.
+Practise with a clock: the assistant's answers take about 25 of the 120 seconds. If the time is short, skip the cat.
 
-The project is intended to help people navigate software without relying on screen visibility, while giving developers a reusable path toward more understandable applications. It complements existing assistive technology and is being designed with explicit microphone controls and permission boundaries.
+## Before going live
 
-The concept is currently a design-stage prototype. Replace this sentence with independently verified implementation facts before publishing. Do not claim accessibility certification, universal computer control or guaranteed offline support.
+1. `telekinesis-voice doctor`: everything `ok`, also the speech service.
+2. Say one sentence into the real microphone in the real room.
+3. Start the app new, so the mail is unread. Start Chefs, signed in, behind it.
+4. Have `artifacts/films/entry.mp4` open and paused, for when the network goes.
+5. If the network goes: type the same sentences. Everything except speech works without it.
 
-## 90-second submission video plan
+## Questions people will ask
 
-0–10: Hook — "Why should someone have to understand a complex screen to use software?"
-10–23: Show new Uno Mail app and its contextual semantic menu; identify a synthetic demo.
-23–42: Keyboard activation, voice request to find Javier's message. Demonstrate native context and actual readback.
-42–58: Prepare a reply and reject send; show draft persisted, no messages sent.
-58–70: Switch to calendar, create a local appointment draft, confirm and verify save.
-70–80: Show a real external Linux application controlled through Telekinesis if validated; otherwise show semantic inspector and a verified flow.
-80–90: "One application. Three ways to interact." show Uno MCP development evidence in supporting materials; submission video itself focuses on application.
+**Isn't this just a screen reader?** No, and it does not replace one. A screen reader reads the screen to you. This does a
+task for you. Both need the same names, so work for one helps the other.
 
-Record captions; communicate status both visually and through audio; no personal data or fabricated timestamps/metrics. Record actual app, not concept prototype.
+**Why not an MCP server in the app?** Engine users can connect through MCP. The app has no special server of its own,
+because that would only help agents, and nobody would notice when it stops matching the screen.
 
-## Two-minute finalist pitch (draft)
+**Is it safe to let an agent press buttons?** The app says which buttons need a person, and the engine refuses those
+without a yes. That stops a well-behaved agent from acting without asking. It does not stop malware.
 
-Imagine an email application with hundreds of controls. The person using it does not need to hear every control narrated. They want to achieve something: find a message, create an appointment, prepare a reply.
+**Does it work with other apps?** It can X-ray and press in apps that publish names. The spoken tasks are made for the
+mail app and the explorer.
 
-We asked whether software could communicate its meaning, rather than simply presenting a screen. Our design extends the same metadata principles developers know from application frameworks into a language for people and AI agents.
+**Is it accessible?** We think it is better than most, and we have not proved it: no screen reader user has tested it yet.
 
-Telekinesis Voice uses an application model with views, actions, context and permissions. Uno gives us a beautiful visual interface; the same semantic metadata produces guided voice navigation and structured agent capabilities. Routine commands are deterministic. An AI agent is optional for complex intentions. Existing applications can still be approached through native accessibility.
-
-[Insert live, verified demo and actual results here.]
-
-Our goal is not to replace screen readers. It is to help developers create software that people can interact with in more than one way. One application. Three ways to interact.
-
-## Organizer clarification email (draft only)
-To: info@platform.uno
-Subject: [UNO TANK] Eligibility question — Telekinesis Voice
-We are planning a new Uno application begun after December 18, 2026. The new assistant, semantic application model/voice navigation, and reference apps will be built using Uno MCPs. We propose to use our existing AGPL/commercial Telekinesis automation engine as a separately versioned library, plus any necessary existing accessibility bridge. Does this satisfy the rule permitting open-source libraries, and may the integrated assistant with reference apps be entered as one submission? We will disclose dependencies and preserve licenses. Thank you.
+**What is AI in it?** Speech, and an optional small model on your computer. Simple phrases use plain rules.

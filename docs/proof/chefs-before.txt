@@ -1,0 +1,35 @@
+Chefs: 6 of 11 controls have a name. 5 errors, 24 warnings.
+  error   no-name            push button
+  error   no-name            push button
+  error   no-name            toggle button near "Avocado Toast"
+  error   no-name            toggle button near "Fresh Salad Thaid"
+  error   no-name            toggle button near "Salmon Tomato Sauce"
+  warning picture-no-name    picture
+  warning picture-no-name    picture near "Avocado Toast"
+  warning picture-no-name    picture near "Fresh Salad Thaid"
+  warning picture-no-name    picture near "Salmon Tomato Sauce"
+  warning picture-no-name    picture near "Fresh Salad Pasta"
+  warning card-not-a-control 4 x cards near "Avocado Toast, Fresh Salad Thaid, Salmon Tomato Sauce"
+  warning picture-no-name    picture near "Breakfast"
+  warning picture-no-name    picture near "Lunch"
+  warning picture-no-name    picture near "Dinner"
+  warning picture-no-name    picture near "Snack"
+  warning picture-no-name    picture near "Healthy"
+  warning picture-no-name    picture near "Chinese"
+  warning picture-no-name    picture near "Dessert"
+  warning picture-no-name    picture
+  warning card-not-a-control 7 x cards near "Breakfast, Lunch, Dinner"
+  warning picture-no-name    picture near "Avocado Toast"
+  warning picture-no-name    picture near "Fresh Salad Thaid"
+  warning picture-no-name    picture near "Avocado Salad"
+  warning picture-no-name    picture near "Hasselback Potatoes"
+  warning picture-no-name    picture near "Salmon Tomato Sauce"
+  warning picture-no-name    picture near "Fresh Salad Pasta"
+  warning picture-no-name    picture near "Circle Cake"
+  warning card-not-a-control 7 x cards near "Avocado Toast, Fresh Salad Thaid, Avocado Salad"
+  warning same-name          2 x push button "View all"
+
+  no-name: Give it an accessible name that says what it does (XAML: AutomationProperties.Name).
+  picture-no-name: Name what it shows, or take it out of the tree if it is only decoration (XAML: AutomationProperties.Name, or AccessibilityView="Raw").
+  card-not-a-control: If a tap on one does something, only a pointer can do it: make each card a button or a list item with a name.
+  same-name: Several have this name, so asking for it by name is a guess: say which one ("View all recipes").

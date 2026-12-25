@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "application": "Telekinesis Voice",
+  "views": {
+    "Message": {
+      "elements": [
+        { "semanticId": "mail.reply", "role": "button", "name": "Reply", "intent": "mail.reply", "risk": "read", "actions": ["invoke"] },
+        { "semanticId": "mail.attachment.save", "role": "button", "name": "Save attachment", "intent": "mail.attachment.save", "risk": "write", "description": "Writes a new file in Downloads. Never replaces one.", "actions": ["invoke"] },
+        { "semanticId": "mail.archive", "role": "button", "name": "Archive", "intent": "mail.archive", "risk": "write", "actions": ["invoke"] },
+        { "semanticId": "assistant.archive", "role": "button", "name": "Archive it", "intent": "mail.archive", "risk": "write", "actions": ["invoke"] }
+      ]
+    },
+    "Compose": {
+      "elements": [
+        { "semanticId": "mail.draft.save", "role": "button", "name": "Save as draft", "intent": "mail.draft.save", "risk": "write", "actions": ["invoke"] },
+        { "semanticId": "mail.send.ask", "role": "button", "name": "Send…", "intent": "mail.send.ask", "risk": "read", "description": "Asks for a yes; sends nothing by itself.", "actions": ["invoke"] },
+        { "semanticId": "mail.send.confirm", "role": "button", "name": "Confirm send", "intent": "mail.send", "risk": "privileged", "requiresConfirmation": true, "actions": ["invoke"] },
+        { "semanticId": "mail.draft.discard", "role": "button", "name": "Discard draft", "intent": "mail.draft.discard", "risk": "destructive", "requiresConfirmation": true, "actions": ["invoke"] },
+        { "semanticId": "assistant.confirm", "role": "button", "name": "Confirm", "intent": "mail.send", "risk": "privileged", "requiresConfirmation": true, "actions": ["invoke"] },
+        { "semanticId": "assistant.cancel", "role": "button", "name": "Cancel", "intent": "mail.draft.discard", "risk": "destructive", "requiresConfirmation": true, "actions": ["invoke"] }
+      ]
+    }
+  }
+}
