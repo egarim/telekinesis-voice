@@ -87,7 +87,8 @@
     </VisualStateManager.VisualStateGroups>
 
     <!-- The message list: always there, so the person never loses their place. -->
-    <Border x:Name="InboxPanel" Style="{StaticResource Pane}" Padding="16,18" AutomationProperties.Name="Inbox">
+    <!-- No name for the pane: a screen reader reads every loose text in a pane with a name. The list in it has one. -->
+    <Border x:Name="InboxPanel" Style="{StaticResource Pane}" Padding="16,18">
       <Grid RowSpacing="14">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
