@@ -23,7 +23,8 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         MainWindow = new Window { Title = "Telekinesis Voice" };
-        MainWindow.AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1360, Height = 880 });
+        // In a browser there is one window, it is the page's, and nothing can float beside it.
+        if (!OperatingSystem.IsBrowser()) MainWindow.AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1360, Height = 880 });
 #if DEBUG
         MainWindow.UseStudio();
 #endif
@@ -52,10 +53,10 @@ public partial class App : Application
             rootFrame.Navigate(sheet ? typeof(MascotSheet) : typeof(MainPage), args.Arguments);
         }
 
-        MainWindow.SetWindowIcon();
+        if (!OperatingSystem.IsBrowser()) MainWindow.SetWindowIcon();
         // Ensure the current window is active
         MainWindow.Activate();
-        if (rootFrame.Content is MainPage page && !Environment.GetCommandLineArgs().Contains("--no-companion"))
+        if (rootFrame.Content is MainPage page && !OperatingSystem.IsBrowser() && !Environment.GetCommandLineArgs().Contains("--no-companion"))
             page.Attach(new Companion(MainWindow));
     }
 

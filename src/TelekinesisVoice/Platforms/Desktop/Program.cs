@@ -11,7 +11,8 @@ internal class Program
 
         var host = UnoPlatformHostBuilder.Create()
             .App(() => new App())
-            .UseX11()
+            // Not Vulkan: when another program takes the graphics card, its windows stop drawing for good (seen with a language model loading).
+            .UseX11(x => x.DisableRenderingBackends(X11RenderingBackend.Vulkan))
             .UseLinuxFrameBuffer()
             .UseMacOS()
             .UseWin32()

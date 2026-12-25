@@ -1,11 +1,11 @@
 {
   "scope": "C# core: structured actions and deterministic phrases. Not tested here: Uno UI, audio, speech services, AT-SPI/Orca, humans, real mail.",
   "runtime": ".NET 10.0.3 on Ubuntu 24.04.4 LTS",
-  "passed": 49,
-  "total": 49,
+  "passed": 51,
+  "total": 51,
   "resolverLatencyMs": {
-    "p50": 0.0028,
-    "p95": 0.009,
+    "p50": 0.0061,
+    "p95": 0.0183,
     "runs": 2000
   },
   "results": [
@@ -346,9 +346,23 @@
       "problems": []
     },
     {
+      "id": "G01",
+      "name": "Setup: only the person can read the key, bad input is refused, and a picture becomes a mascot with a name",
+      "kind": "setup",
+      "result": "PASS",
+      "problems": []
+    },
+    {
       "id": "E03",
       "name": "Pasted paths, complaints and X-ray phrases are read as meant",
       "kind": "phrases",
+      "result": "PASS",
+      "problems": []
+    },
+    {
+      "id": "E04",
+      "name": "The tree as text shows every named thing and what changed",
+      "kind": "tree",
       "result": "PASS",
       "problems": []
     }
