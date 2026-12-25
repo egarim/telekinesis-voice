@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
+using Microsoft.UI.Xaml.Media.Imaging;
 using TelekinesisVoice.Core;
 
 namespace TelekinesisVoice.Controls;
@@ -17,14 +18,15 @@ public sealed partial class Mascot : UserControl
     public static readonly DependencyProperty ShellProperty = DependencyProperty.Register(
         nameof(Shell), typeof(Brush), typeof(Mascot), new PropertyMetadata(new SolidColorBrush(ColorFor(AssistantMood.Idle, MascotKind.Caret))));
 
-    /// <summary>Who the assistant is now; every drawing of it follows. A drawing with its own <see cref="Kind"/> does not.</summary>
-    public static MascotKind Current { get => _current; set { _current = value; CurrentChanged?.Invoke(); } }
-    private static MascotKind _current;
+    /// <summary>Who the assistant is now; every drawing of it follows. A drawing with its own <see cref="Look"/> does not.</summary>
+    public static MascotLook Current { get => _current; set { _current = value; CurrentChanged?.Invoke(); } }
+    private static MascotLook _current = MascotLook.BuiltIn[0];
     private static event Action? CurrentChanged;
 
-    /// <summary>Set to draw one character whoever is chosen, for the design sheet.</summary>
-    public MascotKind? Kind { get; set; }
-    private MascotKind Who => Kind ?? Current;
+    /// <summary>Set to draw one character whoever is chosen, for a choice of them.</summary>
+    public MascotLook? Look { get; set; }
+    private MascotKind Who => (Look ?? Current).Kind;
+    private static readonly Dictionary<string, BitmapImage> Pictures = new();
 
     private readonly bool _animate;
     private bool _measured;
@@ -60,6 +62,14 @@ public sealed partial class Mascot : UserControl
         Show(FolderBody, Who == MascotKind.Folder);
         Show(ToastBody, Who == MascotKind.Toast);
         Show(ChefHat, Who == MascotKind.Toast);
+        // A look somebody made: a body for our face, or a complete drawing of theirs with nothing of ours on it.
+        var body = Who == MascotKind.Own ? (Look ?? Current).Body : null;
+        var whole = Who == MascotKind.Own && body is null ? (Look ?? Current).Whole(Speaking ? "speaking" : m.ToString().ToLowerInvariant()) : null;
+        OwnBody.Source = Load(body);
+        OwnWhole.Source = Load(whole);
+        Show(OwnBody, body is not null);
+        Show(OwnWhole, whole is not null);
+        Show(Drawn, whole is null);
         Show(Legs, Who != MascotKind.Ghost); // it floats
         Visor.RadiusX = Visor.RadiusY = Who switch { MascotKind.Ghost => 40, MascotKind.Cat => 32, _ => 11 };
         Show(ArmsUp, m == AssistantMood.Happy);
@@ -93,6 +103,14 @@ public sealed partial class Mascot : UserControl
         Play(Hop, m == AssistantMood.Happy);
     }
 
+    /// <summary>Each file once. Somebody who changes a picture starts the assistant again, or picks the look again.</summary>
+    private static BitmapImage? Load(string? file)
+    {
+        if (file is null) return null;
+        var key = $"{file}|{File.GetLastWriteTimeUtc(file).Ticks}";
+        return Pictures.TryGetValue(key, out var picture) ? picture : Pictures[key] = new BitmapImage(new Uri(file));
+    }
+
     private static void Show(UIElement e, bool on) => e.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
     private static void Play(Storyboard s, bool on) { s.Stop(); if (on) s.Begin(); }
 
@@ -113,6 +131,7 @@ public sealed partial class Mascot : UserControl
             MascotKind.Ghost => Rgb(0x5B, 0xC4, 0xBE),
             MascotKind.Folder => Rgb(0x4F, 0xB0, 0xE8),
             MascotKind.Toast => Rgb(0xC9, 0x8A, 0x4B),
+            MascotKind.Own => Rgb(0x7C, 0x8A, 0xA8),
             _ => Rgb(0x6F, 0x97, 0xF5),
         },
     };

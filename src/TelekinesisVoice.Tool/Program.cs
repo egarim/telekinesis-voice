@@ -1,6 +1,7 @@
 // The `telekinesis-voice` command: starts the assistant and its helpers, and says plainly what is missing.
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using TelekinesisVoice.Core;
 
 var root = AppContext.BaseDirectory;
 var app = Path.Combine(root, "app", "TelekinesisVoice.dll");
@@ -15,6 +16,9 @@ return args.FirstOrDefault() switch
     "version" or "--version" => Version(),
     "doctor" => Doctor(),
     "engine" => Run(engine, args[1..], wait: true),
+    "setup" => Start(["--setup", .. args[1..]]),
+    "hood" => Start(["--hood", .. args[1..]]),
+    "mascot" => Mascot(args[1..]),
     "files" => Ready() ? Run(explorer, args[1..], wait: false) : 1,
     "start" => Start(args[1..]),
     null => Start([]),
@@ -26,17 +30,40 @@ int Help()
 {
     Console.WriteLine("""
         telekinesis-voice                 start the assistant and the sample mail app
-        telekinesis-voice --mascot=cat    start with another look: caret, cat, ghost, folder, toast
+        telekinesis-voice --mascot=cat    start with another look: caret, cat, ghost, folder, toast, or your own
+        telekinesis-voice setup           the voice, the three keys, the microphone and the look, step by step
+        telekinesis-voice mascot add pizza ~/Pictures/pizza.png
+                                          a mascot of your own; then say "Be the pizza"
+        telekinesis-voice hood            start with a window that shows how it all works
         telekinesis-voice --theme=light   light or dark
         telekinesis-voice files [folder]  open the file explorer
         telekinesis-voice doctor          what works on this computer, and what is missing
         telekinesis-voice engine ...      the Telekinesis engine, for example:
                                           telekinesis-voice engine check --app "Telekinesis Voice"
 
-        Hold F and J together to talk. Without a speech service you type instead.
+        Three keys, found without looking (F and J have bumps):
+          F + J hold, and talk      Space + J  yes      Space + F  no, stop, back
+          all three                 where am I, and what can I say?
+
+        Without a speech service you type instead.
         Everything runs on sample mail. Nothing is ever really sent.
         """);
     return 0;
+}
+
+int Mascot(string[] rest)
+{
+    var shelf = new MascotShelf(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "telekinesis-voice", "mascots"));
+    if (rest is ["add", var name, var picture])
+    {
+        if (shelf.Add(name, picture) is { } problem) { Console.Error.WriteLine(problem); return 1; }
+        Console.WriteLine($"Hello, {name}. Say \"Be the {name}\", or start with: telekinesis-voice --mascot={name}");
+        Console.WriteLine($"The picture works best at 840 x 1000 with a transparent background. It is in {Path.Combine(shelf.Folder, name)}");
+        return 0;
+    }
+    if (rest is [] or ["list"]) { Console.WriteLine(string.Join(Environment.NewLine, shelf.All().Select(m => m.Name))); return 0; }
+    Console.Error.WriteLine("Use it like this: telekinesis-voice mascot add pizza ~/Pictures/pizza.png");
+    return 2;
 }
 
 int Version()
@@ -107,7 +134,7 @@ int Doctor()
     Say(Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") != "wayland", "an X11 desktop", "on Wayland the talk keys and the floating assistant are untested");
     Say(Ask("arecord", "-l")?.Contains("card ") == true, "a microphone", "type instead of talking (needs alsa-utils)");
     var azure = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "telekinesis-voice", "azure-speech.env");
-    Say(File.Exists(azure) || Environment.GetEnvironmentVariable("AZURE_SPEECH_KEY") is { Length: > 0 }, "a speech service", $"type instead of talking (put AZURE_SPEECH_KEY and AZURE_SPEECH_REGION in {azure})");
+    Say(File.Exists(azure) || Environment.GetEnvironmentVariable("AZURE_SPEECH_KEY") is { Length: > 0 }, "a speech service", $"type instead of talking, or run: telekinesis-voice setup");
     Say(Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 }, "a language model on this computer", "simple phrases still work (set TELEKINESIS_VOICE_MODEL to the name of an Ollama model)");
     return must ? 0 : 1;
 }

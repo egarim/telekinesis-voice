@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using TelekinesisVoice.Agent;
 using TelekinesisVoice.Core;
 using TelekinesisVoice.Voice;
 using Windows.System;
@@ -15,7 +16,7 @@ public sealed partial class MainPage : Page
 {
     private readonly Workspace _workspace;
     private readonly JsonMailStore _store;
-    private readonly IVoiceProvider _voice;
+    private IVoiceProvider _voice = null!; // set by UseVoice, and again when the setup finds a better one
     private CancellationTokenSource? _speaking;
     private readonly DispatcherTimer _reaction = new() { Interval = TimeSpan.FromSeconds(4) };
     private readonly TalkKeys? _talkKeys;
@@ -27,7 +28,7 @@ public sealed partial class MainPage : Page
     private readonly TelekinesisEyes _eyes = new();
     private readonly HeardLog _heard;
     private readonly string _mascotFile, _downloads;
-    private readonly LocalModel? _model;
+    private readonly ChatUnderstanding? _model;
     private CancellationTokenSource? _thinking;
     private XRay? _xray;
     private bool _xrayOpening;
@@ -52,21 +53,17 @@ public sealed partial class MainPage : Page
         _mascotFile = Path.Combine(dataDir, "mascot.txt");
         Directory.CreateDirectory(dataDir);
         var asked = args.FirstOrDefault(a => a.StartsWith("--mascot="))?["--mascot=".Length..];
-        if (Enum.TryParse<MascotKind>(asked ?? (File.Exists(_mascotFile) ? File.ReadAllText(_mascotFile) : ""), ignoreCase: true, out var who) && Enum.IsDefined(who)) Controls.Mascot.Current = who;
+        if (_shelf.Find(asked ?? (File.Exists(_mascotFile) ? File.ReadAllText(_mascotFile) : "")) is { } who) Controls.Mascot.Current = who;
+        _setupDone = Path.Combine(dataDir, "setup-done.txt");
         _heard = new HeardLog(Environment.GetCommandLineArgs().Contains("--no-log") ? null : Path.Combine(dataDir, "heard.jsonl"));
         _workspace = new Workspace(Fixture.Demo, _store, new FolderFileStore(_downloads = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")));
         // The model for what the rules do not know: TELEKINESIS_VOICE_MODEL names one that Ollama has here. Without it, rules only.
-        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 } name) { _model = new LocalModel(name); _ = _model.WarmAsync(_workspace, new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token); }
+        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_MODEL") is { Length: > 0 } name) { _model = ChatUnderstanding.Local(name); _ = _model.WarmAsync(_workspace, new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token); }
         _list = new MovingList(MessageList, NewRow);
         _typing.Tick += (_, _) => { _typing.Stop(); FilterAsTyped(); };
-        _voice = (args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice();
-        ProviderText.Text = $"Voice: {_voice.Name}. Sample mail: no message leaves this computer.{(_voice.CanListen ? " Your voice goes to that service only while you talk." : "")}";
-        if (!_voice.CanListen) { TalkButton.Visibility = Visibility.Collapsed; MicText.Text = "No microphone: type a command"; }
-        _voice.Heard += (loudness, open) => DispatcherQueue.TryEnqueue(() => Hear(loudness, open));
-        SetSpeaking(_voice.CanSpeak && !args.Contains("--quiet"));
-        SpeakButton.Visibility = Shown(_voice.CanSpeak);
+        UseVoice((args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice());
         if (!args.Contains("--no-talk-keys"))
-            _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)));
+            _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)), k => DispatcherQueue.TryEnqueue(() => _setup?.Held(k)));
         PreviewKeyDown += OnPreviewKeyDown;
         PreviewKeyUp += (_, e) => _typedTalkKeys.Remove(e.Key);
         if (args.Contains("--theme=dark")) SetTheme(ElementTheme.Dark);
@@ -83,6 +80,8 @@ public sealed partial class MainPage : Page
             _workspace.Execute(new ActionRequest("openInbox"), Modality.Visual);
             _startup = _workspace.Log[^1];
             // After the list has drawn its rows: an empty list cannot take the focus.
+            if (args.Contains("--hood")) DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => SwitchHood(true, null));
+            if (args.Contains("--setup") || (!File.Exists(_setupDone) && !args.Contains("--no-setup"))) { DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => OpenSetup(0)); return; }
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => (MessageList.ContainerFromIndex(0) as Control)?.Focus(FocusState.Programmatic));
         };
         Unloaded += (_, _) => { _talkKeys?.Dispose(); _eyes.Dispose(); _model?.Dispose(); };
@@ -118,8 +117,16 @@ public sealed partial class MainPage : Page
         HeardText.Text = source switch { Modality.Typed => $"You typed: {phrase}", Modality.Voice => $"You said: {phrase}", _ => $"You chose: {phrase}" };
         HeardText.Visibility = Visibility.Visible;
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        var screen = LocalModel.Screen(_workspace);
-        void Note(string result, string by, string did) => _heard.Add(new(DateTimeOffset.Now, phrase, source.ToString(), screen, result, by, did, SaidText.Text, clock.ElapsedMilliseconds));
+        var screen = Briefing.Screen(_workspace);
+        Meaning? meaning = null;
+        long thought = 0;
+        void Note(string result, string by, string did)
+        {
+            _heard.Add(new(DateTimeOffset.Now, phrase, source.ToString(), screen, result, by, did, SaidText.Text, clock.ElapsedMilliseconds));
+            _hood?.Understood(by, meaning, _model?.Name ?? "", thought);
+            _hood?.Done(did, result, _workspace.Pending is not null, SaidText.Text, _voice.CanSpeak && _speakAloud ? $"Text to speech: {_voice.Name}" : "Shown as text");
+        }
+        _hood?.Heard(phrase, source, _voice.Name);
 
         if (HeardPhrases.IsComplaint(phrase))
         {
@@ -134,7 +141,8 @@ public sealed partial class MainPage : Page
             Note("done", "rules", command.ToString());
             return;
         }
-        if (MascotPhrases.Resolve(phrase, Controls.Mascot.Current) is { } friend) { Become(friend); Note("done", "rules", $"mascot {friend}"); return; }
+        if (MascotPhrases.Resolve(phrase, Controls.Mascot.Current, _shelf.All()) is { } friend) { Become(friend); Note("done", "rules", $"mascot {friend.Name}"); return; }
+        if (_workspace.Pending is null && SetupPhrases.Resolve(phrase) is { } page) { OpenSetup(page); Note("done", "rules", "setup"); return; }
         if (_workspace.Pending is null && ShowPhrases.Resolve(phrase) is { } first)
         {
             if (first.Length > 0)
@@ -148,6 +156,7 @@ public sealed partial class MainPage : Page
             Note("done", "rules", first.Length > 0 ? $"{first}, show" : "show file");
             return;
         }
+        if (_workspace.Pending is null && HoodPhrases.Resolve(phrase) is { } hood) { SwitchHood(hood.On, hood.App); _hood?.Heard(phrase, source, _voice.Name); Note("done", "rules", hood.On ? "open the hood" : "close the hood"); return; }
         if (XRayPhrases.Resolve(phrase) is { } look) { await SwitchXRay(look.On, look.App); Note("done", "rules", look.On ? $"xray {look.App}" : "xray off"); return; }
 
         var resolution = PhraseResolver.Resolve(phrase, _workspace);
@@ -157,8 +166,8 @@ public sealed partial class MainPage : Page
         {
             var mine = _thinking = new CancellationTokenSource(TimeSpan.FromSeconds(12));
             Face(AssistantMood.Thinking);
-            Meaning? meaning = null;
             try { meaning = await _model.ReadAsync(phrase, _workspace, mine.Token); } catch (OperationCanceledException) { }
+            thought = clock.ElapsedMilliseconds;
             if (_thinking != mine) { Note("dropped", "nobody", ""); return; } // something else was said meanwhile
             _thinking = null;
             if (meaning is not null && _workspace.Pending is null)
@@ -182,10 +191,10 @@ public sealed partial class MainPage : Page
         Note(last.Refused ? "refused" : "done", by, string.Join(", ", resolution.Requests.Select(r => r.Argument is { Length: > 0 } a ? $"{r.Action}({a})" : r.Action)));
     }
 
-    private void Become(MascotKind who)
+    private void Become(MascotLook who)
     {
         Controls.Mascot.Current = who;
-        try { File.WriteAllText(_mascotFile, who.ToString()); } catch (IOException) { } // it will be the first one next time
+        try { File.WriteAllText(_mascotFile, who.Name); } catch (IOException) { } // it will be the first one next time
         Say(MascotPhrases.Greeting(who), AssistantMood.Happy);
     }
 
@@ -238,6 +247,25 @@ public sealed partial class MainPage : Page
         finally { _xrayOpening = false; }
     }
 
+    // ---- Under the hood -------------------------------------------------------------------------------------
+
+    private Hood? _hood;
+
+    private void OnHood(object s, RoutedEventArgs e) => SwitchHood(_hood is null, null);
+
+    private void SwitchHood(bool on, string? app)
+    {
+        if (!on) { _hood?.Close(); Say("Closed. You do not need to know any of it."); return; }
+        if (_hood is null)
+        {
+            _hood = new Hood(app ?? TelekinesisEyes.Self, _eyes);
+            _hood.Closed += () => _hood = null;
+            _companion?.Raise();
+        }
+        else _hood.App = app ?? TelekinesisEyes.Self;
+        Say("This is how it works: your sentence on top, and the tree below.");
+    }
+
     // ---- Speech --------------------------------------------------------------------------------------------
 
     /// <summary>The assistant steps out onto the desktop: one body, so the panel keeps the words and gives up the drawing.</summary>
@@ -287,13 +315,13 @@ public sealed partial class MainPage : Page
     /// <summary>One voice at a time: the previous answer has really stopped before the next one starts.</summary>
     private async Task SpeakAfter(Task previous, string text, CancellationTokenSource cts)
     {
-        await previous;
+        try { await previous; } catch (Exception e) { Console.Error.WriteLine($"speech: {e}"); } // one that failed must not silence the rest
         if (cts.IsCancellationRequested) return;
         Mascot.Speaking = true;
         Reflect();
         try { await _voice.SpeakAsync(text, cts.Token); if (_voice.CanSpeak && !cts.IsCancellationRequested) _workspace.WasHeard(text); }
         catch (OperationCanceledException) { }
-        catch (Exception e) { if (_speaking == cts) SaidText.Text = $"{text}  (speech failed: {e.Message})"; }
+        catch (Exception e) { Console.Error.WriteLine($"speech: {e.Message}"); if (_speaking == cts) SaidText.Text = $"{text}  (speech failed: {e.Message})"; }
         if (_speaking == cts) StopSpeaking();
     }
 
@@ -326,6 +354,11 @@ public sealed partial class MainPage : Page
         catch (Exception e) { problem = e.Message; }
         _recognising = false;
         SetMic(false);
+        if (_setup is { TakesWords: true } trying)
+        {
+            if (!string.IsNullOrWhiteSpace(text)) { trying.Understood(text); Say($"I heard: {text}", AssistantMood.Happy); return; }
+            trying.NotUnderstood(problem ?? "I heard no words. Is the right microphone chosen in your sound settings?");
+        }
         if (problem is not null) Say($"Speech recognition failed: {problem}", AssistantMood.Sorry);
         else if (string.IsNullOrWhiteSpace(text))
             Say(_check.State == MicrophoneState.Hearing ? "I heard you, but could not make out the words. Please try again."
@@ -489,6 +522,7 @@ public sealed partial class MainPage : Page
         Meter.Add(_check.Level);
         Mascot.SetLevel(_check.Level);
         _companion?.SetLevel(_check.Level);
+        if (_setup is { TakesWords: true }) _setup.Level(_check.Level, MicWords(_check.State));
         if (state == before) return;
         MicText.Text = MicWords(state);
         Face(state is MicrophoneState.Ready or MicrophoneState.Hearing ? AssistantMood.Listening : AssistantMood.Checking);
@@ -507,6 +541,9 @@ public sealed partial class MainPage : Page
     {
         KeepTalkKeysOut();
         _keysHeld = gesture == KeyGesture.TalkStart;
+        // In the setup the keys are only tried out; talking works on the page that listens.
+        if (_setup is { TakesKeys: true }) { _setup.Tried(gesture); return; }
+        if (_setup is not null && (!_setup.TakesWords || gesture is not (KeyGesture.TalkStart or KeyGesture.TalkStop))) { if (_listening) CancelListening(); else StopSpeaking(); return; }
         switch (gesture)
         {
             case KeyGesture.TalkStart:
@@ -527,20 +564,21 @@ public sealed partial class MainPage : Page
                 else Run(new ActionRequest("back"), Modality.Keys);
                 break;
             case KeyGesture.Where:
+                CancelListening(aloud: false); // Space came down while talking: the question counts, not the half sentence
                 var where = Run(new ActionRequest("where"), Modality.Keys, speak: false).Speech;
                 Say($"{where} {Run(new ActionRequest("help"), Modality.Keys, speak: false).Speech}");
                 break;
         }
     }
 
-    private void CancelListening()
+    private void CancelListening(bool aloud = true)
     {
         _keysHeld = false;
         if (!_listening) return;
         _voice.CancelListening();
         SetMic(false);
         _byKeys = false;
-        Say("Stopped listening.");
+        if (aloud) Say("Stopped listening.");
     }
 
     /// <summary>The talk keys are letters too. Remember the text box as it was before them.</summary>

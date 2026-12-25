@@ -20,7 +20,7 @@ Status: built and running on the Linux demo machine. The key assignments are a p
   than the room. The meter shows loudness above the room, so a fan alone does not move it.
 - Sound is kept in memory only, and goes to the speech service when the keys are let go.
 
-## The three keys (proposal)
+## The three keys
 
 Two or three keys held together for 0.3 s. One key alone, and normal typing, do nothing special.
 
@@ -30,7 +30,6 @@ Two or three keys held together for 0.3 s. One key alone, and normal typing, do 
 | Space + J | yes, only as the answer to a question |
 | Space + F | no / stop / back; never deletes anything |
 | F + J + Space | where am I, what can I say |
-| Space while talking | never mind |
 
 Known limit: in another program's text field the first letters ("fj") are still typed. X11 only; not tried on Wayland or Windows.
 

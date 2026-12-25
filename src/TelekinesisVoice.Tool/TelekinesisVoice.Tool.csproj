@@ -17,6 +17,9 @@
     <Payload Condition="'$(Payload)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\tool\payload</Payload>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\TelekinesisVoice.Core\TelekinesisVoice.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="$(Payload)\**" Pack="true" PackagePath="tools\net10.0\any" Visible="false" />
   </ItemGroup>
