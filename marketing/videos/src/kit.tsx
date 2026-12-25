@@ -51,7 +51,7 @@ export const Subtitles = ({ shots, size, style }: { shots: Shot[]; size: number;
   const t = useCurrentFrame() / FPS; const all = heard(shots); const now = [...all].reverse().find(x => t >= x.at - 0.05 && t < x.at + x.len + 0.35);
   if (!now) return null; const person = now.who === 'person';
   return <div style={{ fontSize: size, lineHeight: 1.3, fontWeight: 600, background: person ? '#ffffff' : '#1d2c60', color: person ? '#141c38' : C.text, border: `3px solid ${person ? '#fff' : C.blue}`, borderRadius: size * 0.6, padding: `${size * 0.42}px ${size * 0.7}px`, textWrap: 'balance', ...style }}>
-    <span style={{ fontSize: size * 0.62, fontWeight: 700, color: person ? '#4c5a8a' : C.blue, display: 'block' }}>{person ? 'Person' : 'Assistant'}</span>{now.text}</div>;
+    <span style={{ fontSize: size * 0.62, fontWeight: 700, color: person ? '#4c5a8a' : C.blue, display: 'block' }}>{person ? 'Person' : now.who === 'reader' ? 'Orca, a screen reader: its real words' : 'Assistant'}</span>{now.text}</div>;
 };
 
 /** The two keys, while they are held. */

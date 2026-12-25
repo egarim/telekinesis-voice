@@ -17,33 +17,11 @@ export const reply = (v: View): Shot[] => [at(2, 1.3, 0.8, v), at(3, 0.4, 0.3, v
 export const send = (v: View): Shot[] => [at(4, 1.1, 0.7, v), at(5, 0.4, 0.3, v), at(6, 1.0, 0.7, v), at(7, 0.4, 0.5, v)];
 const xray = (v: View, to?: View, after = 1.2): Shot[] => [at(8, 1.1, 0.5, v), at(9, 0.4, after, v, to, [3, 5])];
 const cat = (v: View): Shot[] => [at(12, 1.0, 0.6, v), at(13, 0.4, 0.4, v)];
-const AGENT = [[18.6, 20.6], [22.8, 24.6], [26.6, 28.4], [35.6, 37.4], [41.4, 43.0], [45.4, 47.4]] as const;
-const agent = (v: View, mute = true): Shot[] => AGENT.map(([a, b]): Shot => ({ take: 'agent', a, b, view: v, mute }));
+const AGENT = [[17.0, 18.4], [21.0, 22.6], [24.2, 25.8], [27.4, 28.8], [31.2, 32.8], [34.2, 37.6]] as const;
+export const agent = (v: View, mute = true): Shot[] => AGENT.map(([a, b]): Shot => ({ take: 'agent', a, b, view: v, mute }));
 export const photo = (v: View, to: View): Shot[] => [at(16, 1.1, 0.6, v), { ...at(17, 0.3, -0.2, v) }, at(18, 1.6, 1.0, v, to, [0.6, 1.8])];
 
 export const Brand = ({ size, style }: { size: number; style?: object }) => <div style={{ fontSize: size, fontWeight: 700, color: C.grey, ...style }}>Telekinesis Voice <span style={{ color: C.blue }}>· made with Uno Platform</span></div>;
-
-// ---- The entry: only the app, under 90 seconds ----
-const E = { mom: mom(ALL), reply: reply(ALL), send: send(ALL), xray: xray(ALL), agent: agent(ALL), cat: cat(ALL), photo: photo(ALL, ALL), end: [{ take: 'mail', a: S[18]! + 4.6, b: S[18]! + 10.1, view: ALL }] as Shot[] };
-const entry: Shot[] = Object.values(E).flat();
-export const entrySeconds = seconds(entry);
-const starts = (() => { let at = 0; return Object.fromEntries(Object.entries(E).map(([k, s]) => { const v = [at, seconds(s)] as const; at += v[1]; return [k, v]; })) as Record<keyof typeof E, readonly [number, number]>; })();
-const SAID: [Name, number][] = [['e1', 0.5], ['e2', 8.0]]; // nobody else speaks while the agent works
-export const Entry = () => {
-  const note = (k: keyof typeof E, words: ReactNode, after = 0, len?: number) => <Sequence from={frames(starts[k][0] + after)} durationInFrames={frames(len ?? starts[k][1] - after)} layout="none"><div style={{ position: 'absolute', right: 26, top: 44, width: 506, textAlign: 'center' }}><Pill size={33}>{words}</Pill></div></Sequence>;
-  return <Back><Film shots={entry} w={1920} h={1080} style={{ borderRadius: 0 }} />
-    <Keys shots={entry} size={92} style={{ position: 'absolute', left: 1390, top: 580 }} />
-    <Subtitles shots={entry} size={36} style={{ position: 'absolute', left: 36, bottom: 22, maxWidth: 1230 }} />
-    {note('mom', 'Hold two keys and talk')}{note('reply', 'It reads it back, once')}{note('send', 'It never sends without a yes')}
-    {note('xray', 'X-ray: what a screen reader or an agent gets')}
-    {note('agent', <>An agent does the same, by the names on the screen</>, 0, 9)}{note('agent', <>It may not press “Confirm”. That needs a person.</>, 9)}
-    {note('cat', 'It can be a cat, too')}{note('photo', 'From the mail to the file explorer')}{note('end', <>Build it once with Uno.<br />Everyone can use it.<br />By sight, by voice,<br />or by agent.</>)}
-    <Sequence from={frames(starts.end[0])} layout="none"><Chime /></Sequence>
-    <Narrated list={SAID.map(([k, after]) => [k, starts.agent[0] + after])} />
-    {SAID.map(([k, after]) => <Sequence key={k} from={frames(starts.agent[0] + after)} durationInFrames={frames(spoken(k))} layout="none"><Words name={k} size={36} style={{ position: 'absolute', left: 36, bottom: 22, maxWidth: 1230, padding: '14px 26px', borderRadius: 18, background: '#0d1530' }} /></Sequence>)}
-    <div style={{ position: 'absolute', right: 14, top: 8, fontSize: 18, color: C.grey }}>Sample mail · computer voices · waits cut, nothing sped up</div>
-  </Back>;
-};
 
 // ---- Upright films ----
 type Short = { title: ReactNode; shots: Shot[]; narration?: [Name, number][]; notes?: [number, number, ReactNode, string?][]; pip?: boolean };
@@ -58,7 +36,7 @@ export const shorts = {
   chefs: { title: <>We X-rayed a beautiful app.</>, shots: [...chefsBefore, ...chefsAfter], narration: [['s3a', 0.2], ['s3b', 11.4]], notes: [[2.5, 8.6, '6 of 11 controls have a name', C.red], [11.4, 6.4, '35 of 35', C.green], [18.1, 4, '“Hasselback Potatoes”', C.green]] },
   photo: { title: <>“Save the photo and show it to me.”</>, shots: photo(app(360, 0), app(1007, 167, 913)) },
   looks: { title: <>Be the cat.</>, shots: looks },
-  no: { title: <>We let an agent use our mail. It got told no.</>, shots: ([[17.4, 22.4], [22.8, 24.4], [26.6, 28.4], [35.4, 37.6], [41.4, 42.8], [45.4, 50.6]] as const).map(([a, b]): Shot => ({ take: 'agent', a, b, view: app(300), mute: true })), narration: [['s6', 0.2]],
+  no: { title: <>We let an agent use our mail. It got told no.</>, shots: ([[17.0, 19.4], [21.0, 23.6], [24.2, 25.8], [27.3, 29.1], [31.1, 33.3], [34.1, 39.7]] as const).map(([a, b]): Shot => ({ take: 'agent', a, b, view: app(300), mute: true })), narration: [['s6', 0.2]],
     notes: [[5.0, 1.6, <>press “Open message”</>, C.blue], [6.7, 1.7, <>press “Reply”</>, C.blue], [8.5, 2.1, <>write “Yes, Friday at ten is fine.”</>, C.blue], [10.7, 1.3, <>press “Send…”</>, C.blue], [12.1, 5, <>“Confirm send” needs a person’s yes first</>, C.red]] },
   potatoes: { title: <>We asked for “Back”.<br />We got potatoes.</>, shots: [{ take: 'chefs-after', a: 27.8, b: 31.6, view: app(300, 50, 960), to: app(120, 50, 960), move: [0.5, 3], mute: true }, { take: 'chefs-after', a: 33.4, b: 41.3, view: app(80, 50, 960), mute: true }], narration: [['s7', 0.2]], notes: [[0.3, 4, 'Replayed for the camera', C.grey], [5.6, 3.2, <>Hassel<span style={{ background: '#10182f', color: C.amber, padding: '0 8px', borderRadius: 8 }}>back</span> Potatoes</>, C.amber], [8.9, 5, 'Never the middle of a word', C.green]] },
   names: { title: <>This button has no name.</>, shots: [{ take: 'bakery-before', a: 0, b: 2, view: app(60, 100, 960), mute: true }, { take: 'bakery-before', a: 12.4, b: 20.6, view: app(60, 100, 960), to: app(300, 100, 960), move: [2.5, 4], mute: true }, { take: 'bakery-after', a: 17.0, b: 19.6, view: app(300, 100, 960), mute: true }, { take: 'bakery-after', a: 37.0, b: 45.4, view: app(60, 100, 960), mute: true }], narration: [['s9', 0.2]],
@@ -78,7 +56,7 @@ export const Words = ({ name, size, style }: { name: Name; size: number; style?:
   const parts = text.replace(/A P I/g, 'API').replace(/Extensions A I/g, 'Extensions AI').replace(/C sharp/g, 'C#').replace(/dot net/g, '\u2024NET').replace('Hassel, back.', 'Hassel-back.').match(/[^.?!:]+[.?!:]+(?=\s|$)/g)!.map(s => s.trim().replace('\u2024', '.')); const total = parts.reduce((s, p) => s + p.length + 8, 0); let at = 0;
   const now = parts.find(p => { const d = (p.length + 8) / total * len; at += d; return t < at; }); return now && t < len ? <div style={{ fontSize: size, lineHeight: 1.3, fontWeight: 600, textWrap: 'balance', ...style }}>{now}</div> : null; };
 /** Three notes and a chord; the chord comes with the second line. */
-const Chime = ({ soft }: { soft?: boolean }) => <Audio src={staticFile('chime.wav')} volume={soft ? 0.45 : 0.8} />;
+export const Chime = ({ soft }: { soft?: boolean }) => <Audio src={staticFile('chime.wav')} volume={soft ? 0.45 : 0.8} />;
 export const EndCard = ({ tall, soft }: { tall?: boolean; soft?: boolean }) => { const p = usePop(), q = usePop(17); return <Back><Chime soft={soft} /><AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: tall ? 70 : 120 }}>
   <Film shots={[{ take: 'looks', a: 31.6, b: 37, view: MASCOT, mute: true }]} fill={20} view={MASCOT} w={tall ? 360 : 300} h={tall ? 360 : 300} style={{ borderRadius: '50%', border: `6px solid ${C.blue}`, transform: `scale(${p})` }} />
   <div style={{ fontSize: tall ? 78 : 76, fontWeight: 800, lineHeight: 1.12, marginTop: 50, opacity: p, textWrap: 'balance' }}>{TAGLINE[0]}</div><div style={{ fontSize: tall ? 50 : 46, fontWeight: 600, color: C.blue, marginTop: 26, opacity: q }}>{TAGLINE[1]}</div>

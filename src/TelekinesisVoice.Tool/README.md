@@ -31,7 +31,7 @@ Speech key; `telekinesis-voice doctor` says where it goes. Without one, you type
 **Privacy:** the mail is sample mail and nothing is ever sent. Your voice goes to the speech service you
 set up, only while you hold the keys. Phrases it did not understand are kept in a file on your computer.
 
-**This is a preview.** It has not been tested with a screen reader, on Wayland, on Windows or on macOS, and it is
+**This is a preview.** It has not been tested by people who are blind, on Wayland, on Windows or on macOS, and it is
 not a certified accessibility product.
 
 Contains the Telekinesis engine (AGPL-3.0, or commercial: https://github.com/egarim/telekinesis) in `engine/`.
