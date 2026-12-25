@@ -28,7 +28,7 @@
 | Proof that Uno is behind it | `src/TelekinesisVoice/TelekinesisVoice.csproj`, `src/global.json` (Uno.Sdk 7.0.22) | Ready |
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
-| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (1:27) | Ready, needs a public link |
+| Film, up to 90 seconds, app only | `artifacts/films/entry.mp4` (87.7 seconds) | Ready, needs a public link |
 | Public build | This repository, and the `TelekinesisVoice` package | Local. Needs a push and a NuGet publish |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |

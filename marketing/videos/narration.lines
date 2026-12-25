@@ -14,5 +14,5 @@ s2|This is a mail app. And this is the same app, the way a screen reader gets it
 s3a|This is Uno Chefs, an open source sample app. It looks great. Now look at it like a screen reader does. Red means: no name. Six of eleven controls had one.
 s3b|So we repaired it. Same look, same app. Now it is thirty five of thirty five. And an agent can just ask for the potatoes.
 s6|We let an agent use our mail app. No private A P I. It only gets the names on the screen. It opens the message. It presses reply. It writes the answer. Then it tries to press confirm, and it gets told no. Sending needs a person.
-s7|We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it only matches whole words. And we are hungry.
+s7|We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it never matches the middle of a word. And we are hungry.
 s8|You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.
