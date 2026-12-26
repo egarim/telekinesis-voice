@@ -41,8 +41,10 @@ public sealed partial class Companion : UserControl
             p.IsMaximizable = false;
         }
         _window.AppWindow.Resize(new SizeInt32 { Width = Wide, Height = Tall });
-        // The mail window's close button puts it away; the assistant stays. Quit is on the assistant.
-        _mail.AppWindow.Closing += (_, e) => { e.Cancel = true; HideMail(); };
+        // Closing either window ends the program: one without the other is a program that nobody can find to close.
+        // To put the mail away and keep the assistant: minimize it, click the assistant, or say "hide my mail".
+        _mail.AppWindow.Closing += (_, _) => Quit();
+        _window.AppWindow.Closing += (_, _) => Quit();
         _quiet.Tick += (_, _) => { _quiet.Stop(); ShowBubble(false); };
         _linger.Tick += (_, _) => { _linger.Stop(); Hover(false); };
         Body.AddHandler(PointerPressedEvent, new PointerEventHandler(OnPressed), true);
@@ -52,7 +54,7 @@ public sealed partial class Companion : UserControl
         TalkTool.Click += (_, _) => TalkRequested?.Invoke();
         XRayTool.Click += (_, _) => XRayRequested?.Invoke();
         FriendTool.Click += (_, _) => FriendRequested?.Invoke();
-        QuitTool.Click += (_, _) => Application.Current.Exit();
+        QuitTool.Click += (_, _) => Quit();
         Root.PointerEntered += (_, _) => Hover(true);
         // The buttons wait: the way down to them leads past the edge of the body, and a hand may be slow or shake.
         Root.PointerExited += (_, _) => { _linger.Stop(); _linger.Start(); };
@@ -78,6 +80,16 @@ public sealed partial class Companion : UserControl
         };
         DesktopWindow.Unlisted(_window);
         _window.Activate();
+    }
+
+    private static int _quitting;
+
+    /// <summary>Ends the program, and does not wait forever for something that will not stop.</summary>
+    public static void Quit()
+    {
+        if (Interlocked.Exchange(ref _quitting, 1) == 1) return;
+        new Thread(() => { Thread.Sleep(3000); Environment.Exit(0); }) { IsBackground = true }.Start();
+        Application.Current.Exit();
     }
 
     public bool MailShown => (_mail.AppWindow.Presenter as OverlappedPresenter)?.State != OverlappedPresenterState.Minimized;
