@@ -254,6 +254,8 @@ foreach (var c in scenarios)
     var problems = new List<string>();
     foreach (var (phrase, want) in new[] {
         ("Show my mail.", WindowCommand.Show), ("open the mail", WindowCommand.Show), ("Hide my mail.", WindowCommand.Hide), ("close the email window", WindowCommand.Hide),
+        ("Quit.", WindowCommand.Quit), ("Close the assistant", WindowCommand.Quit), ("close yourself", WindowCommand.Quit), ("Goodbye!", WindowCommand.Quit), ("Please close the app", WindowCommand.Quit),
+        ("Reply saying goodbye", WindowCommand.None), ("close", WindowCommand.None), ("close the message", WindowCommand.None),
         ("Bring my mail here.", WindowCommand.Bring), ("bring me the mail", WindowCommand.Bring),
         ("open", WindowCommand.None), ("open the latest message from Javier", WindowCommand.None), ("Open the latest email from Javier", WindowCommand.None),
         ("Reply that hide my mail", WindowCommand.None), ("search mail", WindowCommand.None), ("open inbox", WindowCommand.None) })
