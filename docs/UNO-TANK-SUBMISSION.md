@@ -72,89 +72,11 @@ send the mails, and do the weekly check-ins.
 Not AI: Remotion and FFmpeg for the films, eSpeak NG for the voice of the screen reader. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
 For the comparison only: Qwen 2.5 3B has a research licence, so the app does not come with it or suggest it.
 
-## Mails, ready to send
-
-Fill in `YOUR_UNO_ACCOUNT_EMAIL` when sending. Do not write it in this file.
-
-### 0. A question about the rules
-
-> **Subject:** [UNO TANK] Question about a library, Telekinesis Voice
->
-> Hello Uno team,
->
-> I am building Telekinesis Voice for UNO TANK: a mail app, a file explorer and a voice assistant, all new and made with
-> Uno Platform since December 22, 2026, with my own AI agent and the Uno MCPs.
->
-> The assistant uses Telekinesis, an open source engine I wrote earlier (AGPL-3.0 or commercial), as a separate library.
-> Is that fine under "you can use open-source libraries"? And may the apps and the assistant be one entry?
->
-> I also repaired accessibility names in a copy of your Uno Chefs sample to show the tools. I would be happy to offer
-> that as a pull request, if you want it.
->
-> Code: https://github.com/egarim/telekinesis-voice
->
-> Thank you, Joche Ojeda
-
-### 1. Step 1
-
-> **Subject:** [UNO TANK] Step 1 – YOUR_UNO_ACCOUNT_EMAIL
->
-> Hello Uno team,
->
-> This is the first screen of Telekinesis Voice, built with Uno Platform MCPs and my own agent, Claude Code:
-> https://github.com/egarim/telekinesis-voice/blob/main/docs/media/first-screen.png
->
-> The project file: https://github.com/egarim/telekinesis-voice/blob/main/src/TelekinesisVoice/TelekinesisVoice.csproj
-> The calls to the Uno docs MCP: https://github.com/egarim/telekinesis-voice/blob/main/docs/proof/uno-docs-mcp-calls.jsonl
->
-> My Uno Platform account is YOUR_UNO_ACCOUNT_EMAIL. Could you extend the MCP trial? I will continue with Step 2.
->
-> Thank you, Joche Ojeda
-
-### 2. Step 2
-
-> **Subject:** [UNO TANK] Step 2 – YOUR_UNO_ACCOUNT_EMAIL
->
-> Every screen so far:
-> https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
->
-> New since Step 1: the assistant that floats on the desktop, the setup, the X-ray, the window that shows what happens
-> under the hood, the file explorer, an install as a .NET tool, and the mail app with its X-ray in a browser.
->
-> Thank you, Joche Ojeda
-
-### 3. Step 3
-
-> **Subject:** [UNO TANK] Step 3 – YOUR_UNO_ACCOUNT_EMAIL
->
-> The app in 89 seconds: FILM_LINK
-> Build and install: https://github.com/egarim/telekinesis-voice
->
-> The voices in the film are computer voices, the waiting time is cut, and nothing is sped up.
-> I would like to enter, and to send a short film every week.
->
-> Thank you, Joche Ojeda
-
-### 4. Final, by January 19
-
-> **Subject:** [UNO TANK] Final submission – YOUR_UNO_ACCOUNT_EMAIL
->
-> Try it in a browser: https://egarim.github.io/telekinesis-voice/app/
-> Build: https://github.com/egarim/telekinesis-voice
-> All screens: https://github.com/egarim/telekinesis-voice/blob/main/docs/media/collage.png
-> Film, 89 seconds: FILM_LINK
->
-> SHORT DESCRIPTION AND THE LIST OF AI TOOLS, FROM ABOVE
->
-> Thank you, Joche Ojeda
-
-The page does not say which step number the final mail should carry. Ask in the weekly check-in.
-
 ## Plan
 
 | When | What |
 | --- | --- |
-| Dec 25 to 27 | Owner looks at everything. Push, publish the package, send 0 and 1 |
+| Dec 25 to 27 | Owner looks at everything. Push, publish the package, send the first mail |
 | Dec 28 to Jan 2 | Step 2, then Step 3. Post the first films |
 | Each week in January | Check-in with one new thing: screen reader test, Windows, a real microphone film |
 | By Jan 19 | New collage and film if the app changed, final mail |
