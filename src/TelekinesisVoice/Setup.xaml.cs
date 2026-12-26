@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Media;
 using TelekinesisVoice.Controls;
 using TelekinesisVoice.Core;
@@ -16,7 +17,7 @@ public sealed partial class Setup : UserControl
     {
         ("Give me a voice", "I can listen and talk with your own speech service. Without one, you type and I write."),
         ("Three keys, no looking", "F and J have small bumps. Rest your fingers there, and a thumb on Space. That is all you need to find."),
-        ("Say hello", "Hold F and J, wait until I say that I am ready, and say something. Then let go."),
+        ("Say hello", "Hold F and J, wait for the high tone, and say something. Then let go."),
         ("Who should I be?", "Pick one. Later you can say it: “Be the cat.”"),
     };
     private static readonly (KeyGesture Gesture, string[] Keys, string What, string When)[] Chords =
@@ -52,6 +53,13 @@ public sealed partial class Setup : UserControl
         _onScreen = new OnScreen(VoicePage, KeysPage, MicPage, LookPage, HaveKey);
         DrawKeyboard();
         DrawChords();
+    }
+
+    /// <summary>With spoken answers on, the pages are read aloud by the app; otherwise a screen reader is told of them.</summary>
+    public void Announce(bool byScreenReader)
+    {
+        var how = byScreenReader ? AutomationLiveSetting.Polite : AutomationLiveSetting.Off;
+        foreach (var text in new[] { TitleText, LeadText, HeardWords }) AutomationProperties.SetLiveSetting(text, how);
     }
 
     public void Go(int step)

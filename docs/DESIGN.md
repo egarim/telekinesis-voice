@@ -31,7 +31,17 @@ Two or three keys held together for 0.3 s. One key alone, and normal typing, do 
 | Space + F | no / stop / back; never deletes anything |
 | F + J + Space | where am I, what can I say |
 
-Known limit: in another program's text field the first letters ("fj") are still typed. X11 only; not tried on Wayland or Windows.
+The first letters ("fj") reach the program in front. They are taken out of its text again, and only when they are exactly what
+stands before the cursor. This needs a program that shows its text to screen readers. Checked in Mousepad, LibreOffice Writer and
+Chrome with a screen reader on. Known limits: a terminal, a web app where F or J is a shortcut, and text that was selected (it is
+replaced before we know). While the keys are down they do not repeat: a screen reader would say "j, j, j" into the microphone.
+X11 only; not tried on Wayland or Windows.
+
+## One voice
+
+An answer is said once. With spoken answers on, the app says it and does not announce it to a screen reader as well. With them
+off, or when the speech service fails or takes longer than 8 seconds, the screen reader gets it. An open microphone is told with a
+tone, never with words.
 
 ## References looked at (Mobbin)
 
