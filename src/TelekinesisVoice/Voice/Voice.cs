@@ -238,9 +238,17 @@ public sealed class AzureVoice : IVoiceProvider
         req.Headers.Add("X-Microsoft-OutputFormat", "riff-24khz-16bit-mono-pcm");
         req.Headers.UserAgent.ParseAdd("telekinesis-voice");
         req.Content = new StringContent(ssml, Encoding.UTF8, "application/ssml+xml");
-        using var res = await Http.SendAsync(req, cancel);
-        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Speech synthesis failed: HTTP {(int)res.StatusCode}");
-        var wav = await res.Content.ReadAsByteArrayAsync(cancel);
+        // An answer that does not come is worse than one that is only written: then a screen reader can still say it.
+        using var patience = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+        patience.CancelAfter(TimeSpan.FromSeconds(8));
+        byte[] wav;
+        try
+        {
+            using var res = await Http.SendAsync(req, patience.Token);
+            if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Speech synthesis failed: HTTP {(int)res.StatusCode}");
+            wav = await res.Content.ReadAsByteArrayAsync(patience.Token);
+        }
+        catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new TimeoutException("the speech service did not answer in time."); }
         // For subtitles: what is heard from here on, one line each.
         if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_CAPTIONS") is { Length: > 0 } captions) File.AppendAllText(captions, text.ReplaceLineEndings(" ") + "\n");
         await Player.RunAsync("aplay", "-q -", cancel, wav);

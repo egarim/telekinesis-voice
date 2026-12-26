@@ -55,7 +55,7 @@
 
         <!-- 3. The microphone -->
         <StackPanel x:Name="MicPage" Spacing="22" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="700">
-          <TextBlock x:Name="MicSays" FontSize="24" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.LiveSetting="Assertive" AutomationProperties.AutomationId="SetupMicrophone" />
+          <TextBlock x:Name="MicSays" FontSize="24" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.AutomationId="SetupMicrophone" />
           <Viewbox Height="54"><controls:LevelMeter x:Name="Meter" /></Viewbox>
           <Border Background="{ThemeResource SurfaceVariantBrush}" CornerRadius="16" Padding="24,18" MinWidth="560">
             <TextBlock x:Name="HeardWords" FontSize="22" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource OnSurfaceBrush}" AutomationProperties.LiveSetting="Polite" AutomationProperties.AutomationId="SetupHeard" />

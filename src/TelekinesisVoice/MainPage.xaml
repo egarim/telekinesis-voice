@@ -194,9 +194,10 @@
           <TextBox x:Name="ToBox" Grid.Row="1" PlaceholderText="To" LostFocus="OnRecipientCommit" AutomationProperties.AutomationId="ToBox" AutomationProperties.Name="To" />
           <TextBox x:Name="BodyBox" Grid.Row="2" PlaceholderText="Message" AcceptsReturn="True" TextWrapping="Wrap" Height="190"
                    LostFocus="OnBodyCommit" AutomationProperties.AutomationId="BodyBox" AutomationProperties.Name="Message text" />
+          <!-- The question itself is asked once, in SaidText or aloud. A second live text here would ask it again. -->
           <Border x:Name="ConfirmStrip" Grid.Row="3" Visibility="Collapsed" Padding="18,16" CornerRadius="16" Background="{ThemeResource ConfirmBrush}">
             <StackPanel Spacing="12">
-              <TextBlock x:Name="ConfirmText" FontSize="15" TextWrapping="Wrap" Foreground="{ThemeResource StageInkBrush}" AutomationProperties.LiveSetting="Assertive" AutomationProperties.AutomationId="ConfirmText" />
+              <TextBlock x:Name="ConfirmText" FontSize="15" TextWrapping="Wrap" Foreground="{ThemeResource StageInkBrush}" AutomationProperties.AutomationId="ConfirmText" />
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button x:Name="ConfirmButton" Content="Confirm send" Click="OnConfirm" Style="{StaticResource FilledButtonStyle}" AutomationProperties.AutomationId="ConfirmButton" />
                 <Button Content="Discard draft" Click="OnCancel" Style="{StaticResource TextButtonStyle}" AutomationProperties.AutomationId="ConfirmCancelButton" />
@@ -225,7 +226,7 @@
           <StackPanel Orientation="Horizontal" Spacing="8">
             <Ellipse x:Name="MicDot" Width="10" Height="10" Fill="{ThemeResource StageInkBrush}" Opacity="0.45" VerticalAlignment="Center" />
             <TextBlock x:Name="MicText" Text="Microphone off" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource StageInkBrush}"
-                       AutomationProperties.AutomationId="MicState" AutomationProperties.LiveSetting="Assertive" />
+                       AutomationProperties.AutomationId="MicState" />
           </StackPanel>
             <Button x:Name="XRayButton" Click="OnXRay" Style="{StaticResource IconButtonStyle}" HorizontalAlignment="Right" Margin="0,-8,32,-8"
                     AutomationProperties.AutomationId="XRayButton" AutomationProperties.Name="X-ray: show what an agent sees">

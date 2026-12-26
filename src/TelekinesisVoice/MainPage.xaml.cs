@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using TelekinesisVoice.Agent;
@@ -71,7 +72,8 @@ public sealed partial class MainPage : Page
         }
         UseVoice((args.Contains("--no-azure") ? null : AzureVoice.FromConfiguration()) as IVoiceProvider ?? new LocalVoice());
         if (!args.Contains("--no-talk-keys"))
-            _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)), k => DispatcherQueue.TryEnqueue(() => _setup?.Held(k)));
+            _talkKeys = TalkKeys.Watch(g => DispatcherQueue.TryEnqueue(() => OnGesture(g)), k => DispatcherQueue.TryEnqueue(() => _setup?.Held(k)),
+                (typed, released) => DispatcherQueue.TryEnqueue(() => { if (_typedTalkKeys.Count == 0) _ = Task.Run(() => StrayKeys.TakeBackAsync(typed, released)); })); // not typed here, so elsewhere
         PreviewKeyDown += OnPreviewKeyDown;
         PreviewKeyUp += (_, e) => _typedTalkKeys.Remove(e.Key);
         if (args.Contains("--theme=dark")) SetTheme(ElementTheme.Dark);
@@ -316,6 +318,7 @@ public sealed partial class MainPage : Page
 
     private void Say(string text, AssistantMood mood = AssistantMood.Idle)
     {
+        Announce(!_speakAloud);
         SaidText.Text = text;
         if (_listening) return; // the person is talking: write it, never talk over them
         Face(mood);
@@ -323,6 +326,16 @@ public sealed partial class MainPage : Page
         if (!_speakAloud || string.IsNullOrWhiteSpace(text)) return;
         var cts = _speaking = new CancellationTokenSource();
         _speech = SpeakAfter(_speech, text, cts);
+    }
+
+    /// <summary>
+    /// One voice for one answer: what this app says aloud is not given to a screen reader to say as well. With spoken
+    /// answers off, or when speech fails, the screen reader says it. The text can always be read in its place.
+    /// </summary>
+    private void Announce(bool byScreenReader)
+    {
+        AutomationProperties.SetLiveSetting(SaidText, byScreenReader ? AutomationLiveSetting.Polite : AutomationLiveSetting.Off);
+        _setup?.Announce(byScreenReader);
     }
 
     private void StopSpeaking()
@@ -343,7 +356,7 @@ public sealed partial class MainPage : Page
         Reflect();
         try { await _voice.SpeakAsync(text, cts.Token); if (_voice.CanSpeak && !cts.IsCancellationRequested) _workspace.WasHeard(text); }
         catch (OperationCanceledException) { }
-        catch (Exception e) { Console.Error.WriteLine($"speech: {e.Message}"); if (_speaking == cts) SaidText.Text = $"{text}  (speech failed: {e.Message})"; }
+        catch (Exception e) { Console.Error.WriteLine($"speech: {e.Message}"); if (_speaking == cts) { Announce(true); SaidText.Text = $"{text}  (speech failed: {e.Message})"; } }
         if (_speaking == cts) StopSpeaking();
     }
 
@@ -384,7 +397,7 @@ public sealed partial class MainPage : Page
         if (problem is not null) Say($"Speech recognition failed: {problem}", AssistantMood.Sorry);
         else if (string.IsNullOrWhiteSpace(text))
             Say(_check.State == MicrophoneState.Hearing ? "I heard you, but could not make out the words. Please try again."
-                : "I heard no voice. Hold F and J, speak when I say I am ready, then let go.", AssistantMood.Sorry);
+                : "I heard no voice. Hold F and J, speak after the high tone, then let go.", AssistantMood.Sorry);
         else RunPhrase(text, Modality.Voice);
     }
 
@@ -398,11 +411,13 @@ public sealed partial class MainPage : Page
         Meter.Visibility = Shown(on);
         TalkButton.Content = on && !_byKeys ? "Stop listening" : on ? "Listening" : "Hold F + J to talk";
         Face(on ? AssistantMood.Checking : label is null ? AssistantMood.Idle : AssistantMood.Thinking);
-        if (on) Play(true);
-        else if (label is null) Play(false);
+        if (!on && label is null) Play(false); // the high tone comes when it is ready
     }
 
-    /// <summary>The audible listening tone: a high beep on, a low one off (issue #4: audible and visible).</summary>
+    /// <summary>
+    /// The audible listening tone: a high beep when it is ready, a low one off (issue #4: audible and visible). A tone and
+    /// not words: a screen reader that says "speak now" would talk into the open microphone.
+    /// </summary>
     private static void Play(bool on)
     {
         if (!OperatingSystem.IsLinux()) return;
@@ -546,6 +561,7 @@ public sealed partial class MainPage : Page
         _companion?.SetLevel(_check.Level);
         if (_setup is { TakesWords: true }) _setup.Level(_check.Level, MicWords(_check.State));
         if (state == before) return;
+        if (before == MicrophoneState.Checking) Play(true);
         MicText.Text = MicWords(state);
         Face(state is MicrophoneState.Ready or MicrophoneState.Hearing ? AssistantMood.Listening : AssistantMood.Checking);
     }
@@ -614,10 +630,12 @@ public sealed partial class MainPage : Page
 
     private void KeepTalkKeysOut()
     {
-        if (_beforeTalk is not { } b || b.Box.Text == b.Text) return;
+        _typedTalkKeys.Clear();
+        if (_beforeTalk is not { } b) return;
+        _beforeTalk = null;
+        if (b.Box.Text == b.Text) return;
         b.Box.Text = b.Text;
         b.Box.SelectionStart = b.Caret;
-        _typedTalkKeys.Clear(); // the grab took the key-up events
     }
 
     private void OnSpeakToggle(object s, RoutedEventArgs e) => SetSpeaking(!_speakAloud);

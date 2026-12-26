@@ -194,6 +194,14 @@ foreach (var c in scenarios)
     foreach (var two in new[] { F | J, Space | J, Space | F, F | J | Space }) { Causes($"{two} while typing", Hold(two, 280)); Causes($"{two} with another key", Hold(two, 2000, alone: false)); }
     Causes("a stuck key", Hold(F | J, 60000), KeyGesture.TalkStart, KeyGesture.TalkStop);
 
+    // What the keys typed before they were a gesture: the order they came in, or both when nobody can know.
+    string Letter(TalkKey k) => k switch { TalkKey.F => "f", TalkKey.J => "j", _ => " " };
+    var stray = StrayText.After(StrayText.After([""], Up, TalkKey.F, Letter), TalkKey.F, TalkKey.F | TalkKey.J, Letter);
+    if (string.Join("|", stray) != "fj") problems.Add($"F then J typed {string.Join("|", stray)}");
+    stray = StrayText.After(["old"], Up, TalkKey.F | TalkKey.J, Letter);
+    if (string.Join("|", stray) != "fj|jf") problems.Add($"F with J typed {string.Join("|", stray)}");
+    stray = StrayText.After(StrayText.After([""], Up, TalkKey.Space, Letter), TalkKey.Space, TalkKey.F | TalkKey.J | TalkKey.Space, Letter);
+    if (string.Join("|", stray) != " fj| jf") problems.Add($"Space, then both, typed {string.Join("|", stray)}");
     var h = new KeyGestures();
     h.Update(F, true, Ms(0)); h.Update(F | J, true, Ms(200)); // fingers land one after the other
     Expect("counts from the last finger", h.Update(F | J, true, Ms(400)), KeyGesture.None);
