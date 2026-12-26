@@ -10,7 +10,7 @@ Nothing here has been posted or sent. The order and the words for each post are 
 | [press-release.md](press-release.md) | Needs a quote, a city and a contact address |
 | [posts.md](posts.md) | Posts, film descriptions, text for people who cannot see the pictures |
 | [../DEMO.md](../DEMO.md) | The two-minute pitch and the questions people will ask |
-| [../UNO-TANK-SUBMISSION.md](../UNO-TANK-SUBMISSION.md) | The contest: rules, mails, description, AI tools, plan |
+| [../UNO-TANK-SUBMISSION.md](../UNO-TANK-SUBMISSION.md) | The contest: rules, description, AI tools, plan |
 | `artifacts/films/` | The films, not in git. How they are made: [marketing](../../marketing/README.md) |
 
 **Before the first post:** publish the package, make sure the install line works on another computer, and put the films at
