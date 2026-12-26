@@ -149,3 +149,15 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **What broke:** the X on the mail window only put the mail away, on purpose, and the assistant stayed on top of everything.
   Closing the assistant itself left a program running without a face. And an app made for the voice did not know "quit".
 - **Now:** either X ends the program, and so do "quit", "goodbye" and "close the assistant". "Hide my mail" still only hides it.
+
+## 19. A tough reader
+
+- **Joke:** we asked another AI, DeepSeek, to be a judge. It gave us 4 out of 10. As a blind user it gave us 3.
+- **It was right about:** two voices. Our assistant and Orca said every answer together, and "send it?" three times in all. Now
+  one of them talks. And "fj" stayed behind in whatever you were writing. Now it is taken out again, letter by letter, only if
+  it is really there. Telekinesis learned a new command for that: `take-back`.
+- **It did not see:** while you hold F and J, Orca said "j, j, j, j", twenty times a second, into the open microphone. We found
+  that only by letting Orca listen to a whole conversation.
+- **It was wrong about:** the web version (it does start), our automatic checks (they do run), the mascot (already hidden from
+  screen readers).
+- **Still true, and the most important:** nobody who is blind has tried it.

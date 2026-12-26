@@ -28,6 +28,7 @@ public sealed partial class MainPage
         _mail = Content;
         Content = setup;
         setup.Margin = new Thickness(16);
+        setup.Announce(!_speakAloud);
         setup.Go(step);
     }
 
