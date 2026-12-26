@@ -147,6 +147,14 @@ public sealed partial class MainPage : Page
         }
         if (_companion is not null && WindowPhrases.Resolve(phrase) is var command and not WindowCommand.None)
         {
+            if (command == WindowCommand.Quit)
+            {
+                Say("Goodbye.", AssistantMood.Happy);
+                Note("done", "rules", "quit");
+                await Task.Delay(2000); // long enough to hear it
+                Companion.Quit();
+                return;
+            }
             if (command == WindowCommand.Hide) { _companion.HideMail(); Say("Mail is put away. I am still here."); }
             else if (command == WindowCommand.Bring) { _companion.BringMail(); Say("Here is your mail."); }
             else { _companion.ShowMail(); Say("Here is your mail."); }

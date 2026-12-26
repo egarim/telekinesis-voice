@@ -142,3 +142,10 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **Joke:** the app that is made for people who cannot see the screen went online with an invisible inbox. "14 messages",
   and none to see. On a slow connection the fade-in got lost. In a browser the words are now simply there.
 - **Lesson:** words must never wait for an animation.
+
+## 18. It would not leave
+
+- **Joke:** the assistant is always there for you. Even when you want to watch a video.
+- **What broke:** the X on the mail window only put the mail away, on purpose, and the assistant stayed on top of everything.
+  Closing the assistant itself left a program running without a face. And an app made for the voice did not know "quit".
+- **Now:** either X ends the program, and so do "quit", "goodbye" and "close the assistant". "Hide my mail" still only hides it.
