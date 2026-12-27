@@ -9,3 +9,4 @@ node_modules/
 marketing/videos/.films.mjs
 marketing/film/lines/
 __pycache__/
+marketing/videos/src-es/
