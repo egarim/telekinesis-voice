@@ -29,7 +29,7 @@
 | Proof that the Uno MCP was used | `docs/proof/uno-docs-mcp-calls.jsonl`, 10 calls to the Uno docs MCP on December 22 | Ready. The Uno **App** MCP needs a sign-in and was not used yet |
 | Collage of every screen | `docs/media/collage.png` | Ready |
 | Film, up to 90 seconds, app only | `artifacts/films/contest.mp4` (89 seconds) | Ready, needs a public link |
-| Public build | [In the browser](https://egarim.github.io/telekinesis-voice/app/), this repository, and the `TelekinesisVoice` package | Online, except the package: it needs a NuGet publish |
+| Public build | [In the browser](https://egarim.github.io/telekinesis-voice/app/), this repository, and the [`TelekinesisVoice` package](https://www.nuget.org/packages/TelekinesisVoice) | Online |
 | Short description with every AI tool | Below | Ready |
 | Two-minute pitch | [DEMO.md](DEMO.md) | Ready |
 | More films, articles, posts | [press/](press/), `artifacts/films/` | Ready, not posted |
@@ -67,6 +67,7 @@ send the mails, and do the weekly check-ins.
 | --- | --- |
 | Claude Code, with Claude Opus models | Code, tests, texts, editing of the films |
 | ChatGPT | The first concept, documents and mock-up |
+| DeepSeek | A second opinion on the texts and the website |
 | Uno Platform docs MCP | Rules and documentation of Uno, while building |
 | Azure AI Speech | In the app: speech to text, and the assistant's voice. In the films: the person and the narrator |
 | Microsoft.Extensions.AI and OllamaSharp | In the app, optional: the code that talks to the local model |

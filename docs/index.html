@@ -2,11 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Telekinesis Voice</title>
+<title>Telekinesis Voice: apps you can use with your eyes closed</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent. A small assistant that uses apps by the names on the screen.">
 <meta property="og:title" content="Apps you can use with your eyes closed.">
-<meta property="og:description" content="By sight, by voice, or by agent.">
+<meta property="og:description" content="A small assistant for people who cannot see the screen well, or not at all. Made with Uno. By sight, by voice, or by agent. Free for personal use, schools, charities and research.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Telekinesis Voice">
+<meta property="og:url" content="https://egarim.github.io/telekinesis-voice/">
+<meta property="og:image:alt" content="The Telekinesis Voice website: a mail app, half of it as an X-ray, and a small green assistant with a headset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://egarim.github.io/telekinesis-voice/">
 <meta property="og:image" content="https://egarim.github.io/telekinesis-voice/media/landing.png">
 <link rel="icon" href="site/caret.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +30,8 @@ h1{font-size:clamp(42px,6.4vw,88px)}h2{font-size:clamp(34px,4.6vw,60px);max-widt
 h3{font-size:24px;line-height:1.2;margin:0 0 8px}
 p{margin:0 0 16px;max-width:62ch}.lead{font-size:clamp(20px,2vw,25px);line-height:1.4;margin-top:20px}
 a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:12px}
+:is(#names,footer,.path li:nth-child(3)) a:focus-visible{outline-color:#fff}
+.skip{position:absolute;left:12px;top:-90px;z-index:9;background:#fff;padding:14px 20px;border-radius:12px;font-weight:600}.skip:focus{top:12px}
 img{max-width:100%;height:auto;display:block}
 code,pre{font-family:var(--mono);font-size:.92em}
 pre{background:var(--ink);color:#eef2ff;border-radius:18px;padding:22px 24px;margin:0;overflow-x:auto;line-height:1.7}pre i{color:#a9b5da;font-style:normal}
@@ -82,6 +90,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-bottom:cl
 .two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.two-up .say{margin:0 0 10px}</style>
 </head>
 <body>
+<a class="skip" href="#why">Skip to the text</a>
 <header><div class="in">
   <nav aria-label="Sections"><b>Telekinesis Voice</b><a href="#keys">Three keys</a><a href="#together">How it works</a><a href="#names">Your app</a><a href="#install">Install</a><a href="https://github.com/egarim/telekinesis-voice">GitHub</a></nav>
   <div class="top"><div>
@@ -90,10 +99,11 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-bottom:cl
     <div class="row"><a class="btn" href="app/">Try it in your browser</a><a class="btn two" href="#install">Install it on Linux</a></div>
   </div><img class="me" src="site/mood-happy.png" width="178" height="219" alt="The assistant: a small green character with a headset, both arms up"></div>
   <div class="lens"><img src="site/screen.webp" width="1358" height="880" alt="The mail app, showing a message from Mom: I am making your favourite soup. Will you come at one?"><img class="x" src="site/screen-xray.webp" width="1358" height="880" alt="The same window as an X-ray: every button, row and text box as an outline with its name"><span aria-hidden="true">↔</span><input id="lens" type="range" min="0" max="100" value="52" aria-label="How much of the window is X-ray" aria-valuetext="48 percent X-ray"></div>
-  <p class="cap">Left: what you see. Right: what a screen reader or an agent gets. Drag it.</p>
+  <p class="cap">Left: what you see. Right: what a screen reader or an agent gets. Drag the line, or use the arrow keys.</p>
 </div></header>
 
-<section id="why"><div class="in">
+<main>
+<section id="why" tabindex="-1"><div class="in">
   <h2>Close your eyes. Your mom just wrote to you. Now, answer her.</h2>
   <p class="lead">Many people who are blind use a screen reader, a program that reads the screen out loud. But it can only read what an app says about itself. This is what Orca, a real screen reader, says in the same small shop.</p>
   <div class="three two-up">
@@ -147,7 +157,7 @@ nobody can ask for it by name</i>
 <section id="looks"><div class="in">
   <h2>It can be a cat. It can be your avocado.</h2>
   <ul class="cast"><li><img src="site/caret.png" width="159" height="218" alt="">Caret</li><li><img src="site/cat.png" width="178" height="230" alt="">Cat</li><li><img src="site/ghost.png" width="159" height="218" alt="">Ghost</li><li><img src="site/folder.png" width="159" height="218" alt="">Folder</li><li><img src="site/toast.png" width="159" height="245" alt="">Toast</li><li><img src="site/avocado.png" width="113" height="163" alt="">Avocado, home made</li></ul>
-  <div class="get"><p>One picture is enough. The assistant brings its own face, arms and headset. Then say “Be the pizza.”</p><pre>telekinesis-voice mascot add pizza pizza.png</pre></div>
+  <div class="get"><p>One picture is enough. The assistant adds the eyes, the smile, the arms and the headset. Then say “Be the pizza.”</p><pre>telekinesis-voice mascot add pizza pizza.png</pre></div>
 </div></section>
 
 <section><div class="in">
@@ -163,13 +173,17 @@ nobody can ask for it by name</i>
   <ul class="lead"><li>It is not a certified accessibility product. Testing with people who are blind is the next step.</li><li>We went through it with the Orca screen reader ourselves, once. It says every control by its name, but it reads a few texts twice when it enters the assistant's part.</li><li>The whole assistant runs on Linux with an X11 desktop. In the browser you can type to it and see the X-ray, but it has no voice there, no file explorer, and it stays inside the page. Windows and macOS come next.</li><li>It speaks English only.</li><li>The mail is sample mail. Nothing is really sent.</li><li>The yes stops an agent that uses the engine as intended. It is no protection against a malicious program.</li></ul>
 </div></section>
 
-<section id="install"><div class="in get"><div><h2>Say hello to it</h2><p class="lead">You need Linux with X11 and the .NET 10 SDK. A setup shows you the keys, the voice and the looks. Without a speech key, you type.</p><p>No Linux? The mail app and the X-ray also <a href="app/">run in your browser</a>. The first visit loads about 20 MB.</p><p>The package is not on NuGet yet, so for now you build it from the code. It also needs <a href="https://github.com/egarim/telekinesis">Telekinesis</a> in a folder beside it.</p></div>
-<pre><i># in the telekinesis-voice folder</i>
-tools/pack-tool.sh
-dotnet tool install -g TelekinesisVoice \
-  --prerelease --source artifacts/tool
-telekinesis-voice</pre></div></section>
-<footer><div class="in"><p>Made with Uno Platform for UNO TANK 2027 by <a href="https://github.com/egarim">Joche Ojeda</a>, with AI tools that are <a href="https://github.com/egarim/telekinesis-voice/blob/main/docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used">all listed</a>. Uno Platform has not endorsed it.</p><p>Copyright © 2026 Jose Ojeda. <a href="https://github.com/egarim/telekinesis-voice">The source</a> is public, and <a href="https://github.com/egarim/telekinesis-voice/blob/main/LICENSE">free</a> for personal use, schools, charities and research. Companies need a <a href="https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md">licence</a>.</p><p>Every picture of an app on this page is a real screen of it.</p></div></footer>
+<section id="install"><div class="in get"><div><h2>Say hello to it</h2><p class="lead">You need Linux with X11 and the .NET 10 SDK. A setup shows you the keys, the voice and the looks. Without a speech key, you type.</p><p>No Linux? The mail app and the X-ray also <a href="app/">run in your browser</a>. The first visit loads about 20 MB.</p><p>For developers there are two more packages: <a href="https://www.nuget.org/packages/Telekinesis">Telekinesis</a>, the engine for AI agents, and <a href="https://www.nuget.org/packages/Telekinesis.AccessCheck">Telekinesis.AccessCheck</a>, the build warnings. Take one, or take all three.</p></div>
+<pre tabindex="0" aria-label="How to install"><i># the assistant</i>
+dotnet tool install -g \
+  TelekinesisVoice --prerelease
+telekinesis-voice
+
+<i># the build warnings, in your project</i>
+dotnet add package \
+  Telekinesis.AccessCheck --prerelease</pre></div></section>
+</main>
+<footer><div class="in"><p>Made with Uno Platform for UNO TANK 2027 by <a href="https://github.com/egarim">Joche Ojeda</a>, with AI tools that are <a href="https://github.com/egarim/telekinesis-voice/blob/main/docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used">all listed</a>. Uno Platform has not endorsed it.</p><p>Copyright © 2026 Jose Ojeda. <a href="https://github.com/egarim/telekinesis-voice">The source</a> is public, and <a href="https://github.com/egarim/telekinesis-voice/blob/main/LICENSE">free</a> for personal use, schools, charities and research. Nobody may train AI on it. Companies need a <a href="https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md">licence</a>.</p><p>Every picture of an app on this page is a real screen of it.</p></div></footer>
 <script>
 {
 const $=(s,e=document)=>e.querySelector(s),all=s=>[...document.querySelectorAll(s)];
@@ -181,7 +195,9 @@ const show=c=>{const s=says[c]??says[''];$('#mood').src=`site/mood-${s[0]}.png`;
 const now=()=>[...down].sort().join('');
 const inView=()=>{const b=$('#keys').getBoundingClientRect();return b.top<innerHeight*.7&&b.bottom>innerHeight*.3};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!' fj'.includes(k)||e.ctrlKey||e.metaKey||e.altKey||!inView())return;if(k===' '&&(!down.size||down.has(' '))&&(!down.has('f')&&!down.has('j')))  {if(e.target.closest('button,a'))return;}
-  if(k===' ')e.preventDefault();clearTimeout(back);down.add(k);show(now());for(const x of all('.k'))x.classList.toggle('on',down.has(x.dataset.k))});
+  if(e.target.closest('input,textarea,select'))return;
+  if(k===' '&&(down.has('f')||down.has('j')))e.preventDefault(); // Space alone still scrolls
+  clearTimeout(back);down.add(k);show(now());for(const x of all('.k'))x.classList.toggle('on',down.has(x.dataset.k))});
 addEventListener('keyup',e=>{if(down.delete(e.key.toLowerCase())){for(const x of all('.k'))x.classList.toggle('on',down.has(x.dataset.k));if(!down.size)back=setTimeout(()=>show(''),1800)}});
 addEventListener('blur',()=>{down.clear();show('')});
 for(const b of all('.ways button'))b.onclick=()=>{clearTimeout(back);show(b.dataset.c);back=setTimeout(()=>show(''),3500)};

@@ -124,12 +124,10 @@ telekinesis-voice mascot add pizza ~/Pictures/pizza.png
 
 ## Try it
 
-You need Linux with an X11 desktop and the .NET 10 SDK. The package is not on NuGet yet, so build it from the code, with
-[Telekinesis](https://github.com/egarim/telekinesis) in a folder beside this one:
+You need Linux with an X11 desktop and the .NET 10 SDK. Then:
 
 ```bash
-tools/pack-tool.sh
-dotnet tool install -g TelekinesisVoice --prerelease --source artifacts/tool
+dotnet tool install -g TelekinesisVoice --prerelease
 telekinesis-voice
 ```
 
