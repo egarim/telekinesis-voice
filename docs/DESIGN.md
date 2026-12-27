@@ -40,7 +40,7 @@ X11 only; not tried on Wayland or Windows.
 ## One voice
 
 An answer is said once. With spoken answers on, the app says it and does not announce it to a screen reader as well. With them
-off, or when the speech service fails or takes longer than 8 seconds, the screen reader gets it. An open microphone is told with a
+off, or when the speech service fails or takes longer than 10 seconds, the screen reader gets it. An open microphone is told with a
 tone, never with words.
 
 ## References looked at (Mobbin)

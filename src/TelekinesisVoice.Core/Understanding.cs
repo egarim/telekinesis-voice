@@ -157,9 +157,9 @@ public static class Briefing
         Examples:
         inbox, "did my mom say when to come" -> {"intent":"open_message","person":"Mom","about":"Lunch","number":0,"text":""}
         inbox, "is my prescription done" -> {"intent":"open_message","person":"Pharmacy","about":"Prescription","number":0,"text":""}
-        inbox, "show me all that Ana wrote" -> {"intent":"list_messages","person":"Ana","about":"","number":0,"text":""}
+        inbox, "show me all that Sofia wrote" -> {"intent":"list_messages","person":"Sofia","about":"","number":0,"text":""}
         inbox, "what is new" -> {"intent":"list_messages","person":"","about":"","number":0,"text":""}
-        inbox, "let Julia know I paid" -> {"intent":"write_new","person":"Julia","about":"","number":0,"text":"I paid."}
+        inbox, "let Anna know I paid" -> {"intent":"write_new","person":"Anna","about":"","number":0,"text":"I paid."}
         inbox, "book me a taxi" -> {"intent":"unclear","person":"","about":"","number":0,"text":""}
         an open message, "tell him no, I am busy" -> {"intent":"reply","person":"","about":"","number":0,"text":"No, I am busy."}
         an open message, "again please, I missed that" -> {"intent":"read_aloud","person":"","about":"","number":0,"text":""}

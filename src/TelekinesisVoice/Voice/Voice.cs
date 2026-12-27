@@ -233,24 +233,25 @@ public sealed class AzureVoice : IVoiceProvider
     public async Task SpeakAsync(string text, CancellationToken cancel)
     {
         var ssml = $"<speak version='1.0' xml:lang='en-US'><voice name='{_voice}'>{System.Security.SecurityElement.Escape(text)}</voice></speak>";
+        // A connection that stops in the middle is common behind a VPN, and silence is the worst answer: ask again beside
+        // it. If nothing complete comes, the answer stays written and a screen reader can say it.
+        byte[] wav;
+        try { wav = await AskAgain.FirstAsync(c => SoundAsync(ssml, c), TimeSpan.FromSeconds(1.5), 5, TimeSpan.FromSeconds(10), cancel); }
+        catch (TimeoutException) { throw new TimeoutException("the speech service did not answer in time."); }
+        // For subtitles: what is heard from here on, one line each.
+        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_CAPTIONS") is { Length: > 0 } captions) File.AppendAllText(captions, text.ReplaceLineEndings(" ") + "\n");
+        await Player.RunAsync("aplay", "-q -", cancel, wav);
+    }
+
+    private async Task<byte[]> SoundAsync(string ssml, CancellationToken cancel)
+    {
         using var req = new HttpRequestMessage(HttpMethod.Post, $"https://{_region}.tts.speech.microsoft.com/cognitiveservices/v1");
         req.Headers.Add("Ocp-Apim-Subscription-Key", _key);
         req.Headers.Add("X-Microsoft-OutputFormat", "riff-24khz-16bit-mono-pcm");
         req.Headers.UserAgent.ParseAdd("telekinesis-voice");
         req.Content = new StringContent(ssml, Encoding.UTF8, "application/ssml+xml");
-        // An answer that does not come is worse than one that is only written: then a screen reader can still say it.
-        using var patience = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-        patience.CancelAfter(TimeSpan.FromSeconds(8));
-        byte[] wav;
-        try
-        {
-            using var res = await Http.SendAsync(req, patience.Token);
-            if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Speech synthesis failed: HTTP {(int)res.StatusCode}");
-            wav = await res.Content.ReadAsByteArrayAsync(patience.Token);
-        }
-        catch (OperationCanceledException) when (!cancel.IsCancellationRequested) { throw new TimeoutException("the speech service did not answer in time."); }
-        // For subtitles: what is heard from here on, one line each.
-        if (Environment.GetEnvironmentVariable("TELEKINESIS_VOICE_CAPTIONS") is { Length: > 0 } captions) File.AppendAllText(captions, text.ReplaceLineEndings(" ") + "\n");
-        await Player.RunAsync("aplay", "-q -", cancel, wav);
+        using var res = await Http.SendAsync(req, cancel);
+        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Speech synthesis failed: HTTP {(int)res.StatusCode}");
+        return await res.Content.ReadAsByteArrayAsync(cancel);
     }
 }
