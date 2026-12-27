@@ -1,9 +1,9 @@
 # Posts and film descriptions
 
-Nothing here has been posted. Every film exists upright (1080x1920) or wide (1920x1080), with subtitles burned in.
+Posting began on December 27, 2026. Every film exists upright (1080x1920) or wide (1920x1080), with subtitles burned in.
 Say in every film description: *Computer voices. Waiting time is cut, nothing is sped up. Sample mail.*
 
-## Order: one film a day
+## Order
 
 | Day | Film | Where | Words |
 | --- | --- | --- | --- |
@@ -25,6 +25,11 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 | 16 | `short-install` | all | Somebody sets it up once. Then you just talk. |
 
 `long-camera` has an empty space for a camera. `long-own-voice` has no narrator, to speak over. `contest` is for the judges.
+YouTube chapters: use [chapters.md](chapters.md). Spanish: [posts.es.md](posts.es.md).
+
+**When you write your own text:** never say that Uno or its sample is bad or incomplete. We removed the names ourselves, as an
+experiment. Say "prototype" and "the code is public, free for personal use, schools, charities and research". Do not call the
+project "open source": companies need a licence. Only Telekinesis.AccessCheck is open source (MIT).
 
 ## Launch post, X / Bluesky / Mastodon
 
