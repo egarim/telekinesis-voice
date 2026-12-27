@@ -87,7 +87,7 @@ An old app needs a repair. A new one needs a rule. We made a small bakery app th
 and a "+" on every bread. Then we added the check, as a package:
 
 ```bash
-dotnet add package Telekinesis.AccessCheck --prerelease   # once it is on NuGet; until then see examples/README.md
+dotnet add package Telekinesis.AccessCheck --prerelease
 dotnet build
 ```
 
