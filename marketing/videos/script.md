@@ -20,66 +20,65 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:29 | So, close your eyes again. Your mom just wrote to you. |
 | 1:33 | *(let the film talk)* |
 | 2:13 | No mouse. No looking. And nothing was sent before you said yes. |
-| 2:18 | How does it find its way? This is all it gets. Names and places, no picture. The same as a screen reader. |
-| 2:25 | And here is a surprise. What helps your mom also helps an A I agent. It reads the same names, and writes the answer. But it may not press Confirm. That needs a person. |
-| 2:37 | And in apps that we did not write? This is Uno Chefs. Six of eleven controls had a name. We repaired the markup. Now it is thirty five of thirty five, and it looks the same. |
-| 2:49 | This is an early preview. It runs on Linux, and a part of it in your browser. We tested it ourselves. People who are blind have not tested it yet. That is the next step, and it matters more than any film. |
-| 3:03 | You can open your eyes now. Not everyone can. So, let’s build apps for them, too. |
-| 3:08 | Apps you can use with your eyes closed. |
+| 2:18 | How does it find its way? By names, the same as a screen reader. You talk, it finds the name, and it presses the button. No screenshots. |
+| 2:27 | And here is a surprise. The names that help you also help an AI agent. It reads them, and writes the answer. But it may not press Confirm. That needs a person. |
+| 2:38 | And in an app that exists already? We made an experiment. We took a copy of Uno Chefs, a beautiful sample app, and removed the names ourselves. Then we put them back. Now it is thirty five of thirty five, and it looks the same. |
+| 2:53 | This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. It starts with mail and files. And every app with good names can be next. |
+| 3:10 | You can open your eyes now. Not everyone can. So, let’s build apps for them, too. |
+| 3:16 | Apps you can use with your eyes closed. |
 
-## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:53
+## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:50
 
 | Time | Chapter | Say |
 | --- | --- | --- |
-| 0:00 | Who is your app for? | Most apps are made for people who can see the screen and hold a mouse. Our moms deserve better. So we made Telekinesis Voice. An assistant for people who cannot see the screen well, or not at all. We built it with Uno, and asked: can everyone use it? By sight, by voice, or by agent? |
-| 0:18 | Answering Mom | *(let the film talk)* |
+| 0:00 | Who is your app for? | Most apps are made for people who can see the screen and hold a mouse. But not everyone can. So we made Telekinesis Voice, an assistant for people who cannot see the screen well, or not at all. We built it with Uno, and asked: can everyone use it? By sight, by voice, or by agent? |
+| 0:19 | Answering Mom | *(let the film talk)* |
 | 0:58 | The X-ray | There is no secret door into that mail app. The assistant reads the accessibility tree: the same names and places that a screen reader gets. Ask what it sees, and it shows you. We call it the X-ray. |
-| 1:11 | One line in Uno | In Uno, that description is one line of markup. Give a button a name, and three things can find it. A screen reader, a voice, and an agent. |
+| 1:12 | One line in Uno | In Uno, that description is one line of markup. Give a button a name, and three things can find it. A screen reader, a voice, and an agent. |
 | 1:22 | By agent | So here is an agent. No voice, no mouse, no private API. It finds Reply by its name, and writes the answer. But sending is marked as something only a person decides. So when the agent presses Confirm, the answer is no. |
-| 1:38 | Somebody else’s app | Then we tried it on somebody else's app. This is Uno Chefs, a beautiful open source sample. And like most apps, it had a problem nobody could see. To an agent, the recipes were pictures without a name. Only six of eleven controls had one. |
-| 1:55 | The repair | So we built repair tools. A check for the running app. Build warnings that suggest the missing name. And a skill that teaches a coding agent how to fix it. Only the markup changed. |
-| 2:06 | Same app, same look | Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it. |
-| 2:15 | The potato incident | It was not always this clever. Once, we asked for the Back button. It opened the Hasselback Potatoes. Because, well. Hassel-back. That is fixed now. We kept the recipe. |
-| 2:26 | From one app to another | Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there. |
-| 2:40 | From one app to another | *(let the film talk)* |
-| 2:54 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
-| 3:00 | Allowed to be fun | *(let the film talk)* |
-| 3:25 | Try it | This is an early preview, and we want to be honest about it. It runs on Linux, and a part of it in your browser. The mail is sample mail, and nothing is really sent. People who are blind have not tested it yet. That comes next. It installs like any .NET tool, with one command. |
-| 3:43 | The end | Apps you can use with your eyes closed. And if your mom can use it by voice, an agent can use it too. |
+| 1:39 | An experiment | But most apps are not new. So we made an experiment. This is Uno Chefs, a beautiful open source sample by the Uno team. We made a copy, and removed the names from its buttons ourselves. Now only six of thirty five controls have a name. Many older apps are like that inside. |
+| 1:56 | Putting the names back | Three things help to put the names back. A check for the running app. Access Check, a package that warns you while you build, and suggests the name. And a skill that teaches a coding agent how to do it. |
+| 2:09 | Same app, same look | Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it. |
+| 2:18 | From one app to another | Real jobs move between apps. So the assistant saves the invoice, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there. |
+| 2:35 | From one app to another | *(let the film talk)* |
+| 2:46 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
+| 2:53 | Allowed to be fun | *(let the film talk)* |
+| 3:18 | What you get | This is a prototype, and it is open source. So organizations who need it can use it for free. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk. |
+| 3:41 | The end | Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too. |
 
-## Names, please (names.mp4), 1:51
+## Names, please (names.mp4), 2:01
 
 | Time | Chapter | Say |
 | --- | --- | --- |
-| 0:00 | A button without a name | Some buttons have no words on them, only a picture. You see a shopping cart. Somebody who is blind hears: push button. An agent gets the same. Nobody knows what it does. So we made a small check that finds them while you build. |
-| 0:14 | A new app | Start with a new app. This is a bakery, made with Uno, five minutes old. One command adds the check. |
-| 0:22 | The build says it | Now build. Three warnings, with the file, the line, and a suggestion. This one looks like Cart. That one looks like Search. |
-| 0:31 | The same app in the X-ray | Here is the same app in the X-ray. Red means that nobody can ask for it. |
-| 0:38 | One attribute each | The repair is one attribute. But look at the last one. Every bread has a plus button. So the name says which one it is. Add Croissant. |
-| 0:47 | And it stays that way | Build again. Zero warnings. And one more line turns them into errors, so the next button without a name does not get in. |
-| 0:56 | An agent goes shopping | And now an agent can go shopping. It asks for Add Croissant, by name. Then Add Pretzel. Then the cart. Excellent taste. |
-| 1:07 | An app that exists already | But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings. |
-| 1:16 | A skill does the typing | You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear. |
-| 1:30 | Same app, same look | Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same. |
-| 1:41 | The end | New app or old app, the words cost you one line each. Apps you can use with your eyes closed. |
+| 0:00 | A button without a name | Some buttons have no words on them, only a picture. You see a shopping cart. Somebody who is blind hears: push button. An agent gets the same. Nobody knows what it does. So we made Access Check, a package that finds them while you build. |
+| 0:15 | A new app | Start with a new app. This is our own little bakery, made with Uno. One command adds the package: Telekinesis Access Check. |
+| 0:25 | The build says it | Now build. Three warnings, with the file, the line, and a suggestion. This one looks like Cart. That one looks like Search. |
+| 0:34 | The same app in the X-ray | Here is the same app in the X-ray. Red means that nobody can ask for it. |
+| 0:41 | One attribute each | The repair is one attribute. But look at the last one. Every bread has a plus button. So the name says which one it is. Add Croissant. |
+| 0:50 | And it stays that way | Build again. Zero warnings. And one more line turns them into errors, so the next button without a name does not get in. |
+| 0:59 | An agent goes shopping | And now an agent can go shopping. It asks for Add Croissant, by name. Then Add Pretzel. Then the cart. Excellent taste. |
+| 1:10 | An app that exists already | And an app that exists already? We made an experiment. This is Uno Chefs, a beautiful sample by the Uno team. We took a copy, and removed the names ourselves. Then we added the same package. It found them: eleven warnings. |
+| 1:25 | A skill does the typing | You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear. |
+| 1:39 | Same app, same look | Before, six of thirty five controls on this page had a name. After, it is thirty five of thirty five. And it still looks the same. |
+| 1:51 | The end | New app or old app: one package, and one line for each name. Apps you can use with your eyes closed. |
 
-## Three keys (keys.mp4), 2:01
+## Three keys (keys.mp4), 2:05
 
 | Time | Chapter | Say |
 | --- | --- | --- |
 | 0:00 | Start with your fingers | Telekinesis Voice is for people who cannot see the screen well, or not at all. So how do you use a computer without looking at it? Start with your fingers. Put them on the keyboard. Do you feel two small bumps? That is F, and J. Almost every keyboard has them. |
 | 0:16 | Three keys | Your thumb is already on the space bar. And that is the whole remote control. Three keys, and nothing to look for. |
 | 0:24 | What they mean | F and J together: talk. Hold them while you speak, then let go. Space and J, the right hand: yes. Space and F, the left hand: no. It also means stop, and go back. And all three, at any time: where am I, and what can I say? |
-| 0:42 | The setup: a voice | The first time you start it, the assistant takes you through it. First, its voice. You bring your own key for the speech service. It is tried before it is saved, and it stays on your computer. No key? Then you type. |
-| 0:56 | The setup: the keys | Then you try the keys, until your fingers know them. Nothing can go wrong here. |
-| 1:01 | The setup: the keys | *(let the film talk)* |
-| 1:16 | The setup: the microphone | Then the microphone. Say something, and it tells you what it heard. |
-| 1:21 | The setup: the microphone | *(let the film talk)* |
-| 1:30 | Who should I be? | And then the most important question. Who should I be? There are five of them. But you can also bring your own. Make a folder, and put one picture in it. We made an avocado. The assistant brings its own face. |
-| 1:44 | Who should I be? | *(let the film talk)* |
-| 1:52 | The end | Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed. |
+| 0:42 | The setup: a voice | Somebody can set up the computer for you. That happens once. The first time it starts, the assistant takes you through it. First, its voice. It needs a key for the speech service. It is tried before it is saved, and it stays on your computer. No key? Then you type. |
+| 0:59 | The setup: the keys | Then you try the keys, until your fingers know them. Nothing can go wrong here. |
+| 1:04 | The setup: the keys | *(let the film talk)* |
+| 1:19 | The setup: the microphone | Then the microphone. Say something, and it tells you what it heard. |
+| 1:24 | The setup: the microphone | *(let the film talk)* |
+| 1:33 | Who should I be? | And then the most important question. Who should I be? There are five of them. But it can also be one of your own. Somebody puts one picture in a folder. We drew an avocado. The assistant adds the eyes and the smile. |
+| 1:47 | Who should I be? | *(let the film talk)* |
+| 1:56 | The end | Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed. |
 
-## Under the hood (built.mp4), 2:30
+## Under the hood (built.mp4), 2:51
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -88,10 +87,11 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 0:25 | A small model, for the rest | Everything else goes to a small language model on this computer. We call it through Microsoft Extensions AI. No Semantic Kernel, and no agent framework, because this model gets no tools. It only fills in a small form. What do you want, who is it about, and what should be written. |
 | 0:43 | The model proposes, the code decides | Our own code decides what that form may do. That is why the model can never send your mail by itself. There is no word for confirm in the form. The yes has to come from you. |
 | 0:53 | The way of one sentence | *(let the film talk)* |
-| 1:05 | A picture is silent | Now the other half. How does anything know what is on the screen? Uno draws every pixel by itself. So on Linux, an Uno app was only a picture to every other program. Beautiful, and silent. |
-| 1:18 | So we wrote it for Uno | So we wrote the missing part, and offered it to Uno. Four thousand lines, thirty six commits, and a lot of good review from the Uno team, who also tried it with a real screen reader. It was merged in November. |
-| 1:31 | The way of a name | Now the name you give a button in the markup travels. From Uno, to the accessibility bus of the desktop, and to anyone who listens. A screen reader listens there. So do we. |
-| 1:43 | Telekinesis listens | We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours. |
-| 1:57 | The tree, live | And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots. |
-| 2:05 | Medium says what is dangerous | The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person. |
-| 2:16 | The end | So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Apps you can use with your eyes closed. |
+| 1:05 | A bridge for Linux | Now the other half. How does anything know what is on the screen? Uno draws every pixel by itself, so an app looks the same everywhere. To tell other programs what is in that picture, every system needs its own bridge. For Linux, that bridge was still to be built. |
+| 1:23 | So we built it, with Uno | So we built it, and offered it to Uno. Four thousand lines, thirty six commits, and a lot of good review from the Uno team, who also tried it with a real screen reader. It was merged in November. |
+| 1:36 | The way of a name | Now the name you give a button in the markup travels. From Uno, to the accessibility bus of the desktop, and to anyone who listens. A screen reader listens there. So do we. |
+| 1:48 | Telekinesis listens | We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours. |
+| 2:01 | The tree, live | And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots. |
+| 2:10 | Medium says what is dangerous | The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person. |
+| 2:20 | What you get | So, what do you get? Three things, and all of them are open source. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three. |
+| 2:45 | The end | Apps you can use with your eyes closed. |

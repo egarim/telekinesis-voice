@@ -23,7 +23,8 @@ node script.mjs        # script.md and the YouTube chapters
   press. **What is not:** the person is a computer voice, played straight into the app instead of a microphone.
 - **Orca:** its words and times come from its own log. Its voice is made afterwards, so that filming stays silent.
 - **Cuts:** waiting time is cut out, nothing is sped up. The films say so; keep it that way.
-- **The potato bug** is replayed with today's version, which no longer has it. The short says so on screen; for the long film, say it in the description.
+- **Uno Chefs without names:** a build of our own copy with every `AutomationProperties.Name` taken out, filmed with
+  `chefs-before.sh` into the take `chefs-cleared`. The films say that we removed the names ourselves; keep it that way.
 - A new take changes the times in `videos/src/`. The app writes what it says into `captions` in the take, and `timeline.mjs`
   puts words and sounds together. The mail take is cut by its sounds, so it can be filmed again without new times.
 - **Keys and settings:** the studio sees only the file with the speech key, never the rest of your settings.

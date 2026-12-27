@@ -2,7 +2,7 @@
 
 Uses the speech account the app itself uses, read at run time and never shown. A file that exists is kept.
 """
-import http.client, pathlib, sys, time, urllib.request
+import http.client, pathlib, subprocess, sys, time, urllib.request
 from xml.sax.saxutils import escape
 
 out, voice, rate = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "0%"
@@ -17,11 +17,11 @@ for line in sys.stdin:
     if file.exists(): continue
     ssml = f"<speak version='1.0' xml:lang='en-US'><voice name='{voice}'><prosody rate='{rate}'>{escape(text)}</prosody></voice></speak>"
     req = urllib.request.Request(f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", ssml.encode(),
-        {"Ocp-Apim-Subscription-Key": key, "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm", "Content-Type": "application/ssml+xml", "User-Agent": "film"})
+        {"Ocp-Apim-Subscription-Key": key, "X-Microsoft-OutputFormat": "audio-24khz-160kbitrate-mono-mp3", "Content-Type": "application/ssml+xml", "User-Agent": "film"})
     for attempt in range(6): # a cut-off answer raises: only whole sentences are kept
         try: sound = urllib.request.urlopen(req, timeout=60).read(); break
         except (OSError, http.client.HTTPException) as problem:
             if attempt == 5: raise
             print("again:", type(problem).__name__); time.sleep(2)
-    file.write_bytes(sound)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-ar", "24000", "-ac", "1", str(file)], input=sound, check=True) # sent small: big answers get cut off
     print(name, round(file.stat().st_size / 48000, 1), "s")

@@ -224,7 +224,7 @@ public sealed partial class MainPage : Page
     private async Task ShowFile()
     {
         var path = _workspace.SavedFile?.Path is { } saved && File.Exists(saved) ? saved : _downloads;
-        Say($"One moment. I will show you {(path == _downloads ? "your downloads" : Path.GetFileName(path))}.", AssistantMood.Thinking);
+        Say($"One moment. I am looking for {(path == _downloads ? "your downloads" : Path.GetFileName(path))}.", AssistantMood.Thinking);
         var problem = await Explorer.ShowAsync(path, ActualTheme == ElementTheme.Dark);
         if (problem is null) Say(path == _downloads ? "Here are your downloads." : $"Here it is: {Path.GetFileName(path)}, in {Path.GetFileName(_downloads)}.", AssistantMood.Happy);
         else Say(problem, AssistantMood.Sorry);
