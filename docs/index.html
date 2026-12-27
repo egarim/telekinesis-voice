@@ -126,7 +126,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-bottom:cl
   <ol class="path">
     <li><h3>You</h3><p>Hold two keys and talk, or type. Azure AI Speech turns it into text and gives the assistant its voice.</p><small>Your own Azure key</small></li>
     <li><h3>The assistant</h3><p>Plain C# rules decide first. For less usual phrases, a small model on your own computer may pick a meaning from a list. It gets no tools and may not invent words.</p><small>Microsoft.Extensions.AI and Ollama, optional</small></li>
-    <li><h3>Telekinesis</h3><p>Finds “Reply” by its name and presses it. Medium marks what needs a person, such as sending.</p><small><a href="https://github.com/egarim/telekinesis">Our open source engine</a></small></li>
+    <li><h3>Telekinesis</h3><p>Finds “Reply” by its name and presses it. Medium marks what needs a person, such as sending.</p><small><a href="https://github.com/egarim/telekinesis">Our engine</a></small></li>
     <li><h3>AT-SPI</h3><p>The Linux channel that screen readers use. Names, roles, places and actions, as a tree.</p><small>Part of the Linux desktop</small></li>
     <li><h3>Uno Platform</h3><p>Draws the app and describes it. On Linux with X11 that description goes through a backend we contributed to Uno: 18 files, reviewed by the Uno team and merged in November 2026.</p><small><a href="https://github.com/unoplatform/uno/pull/24381">Pull request 24381</a></small></li>
   </ol>
@@ -159,7 +159,7 @@ nobody can ask for it by name</i>
   </div>
 </div></section>
 
-<section id="limits"><div class="in"><div><h2>What it cannot do yet</h2><p class="lead">This is a prototype, and it is open source. You should know this before you install it.</p><img src="site/mood-sorry.png" width="159" height="222" loading="lazy" alt=""></div>
+<section id="limits"><div class="in"><div><h2>What it cannot do yet</h2><p class="lead">This is a prototype. You should know this before you install it.</p><img src="site/mood-sorry.png" width="159" height="222" loading="lazy" alt=""></div>
   <ul class="lead"><li>It is not a certified accessibility product. Testing with people who are blind is the next step.</li><li>We went through it with the Orca screen reader ourselves, once. It says every control by its name, but it reads a few texts twice when it enters the assistant's part.</li><li>The whole assistant runs on Linux with an X11 desktop. In the browser you can type to it and see the X-ray, but it has no voice there, no file explorer, and it stays inside the page. Windows and macOS come next.</li><li>It speaks English only.</li><li>The mail is sample mail. Nothing is really sent.</li><li>The yes stops an agent that uses the engine as intended. It is no protection against a malicious program.</li></ul>
 </div></section>
 
@@ -169,7 +169,7 @@ tools/pack-tool.sh
 dotnet tool install -g TelekinesisVoice \
   --prerelease --source artifacts/tool
 telekinesis-voice</pre></div></section>
-<footer><div class="in"><p>Made with Uno Platform for UNO TANK 2027 by <a href="https://github.com/egarim">Joche Ojeda</a>, with AI tools that are <a href="https://github.com/egarim/telekinesis-voice/blob/main/docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used">all listed</a>. Uno Platform has not endorsed it.</p><p>Copyright © 2026 Jose Ojeda. <a href="https://github.com/egarim/telekinesis-voice">The source</a> is free under <a href="https://github.com/egarim/telekinesis-voice/blob/main/LICENSE">AGPL-3.0</a>, or under a <a href="https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md">commercial licence</a>.</p><p>Every picture of an app on this page is a real screen of it.</p></div></footer>
+<footer><div class="in"><p>Made with Uno Platform for UNO TANK 2027 by <a href="https://github.com/egarim">Joche Ojeda</a>, with AI tools that are <a href="https://github.com/egarim/telekinesis-voice/blob/main/docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used">all listed</a>. Uno Platform has not endorsed it.</p><p>Copyright © 2026 Jose Ojeda. <a href="https://github.com/egarim/telekinesis-voice">The source</a> is public, and <a href="https://github.com/egarim/telekinesis-voice/blob/main/LICENSE">free</a> for personal use, schools, charities and research. Companies need a <a href="https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md">licence</a>.</p><p>Every picture of an app on this page is a real screen of it.</p></div></footer>
 <script>
 {
 const $=(s,e=document)=>e.querySelector(s),all=s=>[...document.querySelectorAll(s)];

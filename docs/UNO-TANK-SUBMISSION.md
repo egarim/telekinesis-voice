@@ -49,13 +49,13 @@ send the mails, and do the weekly check-ins.
 > 35 of 35, and it looks the same. Sending a message always needs a yes from a person, and an agent that tries to press the
 > button itself is refused.
 >
-> You get three open source packages: Telekinesis Voice, the assistant, an app that you install and run; Telekinesis, the
+> You get three packages: Telekinesis Voice, the assistant, an app that you install and run; Telekinesis, the
 > engine, a command line tool and MCP server for AI agents; and Telekinesis.AccessCheck, which warns developers while they
-> build. It is a prototype, and organizations who need it can use it for free.
+> build. It is a prototype. The code is public, and it is free for personal use, schools, charities and research.
 >
 > On Linux, Uno publishes that tree through a backend we contributed to Uno Platform earlier (pull request 24381).
 >
-> The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. The
+> The app is new, begun on December 22, 2026. It uses our older engine, Telekinesis, as a library. The
 > whole assistant runs on Linux with X11. The mail app and its X-ray also run in a browser, from the same code. It works
 > with sample mail. We tried it with the Orca screen reader ourselves.
 >
@@ -72,7 +72,7 @@ send the mails, and do the weekly check-ins.
 | Microsoft.Extensions.AI and OllamaSharp | In the app, optional: the code that talks to the local model |
 | Ollama with a local model | In the app, optional: less usual phrases. Compared: Granite 4 3B, Qwen 2.5 3B, Qwen 3.5 2B and 4B, Llama 3.2 3B |
 
-Not AI: Remotion and FFmpeg for the films, eSpeak NG for the voice of the screen reader. Older work of ours, used as a library: Telekinesis (AGPL-3.0 or commercial).
+Not AI: Remotion and FFmpeg for the films, eSpeak NG for the voice of the screen reader. Older work of ours, used as a library: Telekinesis (free for noncommercial use, or a commercial licence).
 For the comparison only: Qwen 2.5 3B has a research licence, so the app does not come with it or suggest it.
 
 ## Plan

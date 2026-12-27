@@ -1,5 +1,10 @@
 # Licensing and contest compliance — decision record
 
+**Decided by the owner on December 27, 2026, and in force now:** Telekinesis Voice and, from 0.10.0, the Telekinesis engine are
+free for noncommercial use (PolyForm Noncommercial 1.0.0 with a rule against AI training), or commercial. Telekinesis.AccessCheck
+is MIT. The example apps stay Apache-2.0. This replaces the decision below. What was public before keeps the licence it had. Still
+open: a review by a lawyer, above all of the rule against AI training, and whether the Azure plan allows commercial use.
+
 **Decided by the owner on December 25, 2026:** Telekinesis Voice is AGPL-3.0 or commercial, copyright Jose Ojeda. The example
 apps are Apache-2.0. See [LICENSE](../LICENSE) and [COMMERCIAL.md](../COMMERCIAL.md). The proposal below is kept as it was; where
 it says something else, the decision counts. Still open: a review by a lawyer, and whether the Azure plan allows commercial use.

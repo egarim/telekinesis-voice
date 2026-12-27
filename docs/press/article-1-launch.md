@@ -50,7 +50,7 @@ asking for them.
 
 ## What you get
 
-Three packages, all open source:
+Three packages:
 
 - **Telekinesis Voice**, the assistant. An app that you install and run. Somebody sets it up once; after that, you just talk.
 - **Telekinesis**, the engine. A command line tool and MCP server that lets an AI agent use your desktop, by name.
@@ -58,7 +58,8 @@ Three packages, all open source:
 
 ## What it is not
 
-It is a prototype, and it is open source. So organizations who need it can use it for free. Good to know:
+It is a prototype. The code is public, and it is free for personal use, schools, charities and research. Companies need a
+licence. Access Check is open source (MIT). Good to know:
 
 - It runs on Linux, on an X11 desktop. Uno runs in many more places. The assistant has not been tried there.
 - The mail is sample mail. Nothing is really sent.

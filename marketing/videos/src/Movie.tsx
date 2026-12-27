@@ -50,7 +50,7 @@ const Chefs = () => <Fill><Film shots={[{ take: 'chefs-cleared', a: 0, b: 6, vie
 /** The X-ray, then the same thing as a live list of names. */
 const Way = () => { const turn = says('m11', 'You talk'); return <Fill><Full shots={[{ take: 'mail', a: S[9]! - 0.4, b: S[9]! - 0.4 + turn, view: ALL, mute: true }, { take: 'hood', a: 22.8, b: 26.8, view: [1282, 190, 638], mute: true }, { take: 'hood', a: 39.4, b: 46, view: [1282, 190, 638], mute: true }]} len={20} /></Fill>; };
 const Open = () => <Fill><div style={{ position: 'absolute', left: 130, top: 200 }}><Face from={0.2} size={520} style={{ position: 'absolute' }} /></div>
-  <div style={{ position: 'absolute', left: 750, top: 160, width: 1080, display: 'grid', gap: 28 }}><Line from={0.6} size={76}>A prototype</Line><Line from={says('m14', 'It is an app')} size={76} color={C.blue}>An open source app</Line><Line from={says('m14', 'So organ')} size={56} color={C.amber}>Free for organizations who need it</Line><Line from={says('m14', 'Somebody')} size={56}>Somebody sets it up, once</Line><Line from={says('m14', 'After')} size={56}>Then you just talk</Line><Line from={says('m14', 'Today')} size={34} color={C.grey}>Runs on Linux. github.com/egarim/telekinesis-voice</Line></div></Fill>;
+  <div style={{ position: 'absolute', left: 750, top: 160, width: 1080, display: 'grid', gap: 28 }}><Line from={0.6} size={76}>A prototype</Line><Line from={says('m14', 'It is an app')} size={76} color={C.blue}>An app you can install</Line><Line from={says('m14', 'It is free')} size={50} color={C.amber}>Free for schools, charities and research</Line><Line from={says('m14', 'Somebody')} size={56}>Somebody sets it up, once</Line><Line from={says('m14', 'After')} size={56}>Then you just talk</Line><Line from={says('m14', 'Today')} size={34} color={C.grey}>Runs on Linux. github.com/egarim/telekinesis-voice</Line></div></Fill>;
 
 const L = (k: Name, more = 0.7) => spoken(k) + more;
 const movie: Scene[] = [
@@ -85,7 +85,7 @@ const contest: Scene[] = [
   { say: 'c1', after: 0.3, big: true, len: L('c1', 0.6), node: <Haze amount={1}><Full shots={[{ take: 'mail', a: 0.2, b: 1.6, view: ALL, mute: true }]} len={6} /></Haze> },
   { say: 'c2', len: L('c2', 0.1), node: <Full shots={[{ take: 'orca-before', a: 0, b: 4.2, view: SHOP, mute: true }]} len={7} /> },
   { len: seconds(contestReader), node: <Shop shots={contestReader} color={C.red} /> },
-  { say: 'c3', len: L('c3', 0.2), node: <Fill><Full shots={[{ take: 'mail', a: 0, b: 1.7, view: ALL, mute: true }]} len={7} /><div style={{ position: 'absolute', right: 30, top: 120, width: 520, textAlign: 'center' }}><Pill size={46}>Telekinesis Voice: an open source app, made with Uno</Pill></div></Fill> },
+  { say: 'c3', len: L('c3', 0.2), node: <Fill><Full shots={[{ take: 'mail', a: 0, b: 1.7, view: ALL, mute: true }]} len={7} /><div style={{ position: 'absolute', right: 30, top: 120, width: 520, textAlign: 'center' }}><Pill size={46}>Telekinesis Voice: an app made with Uno</Pill></div></Fill> },
   { len: seconds(quick), node: <Eyes shots={quick} open={heard(quick)[1]!.at + 1.2} size={42} /> },
   { say: 'c4', len: L('c4', 0.2), node: <Full shots={xray} len={6} /> },
   { say: 'c5', len: L('c5', 0.3), node: <Ghost len={6} no={2.6} shots={agent(ALL).slice(4)} /> },

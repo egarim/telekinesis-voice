@@ -23,11 +23,11 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 2:18 | How does it find its way? By names, the same as a screen reader. You talk, it finds the name, and it presses the button. No screenshots. |
 | 2:27 | And here is a surprise. The names that help you also help an AI agent. It reads them, and writes the answer. But it may not press Confirm. That needs a person. |
 | 2:38 | And in an app that exists already? We made an experiment. We took a copy of Uno Chefs, a beautiful sample app, and removed the names ourselves. Then we put them back. Now it is thirty five of thirty five, and it looks the same. |
-| 2:53 | This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come. |
-| 3:09 | You can open your eyes now. Not everyone can. So, let’s build apps for them, too. |
-| 3:14 | Apps you can use with your eyes closed. |
+| 2:53 | This is a prototype. It is an app that you can install, and the code is public. It is free for schools, charities, research, and personal use. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come. |
+| 3:11 | You can open your eyes now. Not everyone can. So, let’s build apps for them, too. |
+| 3:17 | Apps you can use with your eyes closed. |
 
-## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:50
+## The long film (long.mp4, long-camera.mp4, long-own-voice.mp4), 3:52
 
 | Time | Chapter | Say |
 | --- | --- | --- |
@@ -43,8 +43,8 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 2:35 | From one app to another | *(let the film talk)* |
 | 2:47 | Allowed to be fun | And because software is allowed to be fun, you can ask it to change its look. |
 | 2:53 | Allowed to be fun | *(let the film talk)* |
-| 3:18 | What you get | This is a prototype, and it is open source. So organizations who need it can use it for free. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk. |
-| 3:41 | The end | Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too. |
+| 3:18 | What you get | This is a prototype, and the code is public. It is free for schools, charities, research, and personal use. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk. |
+| 3:43 | The end | Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too. |
 
 ## Names, please (names.mp4), 2:01
 
@@ -93,5 +93,5 @@ Your camera goes into the empty box of the two camera versions: left 1216, top 6
 | 1:48 | Telekinesis listens | We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours. |
 | 2:01 | The tree, live | And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots. |
 | 2:10 | Medium says what is dangerous | The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person. |
-| 2:20 | What you get | So, what do you get? Three things, and all of them are open source. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three. |
+| 2:20 | What you get | So, what do you get? Three things, and the code of all of them is public. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three. |
 | 2:45 | The end | Apps you can use with your eyes closed. |
