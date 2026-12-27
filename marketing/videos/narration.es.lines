@@ -1,0 +1,76 @@
+n1|La mayoría de las aplicaciones están hechas para personas que pueden ver la pantalla y usar un mouse. Pero no todos pueden. Por eso hicimos Telekinesis Voice, un asistente para personas que no ven bien la pantalla, o que no la ven. Lo hicimos con Uno Platform, y nos preguntamos: ¿lo puede usar todo el mundo? ¿Con la vista, con la voz, o con un agente?
+n2|No hay ninguna puerta secreta en esa aplicación de correo. El asistente lee el árbol de accesibilidad: los mismos nombres y lugares que recibe un lector de pantalla. Pregúntale qué ve, y te lo muestra. Lo llamamos los rayos X.
+n3|En Uno, esa descripción es una línea de código. Ponle un nombre a un botón, y tres cosas lo pueden encontrar. Un lector de pantalla, una voz, y un agente.
+n4|Aquí tenemos un agente. Sin voz, sin mouse, sin una A P I privada. Encuentra el botón Reply por su nombre, y escribe la respuesta. Pero enviar está marcado como algo que solo decide una persona. Así que cuando el agente presiona Confirm, la respuesta es no.
+n5|Pero la mayoría de las aplicaciones no son nuevas. Así que hicimos un experimento. Esto es Uno Chefs, un hermoso ejemplo de código abierto del equipo de Uno. Hicimos una copia, y nosotros mismos le quitamos los nombres a sus botones. Ahora solo seis de treinta y cinco controles tienen nombre. Muchas aplicaciones antiguas son así por dentro.
+n6|Tres cosas ayudan a poner los nombres de nuevo. Una revisión de la aplicación en marcha. Access Check, un paquete que te avisa mientras compilas, y te sugiere el nombre. Y una guía que le enseña a un agente de programación cómo hacerlo.
+n7|La misma aplicación. El mismo aspecto. Ahora treinta y cinco de treinta y cinco controles tienen nombre, y un agente puede abrir una receta con solo pedirla.
+n9|El trabajo real pasa de una aplicación a otra. Por eso el asistente guarda la factura, abre un explorador de archivos, también hecho con Uno, pega la ruta, y comprueba que el archivo realmente está ahí.
+n10|Y como el software también puede ser divertido, puedes pedirle que cambie de aspecto.
+n11|Esto es un prototipo, y el código es público. Es gratis para escuelas, organizaciones benéficas, investigación y uso personal. Son tres paquetes. Telekinesis Voice es el asistente. Telekinesis es el motor, para agentes de inteligencia artificial. Y Access Check es para quienes crean aplicaciones. Alguien prepara el asistente, una sola vez. Después de eso, solo tienes que hablar.
+n12|Aplicaciones que puedes usar con los ojos cerrados. Y si la puedes usar con la voz, un agente también la puede usar.
+s2|Este es tu correo. Ahora quitemos la imagen. Esto es lo que recibe un lector de pantalla: solo los nombres. Y es suficiente. Puedes encontrar cada botón, y presionarlo. ¿Pero esta tienda? Ocho botones, y ninguno tiene nombre. No hay nada que pedir. Entonces, ¿cuál de las dos es tu aplicación?
+s3a|Esto es Uno Chefs, una hermosa aplicación de código abierto del equipo de Uno. Hicimos un experimento. Tomamos una copia, y nosotros mismos le quitamos los nombres a sus botones. Porque muchas aplicaciones antiguas son así por dentro. Rojo significa: sin nombre. Así que nadie lo puede pedir.
+s3b|Después pusimos los nombres de nuevo. La misma aplicación, el mismo aspecto. Ahora cada control tiene un nombre. Y un agente puede simplemente pedir las papas.
+s6|Javier quiere reunirse el viernes a las diez. Tú todavía no lo has visto. Pero tu agente de inteligencia artificial sí. Abre el mensaje. Presiona responder. Y dice que sí, por ti. Un clic más, y está enviado. Pero ese clic necesita a una persona. Así que al agente se le dice que no. Puede escribir por ti. No puede decidir por ti.
+s8|Alguien lo prepara, una sola vez. Un amigo, alguien que te ayuda, o tú. Un comando, y el asistente está listo. Después de eso, solo tienes que hablar. ¿Creas aplicaciones? Agrega Access Check. Te avisa cuando un botón no tiene nombre. ¿Creas agentes de inteligencia artificial? Telekinesis les permite presionar botones por su nombre.
+g1|Algunos botones no tienen palabras, solo un dibujo. Tú ves un carrito de compras. Una persona ciega escucha: botón. Un agente recibe lo mismo. Nadie sabe qué hace. Por eso hicimos Access Check, un paquete que los encuentra mientras compilas.
+g2|Empecemos con una aplicación nueva. Esta es nuestra pequeña panadería, hecha con Uno. Un comando agrega el paquete: Telekinesis Access Check.
+g3|Ahora compilamos. Tres avisos, con el archivo, la línea y una sugerencia. Este parece ser Cart, el carrito. Aquel parece ser Search, la búsqueda.
+g4|Aquí está la misma aplicación con los rayos X. Rojo significa que nadie lo puede pedir.
+g5|El arreglo es un solo atributo. Pero mira el último. Cada pan tiene un botón de más. Así que el nombre dice cuál es. Add Croissant.
+g6|Compilamos otra vez. Cero avisos. Y una línea más los convierte en errores, para que no entre el próximo botón sin nombre.
+g7|Y ahora un agente puede ir de compras. Pide Add Croissant, por su nombre. Luego Add Pretzel. Luego el carrito. Excelente gusto.
+g8|¿Y una aplicación que ya existe? Hicimos un experimento. Esto es Uno Chefs, un hermoso ejemplo del equipo de Uno. Tomamos una copia, y le quitamos los nombres nosotros mismos. Después agregamos el mismo paquete. Los encontró: once avisos.
+g9|No tienes que arreglarlos a mano. El paquete también trae una guía: un texto que le enseña a un agente de programación cómo hacerlo. El agente escribe, y tú lees cada nombre. Porque son palabras que la gente va a escuchar.
+g10|Antes, seis de treinta y cinco controles de esta página tenían nombre. Después, son treinta y cinco de treinta y cinco. Y se sigue viendo igual.
+g11|Aplicación nueva o antigua: un paquete, y una línea para cada nombre. Aplicaciones que puedes usar con los ojos cerrados.
+k1|Telekinesis Voice es para personas que no ven bien la pantalla, o que no la ven. Entonces, ¿cómo se usa una computadora sin mirarla? Empieza con los dedos. Ponlos sobre el teclado. ¿Sientes dos pequeños relieves? Son la F, y la J. Casi todos los teclados los tienen.
+k2|Tu pulgar ya está sobre la barra espaciadora. Y ese es todo el control remoto. Tres teclas, y nada que buscar.
+k3|F y J juntas: hablar. Mantenlas presionadas mientras hablas, y luego suéltalas. Espacio y J, la mano derecha: sí. Espacio y F, la mano izquierda: no. También significa detener, y volver. Y las tres, en cualquier momento: ¿dónde estoy, y qué puedo decir?
+k4|Alguien puede preparar la computadora por ti. Eso se hace una sola vez. Cuando arranca por primera vez, el asistente te guía. Primero, su voz. Necesita una clave para el servicio de voz. Se prueba antes de guardarla, y se queda en tu computadora. ¿No tienes clave? Entonces escribes.
+k5|Luego pruebas las teclas, hasta que tus dedos las conozcan. Aquí nada puede salir mal.
+k6|Después, el micrófono. Di algo, y te cuenta lo que escuchó.
+k7|Y luego la pregunta más importante. ¿Quién debo ser? Hay cinco. Pero también puede ser uno tuyo. Alguien pone un dibujo en una carpeta. Nosotros dibujamos un aguacate. El asistente le pone los ojos y la sonrisa.
+k8|Tres teclas, una voz, y quizás un aguacate. Aplicaciones que puedes usar con los ojos cerrados.
+h1|Telekinesis Voice es un asistente para personas que no ven bien la pantalla. Tú hablas, y él usa tus aplicaciones por ti. ¿Cómo funciona? La mayoría de las piezas ya existían. Así que miremos bajo el capó.
+h2|Tú hablas, y Azure Speech lo convierte en texto. Luego viene una sorpresa. Para frases sencillas, no hace falta un modelo de lenguaje. Unas simples reglas en C sharp saben qué hacer, y responden al instante.
+h3|Todo lo demás va a un pequeño modelo de lenguaje en esta computadora. Lo llamamos con Microsoft Extensions A I. Sin Semantic Kernel, y sin un framework de agentes, porque este modelo no recibe herramientas. Solo llena un pequeño formulario. Qué quieres, sobre quién es, y qué hay que escribir.
+h4|Nuestro propio código decide qué puede hacer ese formulario. Por eso el modelo nunca puede enviar tu correo por su cuenta. En el formulario no existe la palabra confirmar. El sí tiene que venir de ti.
+h5|Ahora la otra mitad. ¿Cómo se sabe qué hay en la pantalla? Uno Platform dibuja cada píxel por sí mismo, para que una aplicación se vea igual en todas partes. Para contarles a otros programas qué hay en esa imagen, cada sistema necesita su propio puente. Para Linux, ese puente todavía estaba por construirse.
+h6|Así que lo construimos, y se lo ofrecimos a Uno. Cuatro mil líneas, treinta y seis commits, y muchas buenas revisiones del equipo de Uno, que también lo probó con un lector de pantalla real. Se integró en noviembre.
+h7|Ahora el nombre que le das a un botón en el código viaja. Desde Uno, al bus de accesibilidad del escritorio, y a cualquiera que escuche. Un lector de pantalla escucha ahí. Nosotros también.
+h8|Escuchamos con Telekinesis, un motor que hicimos antes de este proyecto. Lee el árbol, encuentra un botón por su nombre, y lo presiona. En cualquier aplicación que se describa a sí misma, no solo en las nuestras.
+h9|Y aquí está ese árbol, en vivo. Abre un mensaje, y las líneas nuevas se iluminan. Esto es todo lo que recibe un agente. Sin capturas de pantalla.
+h10|La última pieza se llama Medium. Es un pequeño archivo junto a la aplicación, que dice qué botón es delicado. Así es como el motor sabe que Confirm necesita a una persona.
+h11|Entonces, ¿qué recibes? Tres cosas, y el código de todas es público. Telekinesis Voice, el asistente. Una aplicación que instalas y usas. Telekinesis, el motor. Una herramienta que permite a un agente de inteligencia artificial usar tu escritorio, por nombre. Y Access Check, un paquete para desarrolladores. Te dice, mientras compilas, qué botón no tiene nombre. Toma uno, o toma los tres.
+h12|Aplicaciones que puedes usar con los ojos cerrados.
+s9|Este botón tiene un dibujo, pero no tiene nombre. Un lector de pantalla solo dice: botón. Por eso hicimos Access Check, un paquete para cuando compilas. Te da el archivo, la línea, y hasta te sugiere el nombre. Un atributo después, un agente puede pedir un croissant.
+s10|Este es todo el control remoto. Tres teclas. Encuentras la F y la J por los pequeños relieves. Las dos juntas: hablar. Espacio y J: sí. Espacio y F: no. Y las tres: ¿dónde estoy? No hace falta mirar.
+s11|El asistente puede ser un gato. Puede ser una tostada. ¿Pero y si quieres un aguacate? Alguien te ayuda, una sola vez. Un dibujo, en una carpeta. El asistente le pone los ojos y la sonrisa. Y ahí está.
+s12|¿Qué ve realmente el asistente? Esto. Una lista de nombres, en vivo. Tú hablas. Unas reglas, o un pequeño modelo en esta computadora, entienden lo que quieres. Nuestro código decide. Uno Platform lo dibuja, y se lo cuenta al escritorio. Y Telekinesis lo lee de vuelta. Sin capturas de pantalla. Sin puerta secreta.
+e1|Ahora un agente. Encuentra los mismos botones por sus nombres, y escribe una respuesta.
+e2|Pero no puede presionar Confirm. Eso necesita a una persona.
+m1|Cierra los ojos. Tu mamá te acaba de escribir. Ahora, respóndele.
+m2|Al menos dos mil doscientos millones de personas viven con una discapacidad visual. Para algunas, una pantalla se ve así. Para otras, no hay ninguna pantalla.
+m3|Muchas personas ciegas usan un lector de pantalla. Lee la pantalla en voz alta. Este es uno real, en una pequeña tienda. Presionamos la tecla Tab, y nos dice dónde estamos. Escucha.
+m4|Push button, botón. ¿Cuál? Tú puedes ver que es el carrito. Pero nadie se lo dijo a la computadora. Así que para algunas personas, esta tienda está cerrada. Ese es el problema.
+m5|El arreglo es una sola línea. Ponle un nombre al botón, y Uno Platform se lo cuenta a todo el sistema. En Linux, esa parte de Uno la aportamos nosotros. Ahora, escucha otra vez.
+m6|La tienda está abierta. Pero ir de botón en botón, uno por uno, es lento. ¿Y si pudieras simplemente pedirlo?
+m7|Esto es Telekinesis Voice. Un pequeño asistente para personas que no ven bien la pantalla, o que no la ven, o que no pueden usar un mouse. Lo encuentra todo por esos mismos nombres. Tú dices lo que quieres, y lo hace.
+m8|Necesitas tres teclas, y tus dedos las encuentran solos. La F y la J tienen pequeños relieves. Mantén las dos presionadas, y habla.
+m9|Entonces, cierra los ojos otra vez. Tu mamá te acaba de escribir.
+m10|Sin mouse. Sin mirar. Y no se envió nada antes de que dijeras que sí.
+m11|¿Cómo encuentra el camino? Por los nombres, igual que un lector de pantalla. Tú hablas, él encuentra el nombre, y presiona el botón. Sin capturas de pantalla.
+m12|Y aquí hay una sorpresa. Los nombres que te ayudan a ti también ayudan a un agente de inteligencia artificial. Los lee, y escribe la respuesta. Pero no puede presionar Confirm. Eso necesita a una persona.
+m13|¿Y en una aplicación que ya existe? Hicimos un experimento. Tomamos una copia de Uno Chefs, una hermosa aplicación de ejemplo, y le quitamos los nombres nosotros mismos. Después los pusimos de nuevo. Ahora son treinta y cinco de treinta y cinco, y se ve igual.
+m14|Esto es un prototipo. Es una aplicación que puedes instalar, y el código es público. Es gratis para escuelas, organizaciones benéficas, investigación y uso personal. Alguien lo prepara por ti, una sola vez. Después de eso, solo tienes que hablar. Hoy funciona con correo y archivos. Vendrán más aplicaciones.
+m15|Ya puedes abrir los ojos. No todos pueden. Así que hagamos aplicaciones para ellos, también.
+m16|Aplicaciones que puedes usar con los ojos cerrados.
+c1|Cierra los ojos. Tu mamá te acaba de escribir. Ahora, respóndele.
+c2|Muchas aplicaciones no te ayudan. Este es un lector de pantalla real, en una tienda donde los botones no tienen nombre.
+c3|Así que esto es Telekinesis Voice, hecho con Uno Platform. Aquí todo tiene un nombre. Así que solo tienes que pedirlo.
+c4|Recibe nombres y lugares, ninguna imagen. Lo mismo que un lector de pantalla.
+c5|Un agente de inteligencia artificial también puede usar esos nombres. Pero no puede presionar Confirm. Eso necesita a una persona.
+c6|Ya puedes abrir los ojos. No todos pueden. Así que hagamos aplicaciones para ellos, también.
+c7|Aplicaciones que puedes usar con los ojos cerrados.
