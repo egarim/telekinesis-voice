@@ -3,7 +3,7 @@
 Nothing here has been posted. Every film exists upright (1080x1920) or wide (1920x1080), with subtitles burned in.
 Say in every film description: *Computer voices. Waiting time is cut, nothing is sped up. Sample mail.*
 
-## Order: one film a day, after the packages are on NuGet
+## Order: one film a day
 
 | Day | Film | Where | Words |
 | --- | --- | --- | --- |
