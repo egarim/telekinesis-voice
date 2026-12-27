@@ -31,9 +31,10 @@ Speech key; `telekinesis-voice doctor` says where it goes. Without one, you type
 **Privacy:** the mail is sample mail and nothing is ever sent. Your voice goes to the speech service you
 set up, only while you hold the keys. Phrases it did not understand are kept in a file on your computer.
 
-**This is a prototype, and it is open source.** Organizations who need it can use it for free. It is made for X11, not yet for
+**This is a prototype.** The code is public, and it is free for personal use, schools, charities and research. It is made for X11, not yet for
 Wayland, Windows or macOS. It is not a certified accessibility product; testing with people who are blind is the next step.
 
-**Licence:** AGPL-3.0, or
-[commercial](https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md). Copyright (C) 2026 Jose Ojeda.
-Contains the Telekinesis engine (AGPL-3.0, or commercial: https://github.com/egarim/telekinesis) in `engine/`.
+**Licence:** [free](https://github.com/egarim/telekinesis-voice/blob/main/LICENSE) for noncommercial use;
+companies need a [commercial licence](https://github.com/egarim/telekinesis-voice/blob/main/COMMERCIAL.md).
+No AI training on this code. Copyright (C) 2026 Jose Ojeda. Contains the
+[Telekinesis engine](https://github.com/egarim/telekinesis), under the same terms, in `engine/`.

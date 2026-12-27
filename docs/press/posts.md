@@ -46,7 +46,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > In the film: a voice answers an email, an agent does the same and is stopped before it can press "send", and we remove
 > the names from our own copy of a beautiful recipe app, and put them back.
 >
-> It is a prototype for Linux, and it is open source. So organizations who need it can use it for free. If you use a screen
+> It is a prototype for Linux. The code is public, and it is free for personal use, schools, charities and research. If you use a screen
 > reader and would like to try it with us, please write.
 >
 > Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.
@@ -77,7 +77,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > 2:53 What you get
 >
 > The words of the screen reader are the real words of Orca in our example app; the voice is eSpeak NG. The other voices are
-> computer voices too. Waiting time is cut, nothing is sped up. Sample mail, nothing is really sent. It is an open source
+> computer voices too. Waiting time is cut, nothing is sped up. Sample mail, nothing is really sent. It is a
 > prototype for Linux. For the experiment we removed the names from our own copy of Uno Chefs, a sample by Uno Platform
 > (Apache 2.0). This project is not
 > endorsed by Uno Platform.
@@ -102,7 +102,7 @@ Say in every film description: *Computer voices. Waiting time is cut, nothing is
 > 2:46 Allowed to be fun  
 > 3:18 What you get
 >
-> It is an open source prototype for Linux with X11, with sample mail. Nothing is really sent. Computer voices. Waiting time is
+> It is a prototype for Linux with X11, with sample mail. Nothing is really sent. Computer voices. Waiting time is
 > cut, nothing is sped up. For the experiment we removed the names from our own copy of Uno Chefs, a sample by Uno Platform
 > (Apache 2.0). This project is not endorsed by Uno Platform.
 >

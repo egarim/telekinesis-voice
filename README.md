@@ -33,8 +33,8 @@ that works for people with disabilities works for your voice, and for an AI agen
 | **[Telekinesis](https://github.com/egarim/telekinesis)** | The engine: a command line tool and MCP server | AI agents, and people who build them |
 | **Telekinesis.AccessCheck** | Build warnings for buttons without a name | Developers of Uno and WinUI apps |
 
-All three are open source. It is a prototype, and organizations who need it can use it for free. Somebody sets it up once, and
-after that you just talk.
+It is a prototype. The code is public, and it is free for personal use, schools, charities and research. Companies need a
+[licence](COMMERCIAL.md); Access Check is open source (MIT), for everybody. Somebody sets it up once, and after that you just talk.
 
 ## “Show me what you see”
 
@@ -195,6 +195,7 @@ Made for [UNO TANK 2027](docs/UNO-TANK-SUBMISSION.md) by Joche Ojeda, with AI to
 [all listed](docs/UNO-TANK-SUBMISSION.md#every-ai-tool-used). Uno Platform has not endorsed it. Bread pictures: Noto Emoji
 by Google.
 
-Copyright (C) 2026 Jose Ojeda. Free and open source under [AGPL-3.0](LICENSE), also for commercial use, as long as you share
-your source as it asks. For a closed product there is a [commercial licence](COMMERCIAL.md). The [example apps](examples/)
-are under [Apache-2.0](examples/LICENSE). The Telekinesis engine is AGPL-3.0 or commercial, too.
+Copyright (C) 2026 Jose Ojeda. The code is public, but this is not an open source licence. It is
+[free](LICENSE) for personal use, research, schools, charities, public health and government. Companies need a
+[commercial licence](COMMERCIAL.md). Nobody may train AI on this code. The Telekinesis engine has the same terms. The
+[example apps](examples/) are under [Apache-2.0](examples/LICENSE), and Telekinesis.AccessCheck is MIT: use those anywhere.
