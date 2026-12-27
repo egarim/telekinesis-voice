@@ -14,15 +14,17 @@ an attachment or show it in a file explorer. The assistant has no private connec
 accessibility tree, the description of the screen that operating systems already offer to screen readers. An AI agent can
 use the same apps in the same way. Sending a message always needs a yes from a person.
 
-An X-ray view shows that description on top of the app, and marks everything that has no name in red. The team used it on
-Uno Chefs, an open source sample app. On its home page, 6 of 11 controls had a name. After a repair in the markup alone,
-35 of 35 do, and the page looks the same. The checker, the build warnings and a skill for coding agents that were used
-for the repair belong to the project.
+An X-ray view shows that description on top of the app, and marks everything that has no name in red. As an
+experiment, the team removed the names from its own copy of Uno Chefs, an open source sample by the Uno team: 6 of 35
+controls still had one. With the names back it is 35 of 35, and the page looks the same.
+
+The project gives three open source packages: Telekinesis Voice, the assistant; Telekinesis, the engine for AI agents; and
+Telekinesis.AccessCheck, which warns developers while they build.
 
 [QUOTE FROM THE AUTHOR]
 
-The preview runs on Linux with an X11 desktop and works with sample mail. No message really leaves the computer. It has
-not been tested by people who are blind yet and is not a certified accessibility product. It installs as a .NET tool.
+It is a prototype for Linux with an X11 desktop, and works with sample mail. Organizations who need it can use it for free. It
+is not a certified accessibility product. It installs as a .NET tool.
 
 Telekinesis Voice is an entry for UNO TANK 2027, the developer competition of Uno Platform. It uses Telekinesis, an
 existing automation engine by the same author. Uno Platform has not endorsed it.

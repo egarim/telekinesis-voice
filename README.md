@@ -23,7 +23,18 @@ you. Say what to answer. It writes that, reads it back once, and asks before it 
 It uses apps by the names on the screen, the same names a screen reader gets. There is no private door for it. So an app
 that works for people with disabilities works for your voice, and for an AI agent too.
 
-**If your mom can use it by voice, an agent can use it too.**
+**If you can use it by voice, an agent can use it too.**
+
+## What you get
+
+| Package | What it is | For whom |
+| --- | --- | --- |
+| **Telekinesis Voice** | The assistant: an app you install and run | People who cannot see the screen well, or cannot use a mouse |
+| **[Telekinesis](https://github.com/egarim/telekinesis)** | The engine: a command line tool and MCP server | AI agents, and people who build them |
+| **Telekinesis.AccessCheck** | Build warnings for buttons without a name | Developers of Uno and WinUI apps |
+
+All three are open source. It is a prototype, and organizations who need it can use it for free. Somebody sets it up once, and
+after that you just talk.
 
 ## “Show me what you see”
 
@@ -98,8 +109,8 @@ We made a check that warns while you build: `Telekinesis.AccessCheck`. The repai
 ```
 
 - **A new app:** [the bakery](examples/README.md), where a button without a name stops the build.
-- **An app you already have:** [From 6 of 11 to 35 of 35](docs/press/article-3-repair-an-app.md), with Uno's own Chefs
-  sample.
+- **An app you already have:** [an experiment](docs/press/article-3-repair-an-app.md). We removed the names from our copy of
+  Uno Chefs, a beautiful sample by the Uno team, and put them back: from 6 of 35 to 35 of 35.
 
 ## It can be a cat
 
@@ -126,7 +137,7 @@ The first start opens a setup: voice, keys, microphone and looks. Speech needs y
 you type. `telekinesis-voice doctor` says what works on your computer. Then try:
 
 - “Open the message from Mom.” “Tell her I will be there at one.” “Send it.”
-- “Save the photo and show it to me.”
+- “Save the invoice, and tell me where it is.”
 - “Show me what you see.”
 
 **In a browser**, the same mail app runs from the same code, with typed sentences, the X-ray and the hood. There Uno
@@ -148,7 +159,7 @@ For less usual phrases, start [Ollama](https://ollama.com) and run
 
 ## What it cannot do yet
 
-- **People who are blind, or who have other disabilities, have not tested it yet.** It is not a certified accessibility product.
+- **It is a prototype,** not a certified accessibility product. Testing with people who are blind is the next step.
 - We went through it with the Orca screen reader ourselves, once. It says every control
   by its name, but it reads a few texts twice when it enters the assistant's part.
 - The whole assistant runs on Linux with X11 only. The mail app, typed sentences and the X-ray also run in a browser.

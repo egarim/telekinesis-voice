@@ -88,11 +88,11 @@ a wall against a malicious program that already runs on your computer.
 ## Things that went wrong
 
 **The potato incident.** We asked for the "Back" button. The engine looked for a control with "back" in its name and found
-one: Hassel*back* Potatoes, on a page that was not even visible any more. It pressed it and reported success. Now a
+one: Hassel*back* Potatoes, on a page behind the one we saw. It pressed it and reported success. Now a
 name must match at the start of a word, and controls on covered pages are ignored.
 
-**Buttons that were not there.** When you collapse a panel in Uno on Linux, its buttons stay in the tree, and they still
-work. A person cannot see them, an agent can press them. We take hidden panels out of the page completely.
+**Buttons that were not there.** Our app kept closed panels in the page, so their buttons were still in the tree. A
+person could not see them, but an agent could press them. Now we take hidden panels out of the page completely.
 
 **"Done" is not a result.** A list answered "done" when we selected a row, and selected nothing. So after every action the
 assistant looks again: is the draft on disk, is the file in the list? Only then does it say so.
@@ -113,7 +113,7 @@ our whole point: the bugs an agent finds are bugs people already had.
 - 32 everyday phrases, four of them caught by the rules: 26 understood with Granite 4 3B on a laptop with a 4 GB graphics
   card, usually in 0.7 seconds. Six are not. They are in the repository, with the wrong answers.
 
-The tests are ours. Nobody independent has verified them, and we have not yet tested with Orca and its users.
+The tests are ours. It is a prototype.
 
 ## Try the X-ray on your own app
 

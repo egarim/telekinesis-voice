@@ -44,17 +44,20 @@ send the mails, and do the weekly check-ins.
 > click them. You can hold two keys and talk to them. Or an agent can use them. All three go through the same front door:
 > the accessibility tree that Uno publishes, the one screen readers use. There is no private route for the agent.
 >
-> Say "show me what you see" and an X-ray shows that tree on top of the app, with everything that has no name in red. We
-> used it on Uno Chefs too: 6 of 11 controls on its home page had a name, and after a repair in the markup alone, 35 of
-> 35 do. Sending a message always needs a yes from a person, and an agent that tries to press the button itself is
-> refused.
+> Say "show me what you see" and an X-ray shows that tree on top of the app, with everything that has no name in red. As an
+> experiment, we removed the names from our own copy of Uno Chefs: 6 of its 35 controls still had one. With the names back it is
+> 35 of 35, and it looks the same. Sending a message always needs a yes from a person, and an agent that tries to press the
+> button itself is refused.
+>
+> You get three open source packages: Telekinesis Voice, the assistant, an app that you install and run; Telekinesis, the
+> engine, a command line tool and MCP server for AI agents; and Telekinesis.AccessCheck, which warns developers while they
+> build. It is a prototype, and organizations who need it can use it for free.
 >
 > On Linux, Uno publishes that tree through a backend we contributed to Uno Platform earlier (pull request 24381).
 >
 > The app is new, begun on December 22, 2026. It uses our older open source engine, Telekinesis, as a library. The
 > whole assistant runs on Linux with X11. The mail app and its X-ray also run in a browser, from the same code. It works
-> with sample mail. We tried it with the Orca screen reader ourselves; people who are
-> blind have not tested it yet.
+> with sample mail. We tried it with the Orca screen reader ourselves.
 >
 > AI tools: see the list below.
 
