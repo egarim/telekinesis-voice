@@ -1,4 +1,4 @@
-# From 6 of 11 to 35 of 35: making an existing app usable by everyone
+# From 6 of 35 to 35 of 35: an experiment with an app that exists already
 
 *Practical article. About 900 words. Pictures: `docs/media/chefs-before.png`, `docs/media/chefs-after.png`,
 `docs/media/names.webp`.*
@@ -6,31 +6,30 @@
 Our own app was easy to make accessible. We wrote it days ago. The interesting question is what to do with the app you
 already have, with five hundred controls and no time.
 
-We took one we did not write: Uno Chefs, the open source recipe app from the Uno team. It is a good app with good code.
-That is why it is a fair test.
+So we made an experiment. We took a copy of Uno Chefs, a beautiful open source recipe app by the Uno team, and removed the
+names from its buttons ourselves. Many older apps are like that inside. Then we put the names back, the way you would in
+your own app.
 
 ## 1. Look
 
 ```text
 $ telekinesis check --app Chefs
-Chefs: 6 of 11 controls have a name. 5 errors, 24 warnings.
-  error   no-name            push button
+Chefs: 6 of 35 controls have a name. 29 errors, 2 warnings.
+  error   no-name            push button near "Avocado Toast"
   error   no-name            toggle button near "Avocado Toast"
-  warning picture-no-name    picture near "Fresh Salad Thaid"
-  warning card-not-a-control 4 x cards near "Avocado Toast, Fresh Salad Thaid, …"
+  error   no-name            push button near "Breakfast"
 ```
 
-Read the last line twice. The recipe cards are the main thing on the page, and they are not controls at all. They react
-to a tap, so a mouse can open them. To everything else they are decoration. That is why the count says eleven controls,
-on a page full of recipes.
+The six that are left have a word written on them, like "View all". Everything else is only a picture now: the recipes, the
+hearts, the bell.
 
 ## 2. Find it in the source
 
 A running app shows the page in front of you. The build sees all of them. Our analyzer plugs into an existing project
-from the command line, without changing it, and gave 20 warnings with file and line:
+as a package, Telekinesis.AccessCheck, and gave 11 warnings in 5 pages, with file and line:
 
 ```text
-Views/FavoriteRecipesPage.xaml(190,6): warning ACCESS001: AppBarButton has no accessible name:
+Views/FavoriteRecipesPage.xaml(197,6): warning ACCESS001: AppBarButton has no accessible name:
 nobody can ask for it by name; it looks like "Profile"
 ```
 
@@ -49,16 +48,16 @@ For an icon button it is one line:
 +               AutomationProperties.Name="Profile">
 ```
 
-For a card, make the root of the template a real button. A style without decoration keeps the look, and the navigation
-moves from the list to the button:
+For a card in a list, the name comes from the item:
 
 ```diff
-  <DataTemplate x:Key="HomeLargeItemTemplate">
-+   <Button Style="{StaticResource CardButtonStyle}"
+    <Button Style="{StaticResource CardButtonStyle}"
 +           AutomationProperties.Name="{Binding Name}"
-+           uen:Navigation.Request="RecipeDetails"
-+           uen:Navigation.Data="{Binding}">
+            uen:Navigation.Request="RecipeDetails"
+            uen:Navigation.Data="{Binding}">
 ```
+
+If a card in your app only reacts to a tap and is not a button yet, make it one first. The check says so: ACCESS002.
 
 Inside a repeated item, put the item in the name. "Favorite: Avocado Toast" is useful. Ten times "Favorite" is not.
 
@@ -74,13 +73,12 @@ $ telekinesis check --app Chefs
 Chefs: 35 of 35 controls have a name. 0 errors, 4 warnings.
 ```
 
-The build went from 20 warnings to none. We opened a recipe, a category, a cookbook, a profile, the reviews and the
+The build went from 11 warnings to none. We opened a recipe, a category, a cookbook, a profile, the reviews and the
 search this way. The home page looks the same as before.
 
 ## What is left
 
-Four recipes appear twice on the home page with the same name, so asking for one is a guess. One recipe picture still has
-no name. And we did not go through it with the Tab key or with a real screen reader yet. "35 of 35" says that everything
+Four recipes appear twice on the home page with the same name, so asking for one is a guess. "35 of 35" says that everything
 has a name. Whether they are good names is a question for people.
 
 ## If the app is new, start with the check
