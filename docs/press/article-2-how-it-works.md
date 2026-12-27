@@ -118,7 +118,7 @@ The tests are ours. It is a prototype.
 ## Try the X-ray on your own app
 
 ```bash
-dotnet tool install -g TelekinesisVoice --prerelease   # once it is on NuGet; until then see the README
+dotnet tool install -g TelekinesisVoice --prerelease
 telekinesis-voice engine check --app "Your app"
 ```
 

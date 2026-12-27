@@ -17,8 +17,8 @@ each. The "+" also says what it adds: six buttons called "Add" would leave a lis
 
 `Bakery.csproj` turns ACCESS001 and ACCESS002 into errors, so the next nameless button stops the build.
 
-Until the package is on NuGet, make it with `scripts/pack-access-check.sh` in a checkout of
-[telekinesis](https://github.com/egarim/telekinesis) beside this repository; `bakery/nuget.config` points there.
+The check is the package [Telekinesis.AccessCheck](https://www.nuget.org/packages/Telekinesis.AccessCheck). Add it to your own app
+with `dotnet add package Telekinesis.AccessCheck --prerelease`.
 
 The bread pictures are drawn with [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google.
 
