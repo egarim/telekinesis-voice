@@ -303,52 +303,52 @@
    ]
   },
   "invoice": {
-   "film": 54.933333,
+   "film": 45.866667,
    "sounds": [
     {
-     "t": 3.105332851409912,
+     "t": 3.320667028427124,
      "who": "person",
-     "file": "invoice/lines/julia.wav",
-     "len": 2.221188,
-     "text": "Open the invoice from Julia."
+     "file": "invoice/lines/anna.wav",
+     "len": 2.136,
+     "text": "Open the invoice from Anna."
     },
     {
-     "t": 10.329332828521729,
+     "t": 10.289666891098022,
      "who": "assistant",
-     "file": "invoice/answer-1798303640.073.wav",
-     "len": 11.85,
-     "text": "From Julia. Subject: Invoice for December. The invoice is attached. Payment is due at the end of the month. A file came with it: Invoice December.txt."
+     "file": "invoice/answer-1798354727.916.wav",
+     "len": 12.025,
+     "text": "From Anna. Subject: Invoice for December. The invoice is attached. Payment is due at the end of the month. A file came with it: Invoice December.txt."
     },
     {
-     "t": 25.023332834243774,
+     "t": 24.814666986465454,
      "who": "person",
      "file": "invoice/lines/invoice.wav",
-     "len": 2.8325,
+     "len": 2.904,
      "text": "Save the invoice, and tell me where it is."
     },
     {
-     "t": 30.60333275794983,
+     "t": 30.117666959762573,
      "who": "assistant",
-     "file": "invoice/answer-1798303660.347.wav",
-     "len": 4.1,
-     "text": "One moment. I will show you Invoice December.txt."
+     "file": "invoice/answer-1798354747.744.wav",
+     "len": 4.2375,
+     "text": "One moment. I am looking for Invoice December.txt."
     },
     {
-     "t": 39.59833288192749,
+     "t": 35.78966689109802,
      "who": "assistant",
-     "file": "invoice/answer-1798303669.342.wav",
+     "file": "invoice/answer-1798354753.416.wav",
      "len": 4.7875,
      "text": "Here it is: Invoice December.txt, in Downloads."
     }
    ],
    "keys": [
     [
-     1.9123327732086182,
-     5.938332796096802
+     2.1506669521331787,
+     5.921667098999023
     ],
     [
-     23.834332942962646,
-     28.355332851409912
+     23.629667043685913,
+     28.183666944503784
     ]
    ]
   },
@@ -1125,8 +1125,8 @@
    "len": 14.208
   },
   "m14": {
-   "text": "This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. It starts with mail and files. And every app with good names can be next.",
-   "len": 15.768
+   "text": "This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come.",
+   "len": 14.52
   },
   "m15": {
    "text": "You can open your eyes now. Not everyone can. So, let’s build apps for them, too.",
