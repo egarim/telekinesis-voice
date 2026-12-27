@@ -161,3 +161,13 @@ that filmed them. Format as in the other devlog: code beside the result, an empt
 - **It was wrong about:** the web version (it does start), our automatic checks (they do run), the mascot (already hidden from
   screen readers).
 - **Still true, and the most important:** nobody who is blind has tried it.
+
+## 20. The owner watches all the films
+
+- **Joke:** "Save the photo, and show it to me." Said by a person who cannot see. Nobody noticed for five days.
+- **What changed:** that person now saves an invoice and asks where it is. Mom writes the mail, she is not the example of
+  somebody who needs help. And the films end with what you get: an app, an engine, and a package for developers.
+- **The experiment:** the films made Uno's own sample look unfinished. So we took a copy, removed 24 names ourselves, filmed
+  that, and put them back. 6 of 35, then 35 of 35.
+- **Dropped:** the potato film. If a joke needs a minute of explanation, it is not a joke. We kept the recipe.
+- **Lesson:** somebody else sets up the computer. That person was missing in every film.

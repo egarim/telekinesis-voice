@@ -180,6 +180,31 @@
     ]
    ]
   },
+  "chefs-cleared": {
+   "film": 25.966667,
+   "sounds": [
+    {
+     "t": 3.1556668281555176,
+     "who": "person",
+     "file": "chefs-cleared/lines/xchefs.wav",
+     "len": 1.82,
+     "text": "X-ray of Chefs."
+    },
+    {
+     "t": 12.607666730880737,
+     "who": "assistant",
+     "file": "chefs-cleared/answer-1798303751.893.wav",
+     "len": 6,
+     "text": "This is what I see: names and places, no picture. A screen reader gets the same."
+    }
+   ],
+   "keys": [
+    [
+     1.93666672706604,
+     5.455666780471802
+    ]
+   ]
+  },
   "hood": {
    "film": 66.266667,
    "sounds": [
@@ -274,6 +299,56 @@
     [
      56.77466678619385,
      59.13266682624817
+    ]
+   ]
+  },
+  "invoice": {
+   "film": 54.933333,
+   "sounds": [
+    {
+     "t": 3.105332851409912,
+     "who": "person",
+     "file": "invoice/lines/julia.wav",
+     "len": 2.221188,
+     "text": "Open the invoice from Julia."
+    },
+    {
+     "t": 10.329332828521729,
+     "who": "assistant",
+     "file": "invoice/answer-1798303640.073.wav",
+     "len": 11.85,
+     "text": "From Julia. Subject: Invoice for December. The invoice is attached. Payment is due at the end of the month. A file came with it: Invoice December.txt."
+    },
+    {
+     "t": 25.023332834243774,
+     "who": "person",
+     "file": "invoice/lines/invoice.wav",
+     "len": 2.8325,
+     "text": "Save the invoice, and tell me where it is."
+    },
+    {
+     "t": 30.60333275794983,
+     "who": "assistant",
+     "file": "invoice/answer-1798303660.347.wav",
+     "len": 4.1,
+     "text": "One moment. I will show you Invoice December.txt."
+    },
+    {
+     "t": 39.59833288192749,
+     "who": "assistant",
+     "file": "invoice/answer-1798303669.342.wav",
+     "len": 4.7875,
+     "text": "Here it is: Invoice December.txt, in Downloads."
+    }
+   ],
+   "keys": [
+    [
+     1.9123327732086182,
+     5.938332796096802
+    ],
+    [
+     23.834332942962646,
+     28.355332851409912
     ]
    ]
   },
@@ -786,8 +861,8 @@
  },
  "narration": {
   "n1": {
-   "text": "Most apps are made for people who can see the screen and hold a mouse. Our moms deserve better. So we made Telekinesis Voice. An assistant for people who cannot see the screen well, or not at all. We built it with Uno, and asked: can everyone use it? By sight, by voice, or by agent?",
-   "len": 18.2625
+   "text": "Most apps are made for people who can see the screen and hold a mouse. But not everyone can. So we made Telekinesis Voice, an assistant for people who cannot see the screen well, or not at all. We built it with Uno, and asked: can everyone use it? By sight, by voice, or by agent?",
+   "len": 18.8375
   },
   "n2": {
    "text": "There is no secret door into that mail app. The assistant reads the accessibility tree: the same names and places that a screen reader gets. Ask what it sees, and it shows you. We call it the X-ray.",
@@ -802,68 +877,60 @@
    "len": 15.7375
   },
   "n5": {
-   "text": "Then we tried it on somebody else's app. This is Uno Chefs, a beautiful open source sample. And like most apps, it had a problem nobody could see. To an agent, the recipes were pictures without a name. Only six of eleven controls had one.",
-   "len": 15.4125
+   "text": "But most apps are not new. So we made an experiment. This is Uno Chefs, a beautiful open source sample by the Uno team. We made a copy, and removed the names from its buttons ourselves. Now only six of thirty five controls have a name. Many older apps are like that inside.",
+   "len": 16.9
   },
   "n6": {
-   "text": "So we built repair tools. A check for the running app. Build warnings that suggest the missing name. And a skill that teaches a coding agent how to fix it. Only the markup changed.",
-   "len": 10.6875
+   "text": "Three things help to put the names back. A check for the running app. Access Check, a package that warns you while you build, and suggests the name. And a skill that teaches a coding agent how to do it.",
+   "len": 12.0375
   },
   "n7": {
    "text": "Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it.",
    "len": 7.9375
   },
-  "n8": {
-   "text": "It was not always this clever. Once, we asked for the Back button. It opened the Hasselback Potatoes. Because, well. Hassel, back. That is fixed now. We kept the recipe.",
-   "len": 10.4875
-  },
   "n9": {
-   "text": "Real jobs move between apps. So the assistant saves the photo, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.",
-   "len": 11.15
+   "text": "Real jobs move between apps. So the assistant saves the invoice, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.",
+   "len": 11.0125
   },
   "n10": {
    "text": "And because software is allowed to be fun, you can ask it to change its look.",
    "len": 4.5125
   },
   "n11": {
-   "text": "This is an early preview, and we want to be honest about it. It runs on Linux, and a part of it in your browser. The mail is sample mail, and nothing is really sent. People who are blind have not tested it yet. That comes next. It installs like any dot net tool, with one command.",
-   "len": 17.2625
+   "text": "This is a prototype, and it is open source. So organizations who need it can use it for free. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk.",
+   "len": 22.2375
   },
   "n12": {
-   "text": "Apps you can use with your eyes closed. And if your mom can use it by voice, an agent can use it too.",
-   "len": 6.05
+   "text": "Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too.",
+   "len": 5.5125
   },
   "s2": {
-   "text": "This is a mail app. And this is the same app, the way a screen reader gets it. Every box is a real control, with a real name. If it has no name, nobody can ask for it.",
-   "len": 10.6875
+   "text": "This is your mail. Now take away the picture. This is what a screen reader gets: only the names. And it is enough. You can find every button, and press it. But this shop? Eight buttons, and not one has a name. There is nothing to ask for. So, which one is your app?",
+   "len": 16.8125
   },
   "s3a": {
-   "text": "This is Uno Chefs, an open source sample app. It looks great. Now look at it like a screen reader does. Red means: no name. Six of eleven controls had one.",
-   "len": 10.6
+   "text": "This is Uno Chefs, a beautiful open source app by the Uno team. We made an experiment. We took a copy, and removed the names from its buttons ourselves. Because many older apps are like this inside. Red means: no name. So nobody can ask for it.",
+   "len": 16.125
   },
   "s3b": {
-   "text": "So we repaired it. Same look, same app. Now it is thirty five of thirty five. And an agent can just ask for the potatoes.",
-   "len": 8.2875
+   "text": "Then we put the names back. Same app, same look. Now every control has a name. And an agent can just ask for the potatoes.",
+   "len": 8.05
   },
   "s6": {
-   "text": "We let an agent use our mail app. No private A P I. It only gets the names on the screen. It opens the message. It presses reply. It writes the answer. Then it tries to press confirm, and it gets told no. Sending needs a person.",
-   "len": 14.525
-  },
-  "s7": {
-   "text": "We asked for the back button. It opened a potato recipe. Why? It was looking for the word back. And it found one. Hassel, back. So now it never matches the middle of a word. And we are hungry.",
-   "len": 11.3375
+   "text": "Javier wants to meet on Friday at ten. You did not see it yet. But your AI agent did. It opens the message. It presses reply. And it says yes, for you. One more click, and it is sent. But that click needs a person. So the agent is told no. It can write for you. It can not decide for you.",
+   "len": 18.3375
   },
   "s8": {
-   "text": "You can install the assistant like any dot net tool. One command. Then ask the doctor what works on your computer, and start it. No microphone? Just type.",
-   "len": 10.1625
+   "text": "Somebody sets it up, once. A friend, a helper, or you. One command, and the assistant is there. After that, you just talk. Do you build apps? Add Access Check. It warns you when a button has no name. Do you build AI agents? Telekinesis lets them press buttons by name.",
+   "len": 18.3375
   },
   "g1": {
-   "text": "Some buttons have no words on them, only a picture. You see a shopping cart. Somebody who is blind hears: push button. An agent gets the same. Nobody knows what it does. So we made a small check that finds them while you build.",
-   "len": 13.975
+   "text": "Some buttons have no words on them, only a picture. You see a shopping cart. Somebody who is blind hears: push button. An agent gets the same. Nobody knows what it does. So we made Access Check, a package that finds them while you build.",
+   "len": 15.1625
   },
   "g2": {
-   "text": "Start with a new app. This is a bakery, made with Uno, five minutes old. One command adds the check.",
-   "len": 7.3375
+   "text": "Start with a new app. This is our own little bakery, made with Uno. One command adds the package: Telekinesis Access Check.",
+   "len": 9.0125
   },
   "g3": {
    "text": "Now build. Three warnings, with the file, the line, and a suggestion. This one looks like Cart. That one looks like Search.",
@@ -886,20 +953,20 @@
    "len": 7.95
   },
   "g8": {
-   "text": "But most apps are not five minutes old. This is Uno Chefs, an app that somebody else wrote. The same command. Twenty warnings.",
-   "len": 8.2625
+   "text": "And an app that exists already? We made an experiment. This is Uno Chefs, a beautiful sample by the Uno team. We took a copy, and removed the names ourselves. Then we added the same package. It found them: eleven warnings.",
+   "len": 15.0125
   },
   "g9": {
    "text": "You do not have to repair them by hand. The package also brings a skill: a text that teaches a coding agent how to do it. The agent writes, and you read every name. Because these are words that people will hear.",
    "len": 13.2125
   },
   "g10": {
-   "text": "Before, six of eleven controls on this page had a name. After, it is thirty five of thirty five. The cards became real buttons, too. And it still looks the same.",
-   "len": 11.025
+   "text": "Before, six of thirty five controls on this page had a name. After, it is thirty five of thirty five. And it still looks the same.",
+   "len": 10.118
   },
   "g11": {
-   "text": "New app or old app, the words cost you one line each. Apps you can use with your eyes closed.",
-   "len": 5.6875
+   "text": "New app or old app: one package, and one line for each name. Apps you can use with your eyes closed.",
+   "len": 6.84
   },
   "k1": {
    "text": "Telekinesis Voice is for people who cannot see the screen well, or not at all. So how do you use a computer without looking at it? Start with your fingers. Put them on the keyboard. Do you feel two small bumps? That is F, and J. Almost every keyboard has them.",
@@ -914,8 +981,8 @@
    "len": 17.0875
   },
   "k4": {
-   "text": "The first time you start it, the assistant takes you through it. First, its voice. You bring your own key for the speech service. It is tried before it is saved, and it stays on your computer. No key? Then you type.",
-   "len": 13.0375
+   "text": "Somebody can set up the computer for you. That happens once. The first time it starts, the assistant takes you through it. First, its voice. It needs a key for the speech service. It is tried before it is saved, and it stays on your computer. No key? Then you type.",
+   "len": 16.104
   },
   "k5": {
    "text": "Then you try the keys, until your fingers know them. Nothing can go wrong here.",
@@ -926,8 +993,8 @@
    "len": 3.7875
   },
   "k7": {
-   "text": "And then the most important question. Who should I be? There are five of them. But you can also bring your own. Make a folder, and put one picture in it. We made an avocado. The assistant brings its own face.",
-   "len": 12.825
+   "text": "And then the most important question. Who should I be? There are five of them. But it can also be one of your own. Somebody puts one picture in a folder. We drew an avocado. The assistant adds the eyes and the smile.",
+   "len": 13.584
   },
   "k8": {
    "text": "Three keys, one voice, and maybe an avocado. Apps you can use with your eyes closed.",
@@ -950,12 +1017,12 @@
    "len": 9.3875
   },
   "h5": {
-   "text": "Now the other half. How does anything know what is on the screen? Uno draws every pixel by itself. So on Linux, an Uno app was only a picture to every other program. Beautiful, and silent.",
-   "len": 12.2
+   "text": "Now the other half. How does anything know what is on the screen? Uno draws every pixel by itself, so an app looks the same everywhere. To tell other programs what is in that picture, every system needs its own bridge. For Linux, that bridge was still to be built.",
+   "len": 17.088
   },
   "h6": {
-   "text": "So we wrote the missing part, and offered it to Uno. Four thousand lines, thirty six commits, and a lot of good review from the Uno team, who also tried it with a real screen reader. It was merged in November.",
-   "len": 12.75
+   "text": "So we built it, and offered it to Uno. Four thousand lines, thirty six commits, and a lot of good review from the Uno team, who also tried it with a real screen reader. It was merged in November.",
+   "len": 12.6
   },
   "h7": {
    "text": "Now the name you give a button in the markup travels. From Uno, to the accessibility bus of the desktop, and to anyone who listens. A screen reader listens there. So do we.",
@@ -974,20 +1041,24 @@
    "len": 9.8625
   },
   "h11": {
-   "text": "So nothing here is a big invention. Uno, the accessibility tree, a small model, and an engine that we already had. We only put them together. Apps you can use with your eyes closed.",
-   "len": 11.2375
+   "text": "So, what do you get? Three things, and all of them are open source. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three.",
+   "len": 24.096
+  },
+  "h12": {
+   "text": "Apps you can use with your eyes closed.",
+   "len": 2.184
   },
   "s9": {
-   "text": "This button has a picture, but no name. A screen reader just says: button. So we made a check for your build. One command. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.",
-   "len": 15.225
+   "text": "This button has a picture, but no name. A screen reader just says: button. So we made Access Check, a package for your build. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.",
+   "len": 16.2
   },
   "s10": {
    "text": "This is the whole remote control. Three keys. You find F and J by the small bumps. Both together: talk. Space and J: yes. Space and F: no. And all three: where am I? No looking needed.",
    "len": 13.975
   },
   "s11": {
-   "text": "The assistant can be a cat. It can be a toast. But what if you want an avocado? Make a folder. Put one picture in it. The assistant brings its own face. And there it is.",
-   "len": 10.5375
+   "text": "The assistant can be a cat. It can be a toast. But what if you want an avocado? Somebody helps you, once. One picture, in one folder. The assistant adds the eyes and the smile. And there it is.",
+   "len": 13.08
   },
   "s12": {
    "text": "What does the assistant really see? This. A list of names, live. You talk. Rules, or a small model on this computer, work out what you mean. Our code decides. Uno draws it, and tells the desktop. And Telekinesis reads it back. No screenshots. No secret door.",
@@ -1042,20 +1113,20 @@
    "len": 4.3625
   },
   "m11": {
-   "text": "How does it find its way? This is all it gets. Names and places, no picture. The same as a screen reader.",
-   "len": 6.875
+   "text": "How does it find its way? By names, the same as a screen reader. You talk, it finds the name, and it presses the button. No screenshots.",
+   "len": 8.616
   },
   "m12": {
-   "text": "And here is a surprise. What helps your mom also helps an A I agent. It reads the same names, and writes the answer. But it may not press Confirm. That needs a person.",
-   "len": 9.9875
+   "text": "And here is a surprise. The names that help you also help an A I agent. It reads them, and writes the answer. But it may not press Confirm. That needs a person.",
+   "len": 9.696
   },
   "m13": {
-   "text": "And in apps that we did not write? This is Uno Chefs. Six of eleven controls had a name. We repaired the markup. Now it is thirty five of thirty five, and it looks the same.",
-   "len": 11.25
+   "text": "And in an app that exists already? We made an experiment. We took a copy of Uno Chefs, a beautiful sample app, and removed the names ourselves. Then we put them back. Now it is thirty five of thirty five, and it looks the same.",
+   "len": 14.208
   },
   "m14": {
-   "text": "This is an early preview. It runs on Linux, and a part of it in your browser. We tested it ourselves. People who are blind have not tested it yet. That is the next step, and it matters more than any film.",
-   "len": 12.7125
+   "text": "This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. It starts with mail and files. And every app with good names can be next.",
+   "len": 15.768
   },
   "m15": {
    "text": "You can open your eyes now. Not everyone can. So, let’s build apps for them, too.",

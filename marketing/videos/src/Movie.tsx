@@ -1,8 +1,8 @@
 // The film to start with: the problem, the repair, the product. And the contest film, the same story in 90 seconds.
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import type { CSSProperties, ReactNode } from 'react';
 import timeline from './timeline.json';
-import { ALL, agent, Chime, EndCard, MASCOT, mom, Narrated, photo, reply, S, send, spoken, Words, type Name } from './Films';
+import { ALL, agent, Chime, EndCard, MASCOT, mom, Narrated, invoice, reply, S, send, spoken, Words, says, type Name, X } from './Films';
 import { Hands } from './Stories';
 import { Back, C, Code, ease, Film, FPS, frames, heard, Keys, Pill, seconds, Subtitles, type Shot, type View } from './kit';
 
@@ -44,11 +44,13 @@ const Eyes = ({ shots = talk, open = yes, size = 52 }: { shots?: Shot[]; open?: 
   <div style={{ opacity: haze }}><Film shots={shots} view={MASCOT} w={330} h={330} style={{ position: 'absolute', right: 90, top: 210, borderRadius: '50%', border: `6px solid ${C.blue}` }} /></div>
   <Keys shots={shots} size={120} style={{ position: 'absolute', left: 1432, top: 560 }} /><Subtitles shots={shots} size={size} style={{ position: 'absolute', left: 60, bottom: 46, maxWidth: 1500 }} /></Fill>; };
 const Ghost = ({ len, no, shots = agent(ALL) }: { len: number; no: number; shots?: Shot[] }) => <Fill><Full shots={shots} len={len} /><Sequence from={frames(no)} layout="none"><div style={{ position: 'absolute', right: 40, top: 250, width: 500, textAlign: 'center' }}><Pill size={44} color={C.red}>“Confirm send” needs a person’s yes first</Pill></div></Sequence><div style={{ position: 'absolute', right: 40, top: 70, width: 500, textAlign: 'center' }}><Pill size={36} color={C.blue}>An AI agent. No secret door.</Pill></div></Fill>;
-const Count = ({ turn }: { turn: number }) => { const k = useT() >= turn; return <Right top={300}><div style={{ fontSize: 104, whiteSpace: 'nowrap', fontWeight: 800, lineHeight: 1, color: k ? C.green : C.red }}>{k ? '35 of 35' : '6 of 11'}</div><div style={{ fontSize: 40, fontWeight: 700 }}>controls have a name</div>{k ? <div style={{ fontSize: 34, color: C.grey }}>Same look. Only the markup changed.</div> : null}</Right>; };
-const Chefs = () => <Fill><Film shots={[{ take: 'chefs-before', a: 11, b: 17.2, view: CHEFS, mute: true }, { take: 'chefs-after', a: 10.6, b: 13.8, view: CHEFS, mute: true }, { take: 'chefs-after', a: 29.6, b: 31.6, view: CHEFS, mute: true }]} w={1330} h={748} fill={13} style={{ position: 'absolute', left: 40, top: 110 }} /><Count turn={6.2} /></Fill>;
-const Browser = ({ w }: { w: number }) => <div style={{ width: w, borderRadius: 18, overflow: 'hidden', border: `3px solid ${C.line}`, background: '#dfe5f3' }}><div style={{ height: 44, display: 'flex', gap: 10, alignItems: 'center', padding: '0 18px' }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 14, height: 14, borderRadius: 9, background: '#9fb0d6' }} />)}</div><Img src={staticFile('web.png')} style={{ width: '100%', display: 'block' }} /></div>;
-const Honest = () => { const t = useT(); return <Fill><div style={{ position: 'absolute', left: 90, top: 130, opacity: at(t, 0.2) * (1 - at(t, 6.2, 0.6)) }}><Browser w={980} /><div style={{ position: 'absolute', left: 1080, top: 60, width: 640, display: 'grid', gap: 30 }}><Line from={0.6}>An early preview</Line><Line from={2.0}>Runs on Linux</Line><Line from={3.0}>A part of it in the browser</Line><Line from={5.0} color={C.grey} size={38}>Sample mail. Nothing is really sent.</Line></div></div>
-  <Fill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 200, paddingBottom: 330, opacity: at(t, 6.8) }}><div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.15, textWrap: 'balance' }}>Not yet tested by people who are blind.</div><div style={{ fontSize: 50, fontWeight: 700, color: C.amber, marginTop: 34, opacity: at(t, 9.4) }}>That is the next step. If you would like to try it, write to us.</div></Fill></Fill>; };
+const Count = ({ from, turn }: { from: number; turn: number }) => { const t = useT(), k = t >= turn; return t < from ? <Right top={330}><div style={{ fontSize: 46, fontWeight: 800, lineHeight: 1.2 }}>An experiment, with our own copy</div></Right> : <Right top={300}><div style={{ fontSize: 104, whiteSpace: 'nowrap', fontWeight: 800, lineHeight: 1, color: k ? C.green : C.red }}>{k ? '35 of 35' : '6 of 35'}</div><div style={{ fontSize: 40, fontWeight: 700 }}>controls have a name</div>{k ? <div style={{ fontSize: 34, color: C.grey }}>Same look. Only the markup changed.</div> : null}</Right>; };
+const BACK = says('m13', 'Then we');
+const Chefs = () => <Fill><Film shots={[{ take: 'chefs-cleared', a: 0, b: 6, view: CHEFS, mute: true }, { take: 'chefs-cleared', a: X('chefs-cleared') + 0.4, b: X('chefs-cleared') + 0.4 + BACK - 6, view: CHEFS, mute: true }, { take: 'chefs-after', a: 10.6, b: 13.8, view: CHEFS, mute: true }, { take: 'chefs-after', a: 29.6, b: 31.6, view: CHEFS, mute: true }]} w={1330} h={748} fill={16} style={{ position: 'absolute', left: 40, top: 110 }} /><Count from={6.4} turn={BACK} /></Fill>;
+/** The X-ray, then the same thing as a live list of names. */
+const Way = () => { const turn = says('m11', 'You talk'); return <Fill><Full shots={[{ take: 'mail', a: S[9]! - 0.4, b: S[9]! - 0.4 + turn, view: ALL, mute: true }, { take: 'hood', a: 22.8, b: 26.8, view: [1282, 190, 638], mute: true }, { take: 'hood', a: 39.4, b: 46, view: [1282, 190, 638], mute: true }]} len={20} /></Fill>; };
+const Open = () => <Fill><div style={{ position: 'absolute', left: 130, top: 200 }}><Face from={0.2} size={520} style={{ position: 'absolute' }} /></div>
+  <div style={{ position: 'absolute', left: 750, top: 160, width: 1080, display: 'grid', gap: 28 }}><Line from={0.6} size={76}>A prototype</Line><Line from={says('m14', 'It is an app')} size={76} color={C.blue}>An open source app</Line><Line from={says('m14', 'So organ')} size={56} color={C.amber}>Free for organizations who need it</Line><Line from={says('m14', 'Somebody')} size={56}>Somebody sets it up, once</Line><Line from={says('m14', 'After')} size={56}>Then you just talk</Line><Line from={says('m14', 'It starts')} size={34} color={C.grey}>Runs on Linux. github.com/egarim/telekinesis-voice</Line></div></Fill>;
 
 const L = (k: Name, more = 0.7) => spoken(k) + more;
 const movie: Scene[] = [
@@ -65,25 +67,25 @@ const movie: Scene[] = [
   { say: 'm9', after: 0.5, big: true, len: L('m9', 1.2), node: <Fill style={{ background: '#000' }} /> },
   { len: seconds(talk), node: <Eyes /> },
   { say: 'm10', len: L('m10'), node: <Full shots={[{ take: 'mail', a: S[7]! + 3.0, b: S[8]! - 1.4, view: ALL, mute: true }]} len={6} /> },
-  { say: 'm11', len: L('m11', 0.9), node: <Full shots={[{ take: 'mail', a: S[9]! - 0.6, b: S[10]! - 2, view: ALL, to: [0, 0, 1500], move: [2.5, 6], mute: true }]} len={8} /> },
+  { say: 'm11', len: L('m11', 0.9), node: <Way /> },
   { say: 'm12', len: L('m12', 1.4), node: <Ghost len={12} no={7.9} /> },
   { say: 'm13', len: L('m13', 0.9), node: <Chefs /> },
-  { say: 'm14', len: L('m14', 0.9), node: <Honest /> },
+  { say: 'm14', len: L('m14', 0.9), node: <Open /> },
   { say: 'm15', after: 0.4, big: true, len: L('m15', 0.9), node: <Fill style={{ background: '#000' }} /> },
   { say: 'm16', after: 1.0, len: L('m16', 3.4), node: <EndCard soft /> },
 ];
 
 /** The contest film has 90 seconds: the person starts to talk 0.7 seconds after a cut. */
-const brisk = (shots: Shot[]): Shot[] => shots.map(x => { const lead = timeline.takes.mail.sounds.find(y => y.who === 'person' && y.t > x.a && y.t < x.b); return lead ? { ...x, a: Math.max(x.a, lead.t - 0.7) } : x; });
+const brisk = (shots: Shot[]): Shot[] => shots.map(x => { const lead = timeline.takes[x.take as 'mail' | 'invoice' | 'agent'].sounds.find(y => y.who === 'person' && y.t > x.a && y.t < x.b); return lead ? { ...x, a: Math.max(x.a, lead.t - 0.7) } : x; });
 const quick = brisk(talk);
-const show = brisk(photo(ALL, ALL).filter((_, i) => i !== 1)); // without “One moment”: 90 seconds are short
+const show = brisk(invoice(ALL, ALL).filter((_, i) => i !== 1)).map((x, i) => i ? { ...x, a: x.a + 1.2 } : x); // without “One moment”: 90 seconds are short
 const xray: Shot[] = [{ take: 'mail', a: S[9]! - 0.6, b: S[9]! + 4.6, view: ALL, mute: true }];
 const contestReader: Shot[] = [{ take: 'orca-before', a: 4.2, b: 8.4, view: SHOP }];
 const contest: Scene[] = [
   { say: 'c1', after: 0.3, big: true, len: L('c1', 0.6), node: <Haze amount={1}><Full shots={[{ take: 'mail', a: 0.2, b: 1.6, view: ALL, mute: true }]} len={6} /></Haze> },
   { say: 'c2', len: L('c2', 0.1), node: <Full shots={[{ take: 'orca-before', a: 0, b: 4.2, view: SHOP, mute: true }]} len={7} /> },
   { len: seconds(contestReader), node: <Shop shots={contestReader} color={C.red} /> },
-  { say: 'c3', len: L('c3', 0.2), node: <Fill><Full shots={[{ take: 'mail', a: 0, b: 1.7, view: ALL, mute: true }]} len={7} /><div style={{ position: 'absolute', right: 30, top: 120, width: 520, textAlign: 'center' }}><Pill size={50}>Telekinesis Voice, made with Uno</Pill></div></Fill> },
+  { say: 'c3', len: L('c3', 0.2), node: <Fill><Full shots={[{ take: 'mail', a: 0, b: 1.7, view: ALL, mute: true }]} len={7} /><div style={{ position: 'absolute', right: 30, top: 120, width: 520, textAlign: 'center' }}><Pill size={46}>Telekinesis Voice: an open source app, made with Uno</Pill></div></Fill> },
   { len: seconds(quick), node: <Eyes shots={quick} open={heard(quick)[1]!.at + 1.2} size={42} /> },
   { say: 'c4', len: L('c4', 0.2), node: <Full shots={xray} len={6} /> },
   { say: 'c5', len: L('c5', 0.3), node: <Ghost len={6} no={2.6} shots={agent(ALL).slice(4)} /> },
