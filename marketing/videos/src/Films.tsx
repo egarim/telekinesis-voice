@@ -26,7 +26,7 @@ const cat = (v: View): Shot[] => [at(12, 1.0, 0.6, v), at(13, 0.4, 0.4, v)];
 const AGENT = [[17.0, 18.4], [21.0, 22.6], [24.2, 25.8], [27.4, 28.8], [31.2, 32.8], [34.2, 37.6]] as const;
 export const agent = (v: View, mute = true): Shot[] => AGENT.map(([a, b]): Shot => ({ take: 'agent', a, b, view: v, mute }));
 const file = (n: number, before: number, after: number, view: View, to?: View, move?: [number, number]): Shot => { const x = timeline.takes.invoice.sounds[n]!; return { take: 'invoice', a: x.t - before, b: x.t + x.len + after, view, to, move }; };
-export const julia = (v: View): Shot[] => [file(0, 1.4, 0.8, v), file(1, 0.4, 0.3, v)];
+export const anna = (v: View): Shot[] => [file(0, 1.4, 0.8, v), file(1, 0.4, 0.3, v)];
 export const invoice = (v: View, to: View): Shot[] => [file(2, 1.1, 0.6, v), file(3, 0.3, -0.2, v), file(4, 1.6, 1.0, v, to, [0.6, 1.8])];
 
 export const Brand = ({ size, style }: { size: number; style?: object }) => <div style={{ fontSize: size, fontWeight: 700, color: C.grey, ...style }}>Telekinesis Voice <span style={{ color: C.blue }}>· made with Uno Platform</span></div>;
@@ -45,7 +45,7 @@ export const shorts = {
   mom: { title: <>Answer Mom.<br />No mouse needed.</>, shots: [...mom(app(360, 0), app(360, 0)), ...reply(app(360, 0)), ...send(app(360, 0))], pip: true },
   xray: { title: <>What is left of your app without the picture?</>, shots: [{ take: 'mail', a: S[8]! - 1.4, b: S[8]! + 0.4, view: app(), mute: true }, { take: 'mail', a: S[9]! - 0.4, b: S[9]! - 2.0 + says('s2', 'But this shop'), view: app(), to: app(400, 0, 913), move: [3, 6], mute: true }, { take: 'bakery-before', a: 0, b: 2.0, view: app(60, 100, 960), mute: true }, { take: 'bakery-before', a: 13.6, b: 13.8 + spoken('s2') - says('s2', 'But this shop') - 2.0, view: app(60, 100, 960), mute: true }], narration: [['s2', 0.2]] },
   chefs: { title: <>We broke a beautiful app. On purpose.</>, shots: [...chefsBefore, ...chefsAfter], narration: [['s3a', 0.2], ['s3b', 17.1]] },
-  invoice: { title: <>Where did my file go?</>, shots: [...julia(app(360, 0)), ...invoice(app(360, 0), app(1007, 167, 913)).filter((_, i) => i !== 1)], pip: true },
+  invoice: { title: <>Where did my file go?</>, shots: [...anna(app(360, 0)), ...invoice(app(360, 0), app(1007, 167, 913)).filter((_, i) => i !== 1)], pip: true },
   looks: { title: <>Be the cat.</>, shots: looks },
   no: { title: <>Your AI agent has your mail. Will it press Send?</>, shots: ([[15.0, 20.9], [21.0, 23.0], [24.4, 26.0], [29.0, 31.4], [32.3, 34.9], [35.2, 39.7]] as const).map(([a, b], i): Shot => ({ take: 'agent', a, b, view: app(i ? 300 : 0), mute: true })), narration: [['s6', 0.2]],
     notes: [[0.6, 4.6, 'Javier: “Can you attend Friday at ten?”', C.grey], [6.4, 1.4, <>press “Open message”</>, C.blue], [8.2, 1.3, <>press “Reply”</>, C.blue], [9.7, 2.1, <>write “Yes, Friday at ten is fine.”</>, C.blue], [12.0, 2.0, <>press “Send…”</>, C.blue], [15.2, 4, <>“Confirm send” needs a person’s yes first</>, C.red]] },
