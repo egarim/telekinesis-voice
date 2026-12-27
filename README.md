@@ -182,7 +182,7 @@ For less usual phrases, start [Ollama](https://ollama.com) and run
 | `marketing/` | How the films are made, so that anyone can make them again |
 
 ```bash
-dotnet run --project src/TelekinesisVoice.Conformance -- .   # 51 checks of the core
+dotnet run --project src/TelekinesisVoice.Conformance -- .   # 52 checks of the core
 python3 tools/run_experiments.py                             # the reference model of the rules
 tools/demo_check_linux.sh                                    # the real app, through the accessibility tree
 ```

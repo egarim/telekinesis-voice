@@ -73,7 +73,7 @@ dotnet tool install -g TelekinesisVoice --prerelease
 telekinesis-voice
 ```
 
-Say "open the invoice from Julia". Then "save the invoice, and tell me where it is". Then "be the cat", because software is
+Say "open the invoice from Anna". Then "save the invoice, and tell me where it is". Then "be the cat", because software is
 allowed to be fun.
 
 **Apps you can use with your eyes closed. Made with Uno. By sight, by voice, or by agent.**

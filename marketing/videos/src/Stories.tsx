@@ -3,7 +3,7 @@ import { Sequence, useCurrentFrame } from 'remotion';
 import type { ReactNode } from 'react';
 import timeline from './timeline.json';
 import { Back, C, Code, ease, Film, FPS, frames, heard, Keys, seconds, Subtitles, type Shot, type View } from './kit';
-import { ALL, Brand, EndCard, invoice, julia, KEYS, looks, mom, Narrated, Packages, reply, says, send, spoken, S, Words, X, type Name } from './Films';
+import { ALL, Brand, EndCard, invoice, anna, KEYS, looks, mom, Narrated, Packages, reply, says, send, spoken, S, Words, X, type Name } from './Films';
 
 /** Where a person can put their own camera, in the version made for it. */
 export const CAMERA = { x: 1216, y: 689, width: 624, height: 351 };
@@ -41,7 +41,7 @@ const main: Chapter[] = [
   { title: 'An experiment', say: 'n5', shots: cleared('n5', 'We made a copy'), side: <Code title="telekinesis check --app Chefs" size={25} times={after('n5', 'We made a copy', 8, 10)} lines={['~Our copy, names removed by us', '', '- 6 of 35 controls have a name.', '', '- no-name: push button near', '-   “Avocado Toast”', '- no-name: push button near', '-   “Breakfast”']} /> },
   { title: 'Putting the names back', say: 'n6', main: <Code title="Our copy of Uno Chefs · HomePage.xaml" size={27} slow={10} style={BOX} lines={['  <DataTemplate x:Key="HomeLargeItemTemplate">', '    <Button Style="{StaticResource CardButtonStyle}"', '+           AutomationProperties.Name="{Binding Name}"', '            uen:Navigation.Request="RecipeDetails"', '            uen:Navigation.Data="{Binding}">', '      <utu:CardContentControl …', '', '  <AppBarButton uen:Navigation.Request="!Profile"', '+               AutomationProperties.Name="Profile">']} />, side: <Points items={['telekinesis check: the running app', 'Telekinesis.AccessCheck: warnings in the build', 'A skill for a coding agent, in the same package']} /> },
   { title: 'Same app, same look', say: 'n7', shots: [{ take: 'chefs-after', a: 13, b: 17.4, view: CHEFS, mute: true }, { take: 'chefs-after', a: 30.6, b: 31.6, view: CHEFS, mute: true }, { take: 'chefs-after', a: 33.4, b: 36.8, view: CHEFS, mute: true }], side: <Code title="telekinesis check --app Chefs" size={25} lines={['+ 35 of 35 controls have a name.', '+ 0 errors, 4 warnings.']} /> },
-  { title: 'From one app to another', say: 'n9', shots: julia(APP).map(x => ({ ...x, mute: true })), side: <Points items={['Save', 'Open the explorer', 'Paste the path, press Go', 'Check that it is there']} /> },
+  { title: 'From one app to another', say: 'n9', shots: anna(APP).map(x => ({ ...x, mute: true })), side: <Points items={['Save', 'Open the explorer', 'Paste the path, press Go', 'Check that it is there']} /> },
   { title: 'From one app to another', shots: invoice(APP, [730, 287, 1190]).filter((_, i) => i !== 1), side: <Points items={['Both apps are made with Uno', 'They share no code for this: only the screen']} /> },
   { title: 'Allowed to be fun', say: 'n10', shots: [{ take: 'looks', a: 12.4, b: 15.4, view: [1240, 600, 680], mute: true }, { take: 'looks', a: 23.2, b: 26.3, view: [1240, 600, 680], mute: true }], side: <Points items={['Cursor, cat, ghost, folder and toast', 'Or one of your own']} /> },
   { title: 'Allowed to be fun', shots: looks.map(s => ({ ...s, view: [1240, 640, 680] as View })), side: <Points items={['“Be the cat.”']} /> },

@@ -24,7 +24,7 @@
   "fixture": {
     "emails": [
       {"id":"m1","sender":"Javier","subject":"Friday meeting","body":"Can you attend Friday at ten?"},
-      {"id":"m2","sender":"Julia","subject":"Shipment documents","body":"The documents are available."},
+      {"id":"m2","sender":"Anna","subject":"Shipment documents","body":"The documents are available."},
       {"id":"m3","sender":"Javier","subject":"Older report","body":"Please see the report."}
     ],
     "events":[{"id":"e1","title":"Existing appointment","time":"2027-01-08T10:00"}],
