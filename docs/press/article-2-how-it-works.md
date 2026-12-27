@@ -109,7 +109,7 @@ our whole point: the bugs an agent finds are bugs people already had.
 ## Numbers
 
 - The mail app's window: 18 of 18 controls have a name, 1 warning (two buttons share one).
-- 51 of 51 checks of the core in C#, including "what the model may not do".
+- 52 of 52 checks of the core in C#, including "what the model may not do".
 - 32 everyday phrases, four of them caught by the rules: 26 understood with Granite 4 3B on a laptop with a 4 GB graphics
   card, usually in 0.7 seconds. Six are not. They are in the repository, with the wrong answers.
 
