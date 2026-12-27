@@ -14,8 +14,8 @@
     <PackageTags>uno-platform;accessibility;voice;assistant;at-spi;linux;agent</PackageTags>
     <RepositoryUrl>https://github.com/egarim/telekinesis-voice</RepositoryUrl>
     <Copyright>Copyright (C) 2026 Jose Ojeda</Copyright>
-    <!-- AGPL-3.0 (this package) or commercial, see COMMERCIAL.md. -->
-    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <!-- Noncommercial (LICENSE) or commercial (COMMERCIAL.md). nuget.org takes only OSI and FSF licences as an expression. -->
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Payload Condition="'$(Payload)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\tool\payload</Payload>
   </PropertyGroup>
@@ -24,6 +24,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE;..\..\COMMERCIAL.md" Pack="true" PackagePath="\" Visible="false" />
     <None Include="$(Payload)\**" Pack="true" PackagePath="tools\net10.0\any" Visible="false" />
   </ItemGroup>
 </Project>

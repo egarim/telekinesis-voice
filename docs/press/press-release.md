@@ -18,12 +18,13 @@ An X-ray view shows that description on top of the app, and marks everything tha
 experiment, the team removed the names from its own copy of Uno Chefs, an open source sample by the Uno team: 6 of 35
 controls still had one. With the names back it is 35 of 35, and the page looks the same.
 
-The project gives three open source packages: Telekinesis Voice, the assistant; Telekinesis, the engine for AI agents; and
+The project gives three packages: Telekinesis Voice, the assistant; Telekinesis, the engine for AI agents; and
 Telekinesis.AccessCheck, which warns developers while they build.
 
 [QUOTE FROM THE AUTHOR]
 
-It is a prototype for Linux with an X11 desktop, and works with sample mail. Organizations who need it can use it for free. It
+It is a prototype for Linux with an X11 desktop, and works with sample mail. The code is
+public, and it is free for personal use, schools, charities and research. It
 is not a certified accessibility product. It installs as a .NET tool.
 
 Telekinesis Voice is an entry for UNO TANK 2027, the developer competition of Uno Platform. It uses Telekinesis, an

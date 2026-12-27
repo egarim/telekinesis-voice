@@ -897,8 +897,8 @@
    "len": 4.5125
   },
   "n11": {
-   "text": "This is a prototype, and it is open source. So organizations who need it can use it for free. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk.",
-   "len": 22.2375
+   "text": "This is a prototype, and the code is public. It is free for schools, charities, research, and personal use. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk.",
+   "len": 24.048
   },
   "n12": {
    "text": "Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too.",
@@ -1041,8 +1041,8 @@
    "len": 9.8625
   },
   "h11": {
-   "text": "So, what do you get? Three things, and all of them are open source. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three.",
-   "len": 24.096
+   "text": "So, what do you get? Three things, and the code of all of them is public. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three.",
+   "len": 24
   },
   "h12": {
    "text": "Apps you can use with your eyes closed.",
@@ -1125,8 +1125,8 @@
    "len": 14.208
   },
   "m14": {
-   "text": "This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come.",
-   "len": 14.52
+   "text": "This is a prototype. It is an app that you can install, and the code is public. It is free for schools, charities, research, and personal use. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come.",
+   "len": 16.872
   },
   "m15": {
    "text": "You can open your eyes now. Not everyone can. So, let’s build apps for them, too.",

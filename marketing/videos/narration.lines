@@ -7,7 +7,7 @@ n6|Three things help to put the names back. A check for the running app. Access 
 n7|Same app. Same look. Now thirty five of thirty five controls have a name, and an agent can open a recipe by asking for it.
 n9|Real jobs move between apps. So the assistant saves the invoice, opens a file explorer, also made with Uno, pastes the path, and checks that the file is really there.
 n10|And because software is allowed to be fun, you can ask it to change its look.
-n11|This is a prototype, and it is open source. So organizations who need it can use it for free. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk.
+n11|This is a prototype, and the code is public. It is free for schools, charities, research, and personal use. There are three packages. Telekinesis Voice is the assistant. Telekinesis is the engine, for AI agents. And Access Check is for people who build apps. Somebody sets up the assistant, once. After that, you just talk.
 n12|Apps you can use with your eyes closed. And if you can use it by voice, an agent can use it too.
 s2|This is your mail. Now take away the picture. This is what a screen reader gets: only the names. And it is enough. You can find every button, and press it. But this shop? Eight buttons, and not one has a name. There is nothing to ask for. So, which one is your app?
 s3a|This is Uno Chefs, a beautiful open source app by the Uno team. We made an experiment. We took a copy, and removed the names from its buttons ourselves. Because many older apps are like this inside. Red means: no name. So nobody can ask for it.
@@ -43,7 +43,7 @@ h7|Now the name you give a button in the markup travels. From Uno, to the access
 h8|We listen with Telekinesis, an engine we made before this project. It reads the tree, finds a button by its name, and presses it. In any app that describes itself, not only in ours.
 h9|And here is that tree, live. Open a message, and the new lines light up. This is everything an agent gets. No screenshots.
 h10|The last piece is called Medium. It is a small file beside the app, that says which button is dangerous. That is how the engine knows that Confirm needs a person.
-h11|So, what do you get? Three things, and all of them are open source. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three.
+h11|So, what do you get? Three things, and the code of all of them is public. Telekinesis Voice, the assistant. An app that you install and run. Telekinesis, the engine. A tool that lets an AI agent use your desktop, by name. And Access Check, a package for developers. It tells you, while you build, which button has no name. Take one, or take all three.
 h12|Apps you can use with your eyes closed.
 s9|This button has a picture, but no name. A screen reader just says: button. So we made Access Check, a package for your build. It gives you the file, the line, and even suggests the name. One attribute later, an agent can order a croissant.
 s10|This is the whole remote control. Three keys. You find F and J by the small bumps. Both together: talk. Space and J: yes. Space and F: no. And all three: where am I? No looking needed.
@@ -64,7 +64,7 @@ m10|No mouse. No looking. And nothing was sent before you said yes.
 m11|How does it find its way? By names, the same as a screen reader. You talk, it finds the name, and it presses the button. No screenshots.
 m12|And here is a surprise. The names that help you also help an A I agent. It reads them, and writes the answer. But it may not press Confirm. That needs a person.
 m13|And in an app that exists already? We made an experiment. We took a copy of Uno Chefs, a beautiful sample app, and removed the names ourselves. Then we put them back. Now it is thirty five of thirty five, and it looks the same.
-m14|This is a prototype. It is an app that you can install, and it is open source. So organizations who need it can use it for free. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come.
+m14|This is a prototype. It is an app that you can install, and the code is public. It is free for schools, charities, research, and personal use. Somebody sets it up for you, once. After that, you just talk. Today it works with mail and files. More apps will come.
 m15|You can open your eyes now. Not everyone can. So, let’s build apps for them, too.
 m16|Apps you can use with your eyes closed.
 c1|Close your eyes. Your mom just wrote to you. Now, answer her.
